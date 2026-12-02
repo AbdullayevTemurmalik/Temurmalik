@@ -30,9 +30,9 @@ export function ProjectsSection() {
 
   const filteredProjects = localizedProjects.filter((p) => {
     if (activeFilter === "all") return true;
-    if (activeFilter === "fullstack") return p.id === "runcode-web" || p.id === "jobify";
+    if (activeFilter === "fullstack") return p.id === "runcode-web";
     if (activeFilter === "ai") return p.id === "donik-coach-ai";
-    if (activeFilter === "backend") return p.id === "jobify" || p.id === "al-harameen";
+    if (activeFilter === "backend") return p.id === "al-harameen";
     return true;
   });
 
@@ -40,9 +40,9 @@ export function ProjectsSection() {
 
   const filters: Array<{ id: ProjectFilter; label: string; count: number }> = [
     { id: "all", label: labels.all, count: localizedProjects.length },
-    { id: "fullstack", label: labels.fullstack, count: 2 },
+    { id: "fullstack", label: labels.fullstack, count: 1 },
     { id: "ai", label: labels.ai, count: 1 },
-    { id: "backend", label: labels.backend, count: 2 }
+    { id: "backend", label: labels.backend, count: 1 }
   ];
 
   return (

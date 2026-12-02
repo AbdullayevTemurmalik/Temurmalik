@@ -72,7 +72,6 @@ $ cat profile.json
 
 $ ls projects/
 runcode-web/
-jobify/
 donik-coach-ai/
 al-harameen/
 
@@ -247,7 +246,7 @@ ${t.terminal.statusText}`;
               <span className="text-[var(--accent-secondary)]">ls projects/</span>
             </div>
             <div
-              className={`mt-1 pl-3 border-l flex flex-wrap gap-x-3 gap-y-1 sm:grid sm:grid-cols-4 sm:gap-1 text-xs ${
+              className={`mt-1 pl-3 border-l flex flex-wrap gap-x-3 gap-y-1 sm:grid sm:grid-cols-3 sm:gap-1 text-xs ${
                 activeTab === "projects" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
               }`}
             >
@@ -256,12 +255,6 @@ ${t.terminal.statusText}`;
                 className="text-[var(--accent-primary)] hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-secondary)] rounded"
               >
                 runcode-web/
-              </Link>
-              <Link
-                href={`/${locale}/projects/jobify`}
-                className="text-[var(--accent-secondary)] hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-secondary)] rounded"
-              >
-                jobify/
               </Link>
               <Link
                 href={`/${locale}/projects/donik-coach-ai`}

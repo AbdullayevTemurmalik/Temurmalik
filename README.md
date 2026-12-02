@@ -15,9 +15,8 @@
 ## 🌟 Featured Engineering Projects
 
 1. **[RunCode Web](https://runcode-web.vercel.app/)** — Modern programming learning & interactive development ecosystem with real-time compiler simulation, Gemini API intelligence, and WebSocket collaboration.
-2. **[Jobify](https://jobify.uz/)** — High-scale talent acquisition and recruiting platform connecting top candidates with elite engineering teams.
-3. **[Donik Coach AI](https://donik-coach-ai.vercel.app/)** — Intelligent AI fitness and wellness training platform with personalized biometric workout regimens and vision tracking.
-4. **[Al Harameen Uzbekistan](https://al-harameen.uz/)** — Official enterprise e-commerce platform and smart horological distribution system with microsecond prayer time calculations.
+2. **[Donik Coach AI](https://donik-coach-ai.vercel.app/)** — Intelligent AI fitness and wellness training platform with personalized biometric workout regimens and vision tracking.
+3. **[Al Harameen Uzbekistan](https://al-harameen.uz/)** — Official enterprise e-commerce platform and smart horological distribution system with microsecond prayer time calculations.
 
 ---
 

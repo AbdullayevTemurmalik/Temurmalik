@@ -110,7 +110,7 @@ export function CommandPalette() {
     {
       id: "nav-projects",
       title: `04 / ${t.nav.projects}`,
-      subtitle: "RunCode Web, Jobify, Donik Coach AI, Al Harameen",
+      subtitle: "RunCode Web, Donik Coach AI, Al Harameen",
       category: "Navigation",
       icon: ArrowRight,
       action: () => navigateToSection("projects")
@@ -134,17 +134,6 @@ export function CommandPalette() {
       action: () => {
         setIsOpen(false);
         router.push(`/${locale}/projects/runcode-web`);
-      }
-    },
-    {
-      id: "proj-jobify",
-      title: "Jobify",
-      subtitle: "Full-Stack recruitment platform & verified talent marketplace",
-      category: "Projects",
-      icon: TerminalIcon,
-      action: () => {
-        setIsOpen(false);
-        router.push(`/${locale}/projects/jobify`);
       }
     },
     {
