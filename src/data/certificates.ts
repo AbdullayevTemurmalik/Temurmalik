@@ -29,8 +29,103 @@ export interface CertificateItem {
 
 export const certificates: CertificateItem[] = [
   {
-    id: "claude-code-in-action",
+    id: "algoritm-backend",
     number: "01",
+    category: "engineering",
+    issuer: "Algoritm Ta'lim · Algoritm Edu",
+    issuerShort: "Algoritm Edu",
+    credentialId: "No: 30602103",
+    shortCredentialId: "No: 30602103",
+    issuedIso: "2026-06-16",
+    verifyUrl: "https://algoritmedu.uz/certificate",
+    imageSrc: "/images/certificates/algoritm-backend.png",
+    imageWidth: 1684,
+    imageHeight: 1190,
+    accent: "primary",
+    skills: ["Node.js", "Express.js", "PostgreSQL", "REST API"],
+    translations: {
+      en: {
+        title: "Web Development — Back End",
+        track: "Server & Database Architecture",
+        description:
+          "Successfully completed the Back End Web Development track at Algoritm Ta'lim, covering server-side architecture, relational databases, authentication, and RESTful API engineering.",
+        issuedDisplay: "Jun 16, 2026"
+      },
+      uz: {
+        title: "Web Dasturlash — Back End",
+        track: "Server va Ma'lumotlar Bazasi",
+        description:
+          "Algoritm Ta'lim markazining «Web Dasturlash — Back End» kursini muvaffaqiyatli tamomlaganlik sertifikati: server arxitekturasi, ma'lumotlar bazalari, avtorizatsiya va REST API.",
+        issuedDisplay: "16-iyun, 2026"
+      },
+      ru: {
+        title: "Веб-разработка — Back End",
+        track: "Серверная архитектура и БД",
+        description:
+          "Сертификат об успешном окончании курса «Web Dasturlash — Back End» в Algoritm Ta'lim: серверная логика, реляционные БД, аутентификация и проектирование REST API.",
+        issuedDisplay: "16 июн, 2026"
+      },
+      zh: {
+        title: "Web 开发 — 后端工程",
+        track: "服务端与数据库架构",
+        description:
+          "圆满完成 Algoritm Ta'lim「Web Development - Back End」课程，涵盖服务端架构、关系型数据库、身份认证及 RESTful API 开发。",
+        issuedDisplay: "2026年6月16日"
+      },
+      es: {
+        title: "Desarrollo Web — Back End",
+        track: "Arquitectura de Servidores y BD",
+        description:
+          "Certificado por completar el programa Web Development — Back End en Algoritm Ta'lim: arquitectura del lado del servidor, bases de datos relacionales, autenticación y APIs REST.",
+        issuedDisplay: "16 jun 2026"
+      },
+      fr: {
+        title: "Développement Web — Back End",
+        track: "Architecture Serveur & Bases de Données",
+        description:
+          "Certificat de réussite du cursus Web Development — Back End à Algoritm Ta'lim : architecture serveur, bases relationnelles, authentification et API REST.",
+        issuedDisplay: "16 juin 2026"
+      },
+      ja: {
+        title: "Web 開発 — バックエンド",
+        track: "サーバー＆データベース設計",
+        description:
+          "Algoritm Ta'lim のバックエンド開発コース修了証明書。サーバー設計、リレーショナルデータベース、認証基盤、RESTful API 開発を修得。",
+        issuedDisplay: "2026年6月16日"
+      },
+      de: {
+        title: "Webentwicklung — Back End",
+        track: "Server- & Datenbankarchitektur",
+        description:
+          "Erfolgreicher Abschluss des Kurses Web Development — Back End bei Algoritm Ta'lim: Serverarchitektur, relationale Datenbanken, Authentifizierung und REST-APIs.",
+        issuedDisplay: "16. Juni 2026"
+      },
+      it: {
+        title: "Sviluppo Web — Back End",
+        track: "Architettura Server e Database",
+        description:
+          "Certificato di completamento del percorso Web Development — Back End presso Algoritm Ta'lim: architettura server, database relazionali, autenticazione e API REST.",
+        issuedDisplay: "16 giu 2026"
+      },
+      tr: {
+        title: "Web Geliştirme — Back End",
+        track: "Sunucu ve Veritabanı Mimarisi",
+        description:
+          "Algoritm Ta'lim bünyesindeki Web Development — Back End programını başarıyla tamamlama sertifikası: sunucu mimarisi, veritabanları, kimlik doğrulama ve REST API.",
+        issuedDisplay: "16 Haz 2026"
+      },
+      ar: {
+        title: "تطوير الويب — Back End",
+        track: "هندسة الخوادم وقواعد البيانات",
+        description:
+          "شهادة إتمام مسار تطوير الويب الخلفي بنجاح في Algoritm Ta'lim، وتشمل معمارية الخوادم، قواعد البيانات العلائقية، المصادقة، وبناء واجهات REST API.",
+        issuedDisplay: "16 يونيو 2026"
+      }
+    }
+  },
+  {
+    id: "claude-code-in-action",
+    number: "02",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -124,8 +219,103 @@ export const certificates: CertificateItem[] = [
     }
   },
   {
+    id: "algoritm-frontend",
+    number: "03",
+    category: "engineering",
+    issuer: "Algoritm Ta'lim · Algoritm Edu",
+    issuerShort: "Algoritm Edu",
+    credentialId: "No: 48179334",
+    shortCredentialId: "No: 48179334",
+    issuedIso: "2026-03-21",
+    verifyUrl: "https://algoritmedu.uz/certificate",
+    imageSrc: "/images/certificates/algoritm-frontend.png",
+    imageWidth: 1684,
+    imageHeight: 1190,
+    accent: "secondary",
+    skills: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+    translations: {
+      en: {
+        title: "Web Development — Front End",
+        track: "Modern UI & Interactive Web",
+        description:
+          "Successfully completed the Front End Web Development track at Algoritm Ta'lim, focused on semantic markup, responsive layout engineering, and modern JavaScript interfaces.",
+        issuedDisplay: "Mar 21, 2026"
+      },
+      uz: {
+        title: "Web Dasturlash — Front End",
+        track: "Zamonaviy UI va Interaktiv Veb",
+        description:
+          "Algoritm Ta'lim markazining «Web Dasturlash — Front End» kursini muvaffaqiyatli tamomlaganlik sertifikati: semantik HTML/CSS, moslashuvchan dizayn va zamonaviy JavaScript interfeyslari.",
+        issuedDisplay: "21-mar, 2026"
+      },
+      ru: {
+        title: "Веб-разработка — Front End",
+        track: "Современный UI и интерфейсы",
+        description:
+          "Сертификат об успешном окончании курса «Web Dasturlash — Front End» в Algoritm Ta'lim: семантическая вёрстка, адаптивный дизайн и современные интерфейсы на JavaScript.",
+        issuedDisplay: "21 мар, 2026"
+      },
+      zh: {
+        title: "Web 开发 — 前端工程",
+        track: "现代界面与交互开发",
+        description:
+          "圆满完成 Algoritm Ta'lim「Web Development - Front End」课程，专注语义化结构、响应式布局工程与现代 JavaScript 交互界面。",
+        issuedDisplay: "2026年3月21日"
+      },
+      es: {
+        title: "Desarrollo Web — Front End",
+        track: "UI Moderna y Web Interactiva",
+        description:
+          "Certificado por completar el programa Web Development — Front End en Algoritm Ta'lim: marcado semántico, diseño adaptable e interfaces modernas con JavaScript.",
+        issuedDisplay: "21 mar 2026"
+      },
+      fr: {
+        title: "Développement Web — Front End",
+        track: "UI Moderne & Web Interactif",
+        description:
+          "Certificat de réussite du cursus Web Development — Front End à Algoritm Ta'lim : balisage sémantique, design responsive et interfaces JavaScript modernes.",
+        issuedDisplay: "21 mars 2026"
+      },
+      ja: {
+        title: "Web 開発 — フロントエンド",
+        track: "モダン UI ＆ インタラクティブ Web",
+        description:
+          "Algoritm Ta'lim のフロントエンド開発コース修了証明書。セマンティックマークアップ、レスポンシブ設計、モダン JavaScript UI 開発を修得。",
+        issuedDisplay: "2026年3月21日"
+      },
+      de: {
+        title: "Webentwicklung — Front End",
+        track: "Moderne UI & Interaktives Web",
+        description:
+          "Erfolgreicher Abschluss des Kurses Web Development — Front End bei Algoritm Ta'lim: semantisches Markup, responsives Layout und moderne JavaScript-Oberflächen.",
+        issuedDisplay: "21. März 2026"
+      },
+      it: {
+        title: "Sviluppo Web — Front End",
+        track: "UI Moderna e Web Interattivo",
+        description:
+          "Certificato di completamento del percorso Web Development — Front End presso Algoritm Ta'lim: markup semantico, layout responsive e interfacce JavaScript moderne.",
+        issuedDisplay: "21 mar 2026"
+      },
+      tr: {
+        title: "Web Geliştirme — Front End",
+        track: "Modern Arayüz ve Etkileşimli Web",
+        description:
+          "Algoritm Ta'lim bünyesindeki Web Development — Front End programını başarıyla tamamlama sertifikası: semantik yapı, duyarlı tasarım ve modern JavaScript arayüzleri.",
+        issuedDisplay: "21 Mar 2026"
+      },
+      ar: {
+        title: "تطوير الويب — Front End",
+        track: "واجهات المستخدم الحديثة والويب التفاعلي",
+        description:
+          "شهادة إتمام مسار تطوير الواجهات الأمامية بنجاح في Algoritm Ta'lim، مع التركيز على البنية الدلالية، التصميم المتجاوب لجميع الشاشات، وواجهات JavaScript الحديثة.",
+        issuedDisplay: "21 مارس 2026"
+      }
+    }
+  },
+  {
     id: "claude-code-101",
-    number: "02",
+    number: "04",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -220,7 +410,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: "claude-101",
-    number: "03",
+    number: "05",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -310,196 +500,6 @@ export const certificates: CertificateItem[] = [
         description:
           "شهادة رسمية من Anthropic Claude Academy توثق إتقان هندسة الأوامر المهيكلة، إدارة السياق، وتكامل الذكاء الاصطناعي العملي.",
         issuedDisplay: "11 ديسمبر 2026"
-      }
-    }
-  },
-  {
-    id: "algoritm-backend",
-    number: "04",
-    category: "engineering",
-    issuer: "Algoritm Ta'lim · Algoritm Edu",
-    issuerShort: "Algoritm Edu",
-    credentialId: "No: 30602103",
-    shortCredentialId: "No: 30602103",
-    issuedIso: "2026-06-16",
-    verifyUrl: "https://algoritmedu.uz/certificate",
-    imageSrc: "/images/certificates/algoritm-backend.png",
-    imageWidth: 1684,
-    imageHeight: 1190,
-    accent: "primary",
-    skills: ["Node.js", "Express.js", "PostgreSQL", "REST API"],
-    translations: {
-      en: {
-        title: "Web Development — Back End",
-        track: "Server & Database Architecture",
-        description:
-          "Successfully completed the Back End Web Development track at Algoritm Ta'lim, covering server-side architecture, relational databases, authentication, and RESTful API engineering.",
-        issuedDisplay: "Jun 16, 2026"
-      },
-      uz: {
-        title: "Web Dasturlash — Back End",
-        track: "Server va Ma'lumotlar Bazasi",
-        description:
-          "Algoritm Ta'lim markazining «Web Dasturlash — Back End» kursini muvaffaqiyatli tamomlaganlik sertifikati: server arxitekturasi, ma'lumotlar bazalari, avtorizatsiya va REST API.",
-        issuedDisplay: "16-iyun, 2026"
-      },
-      ru: {
-        title: "Веб-разработка — Back End",
-        track: "Серверная архитектура и БД",
-        description:
-          "Сертификат об успешном окончании курса «Web Dasturlash — Back End» в Algoritm Ta'lim: серверная логика, реляционные БД, аутентификация и проектирование REST API.",
-        issuedDisplay: "16 июн, 2026"
-      },
-      zh: {
-        title: "Web 开发 — 后端工程",
-        track: "服务端与数据库架构",
-        description:
-          "圆满完成 Algoritm Ta'lim「Web Development - Back End」课程，涵盖服务端架构、关系型数据库、身份认证及 RESTful API 开发。",
-        issuedDisplay: "2026年6月16日"
-      },
-      es: {
-        title: "Desarrollo Web — Back End",
-        track: "Arquitectura de Servidores y BD",
-        description:
-          "Certificado por completar el programa Web Development — Back End en Algoritm Ta'lim: arquitectura del lado del servidor, bases de datos relacionales, autenticación y APIs REST.",
-        issuedDisplay: "16 jun 2026"
-      },
-      fr: {
-        title: "Développement Web — Back End",
-        track: "Architecture Serveur & Bases de Données",
-        description:
-          "Certificat de réussite du cursus Web Development — Back End à Algoritm Ta'lim : architecture serveur, bases relationnelles, authentification et API REST.",
-        issuedDisplay: "16 juin 2026"
-      },
-      ja: {
-        title: "Web 開発 — バックエンド",
-        track: "サーバー＆データベース設計",
-        description:
-          "Algoritm Ta'lim のバックエンド開発コース修了証明書。サーバー設計、リレーショナルデータベース、認証基盤、RESTful API 開発を修得。",
-        issuedDisplay: "2026年6月16日"
-      },
-      de: {
-        title: "Webentwicklung — Back End",
-        track: "Server- & Datenbankarchitektur",
-        description:
-          "Erfolgreicher Abschluss des Kurses Web Development — Back End bei Algoritm Ta'lim: Serverarchitektur, relationale Datenbanken, Authentifizierung und REST-APIs.",
-        issuedDisplay: "16. Juni 2026"
-      },
-      it: {
-        title: "Sviluppo Web — Back End",
-        track: "Architettura Server e Database",
-        description:
-          "Certificato di completamento del percorso Web Development — Back End presso Algoritm Ta'lim: architettura server, database relazionali, autenticazione e API REST.",
-        issuedDisplay: "16 giu 2026"
-      },
-      tr: {
-        title: "Web Geliştirme — Back End",
-        track: "Sunucu ve Veritabanı Mimarisi",
-        description:
-          "Algoritm Ta'lim bünyesindeki Web Development — Back End programını başarıyla tamamlama sertifikası: sunucu mimarisi, veritabanları, kimlik doğrulama ve REST API.",
-        issuedDisplay: "16 Haz 2026"
-      },
-      ar: {
-        title: "تطوير الويب — Back End",
-        track: "هندسة الخوادم وقواعد البيانات",
-        description:
-          "شهادة إتمام مسار تطوير الويب الخلفي بنجاح في Algoritm Ta'lim، وتشمل معمارية الخوادم، قواعد البيانات العلائقية، المصادقة، وبناء واجهات REST API.",
-        issuedDisplay: "16 يونيو 2026"
-      }
-    }
-  },
-  {
-    id: "algoritm-frontend",
-    number: "05",
-    category: "engineering",
-    issuer: "Algoritm Ta'lim · Algoritm Edu",
-    issuerShort: "Algoritm Edu",
-    credentialId: "No: 48179334",
-    shortCredentialId: "No: 48179334",
-    issuedIso: "2026-03-21",
-    verifyUrl: "https://algoritmedu.uz/certificate",
-    imageSrc: "/images/certificates/algoritm-frontend.png",
-    imageWidth: 1684,
-    imageHeight: 1190,
-    accent: "secondary",
-    skills: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-    translations: {
-      en: {
-        title: "Web Development — Front End",
-        track: "Modern UI & Interactive Web",
-        description:
-          "Successfully completed the Front End Web Development track at Algoritm Ta'lim, focused on semantic markup, responsive layout engineering, and modern JavaScript interfaces.",
-        issuedDisplay: "Mar 21, 2026"
-      },
-      uz: {
-        title: "Web Dasturlash — Front End",
-        track: "Zamonaviy UI va Interaktiv Veb",
-        description:
-          "Algoritm Ta'lim markazining «Web Dasturlash — Front End» kursini muvaffaqiyatli tamomlaganlik sertifikati: semantik HTML/CSS, moslashuvchan dizayn va zamonaviy JavaScript interfeyslari.",
-        issuedDisplay: "21-mar, 2026"
-      },
-      ru: {
-        title: "Веб-разработка — Front End",
-        track: "Современный UI и интерфейсы",
-        description:
-          "Сертификат об успешном окончании курса «Web Dasturlash — Front End» в Algoritm Ta'lim: семантическая вёрстка, адаптивный дизайн и современные интерфейсы на JavaScript.",
-        issuedDisplay: "21 мар, 2026"
-      },
-      zh: {
-        title: "Web 开发 — 前端工程",
-        track: "现代界面与交互开发",
-        description:
-          "圆满完成 Algoritm Ta'lim「Web Development - Front End」课程，专注语义化结构、响应式布局工程与现代 JavaScript 交互界面。",
-        issuedDisplay: "2026年3月21日"
-      },
-      es: {
-        title: "Desarrollo Web — Front End",
-        track: "UI Moderna y Web Interactiva",
-        description:
-          "Certificado por completar el programa Web Development — Front End en Algoritm Ta'lim: marcado semántico, diseño adaptable e interfaces modernas con JavaScript.",
-        issuedDisplay: "21 mar 2026"
-      },
-      fr: {
-        title: "Développement Web — Front End",
-        track: "UI Moderne & Web Interactif",
-        description:
-          "Certificat de réussite du cursus Web Development — Front End à Algoritm Ta'lim : balisage sémantique, design responsive et interfaces JavaScript modernes.",
-        issuedDisplay: "21 mars 2026"
-      },
-      ja: {
-        title: "Web 開発 — フロントエンド",
-        track: "モダン UI ＆ インタラクティブ Web",
-        description:
-          "Algoritm Ta'lim のフロントエンド開発コース修了証明書。セマンティックマークアップ、レスポンシブ設計、モダン JavaScript UI 開発を修得。",
-        issuedDisplay: "2026年3月21日"
-      },
-      de: {
-        title: "Webentwicklung — Front End",
-        track: "Moderne UI & Interaktives Web",
-        description:
-          "Erfolgreicher Abschluss des Kurses Web Development — Front End bei Algoritm Ta'lim: semantisches Markup, responsives Layout und moderne JavaScript-Oberflächen.",
-        issuedDisplay: "21. März 2026"
-      },
-      it: {
-        title: "Sviluppo Web — Front End",
-        track: "UI Moderna e Web Interattivo",
-        description:
-          "Certificato di completamento del percorso Web Development — Front End presso Algoritm Ta'lim: markup semantico, layout responsive e interfacce JavaScript moderne.",
-        issuedDisplay: "21 mar 2026"
-      },
-      tr: {
-        title: "Web Geliştirme — Front End",
-        track: "Modern Arayüz ve Etkileşimli Web",
-        description:
-          "Algoritm Ta'lim bünyesindeki Web Development — Front End programını başarıyla tamamlama sertifikası: semantik yapı, duyarlı tasarım ve modern JavaScript arayüzleri.",
-        issuedDisplay: "21 Mar 2026"
-      },
-      ar: {
-        title: "تطوير الويب — Front End",
-        track: "واجهات المستخدم الحديثة والويب التفاعلي",
-        description:
-          "شهادة إتمام مسار تطوير الواجهات الأمامية بنجاح في Algoritm Ta'lim، مع التركيز على البنية الدلالية، التصميم المتجاوب لجميع الشاشات، وواجهات JavaScript الحديثة.",
-        issuedDisplay: "21 مارس 2026"
       }
     }
   }
