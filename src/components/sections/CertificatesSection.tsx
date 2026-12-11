@@ -28,7 +28,10 @@ const accentGlowMap: Record<CertificateItem["accent"], string> = {
 
 export function CertificatesSection() {
   const { locale, t } = useTranslation();
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const { ref, inView } = useInView<HTMLDivElement>({
+    threshold: 0.01,
+    rootMargin: "80px 0px -20px 0px"
+  });
 
   const [filter, setFilter] = useState<FilterValue>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -134,7 +137,10 @@ export function CertificatesSection() {
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2 text-xs font-mono text-emerald-400">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>
-                {certificates.length} · {t.certificates.verifiedCountLabel}
+                {t.certificates.verifiedCountLabel.replace(
+                  "{count}",
+                  String(certificates.length)
+                )}
               </span>
             </div>
 
