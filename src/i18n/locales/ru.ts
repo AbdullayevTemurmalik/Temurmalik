@@ -6,6 +6,7 @@ export const ru: Dictionary = {
     "expertise": "Направления",
     "techStack": "Технологии",
     "projects": "Проекты",
+    "certificates": "Сертификаты",
     "contact": "Контакты",
     "themeDark": "Темная тема",
     "themeLight": "Светлая тема",
@@ -216,7 +217,7 @@ export const ru: Dictionary = {
     "decisionsTitle": "Ключевые технические решения"
   },
   "approach": {
-    "label": "04 / Подход",
+    "label": "05 / Подход",
     "heading": "Дисциплинированный инженерный ритм.",
     "subtitle": "Методичный процесс: от глубокого анализа задачи до устойчивого запуска в продакшен.",
     "phasePrefix": "Фаза",
@@ -241,7 +242,7 @@ export const ru: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Контакты",
+    "label": "06 / Контакты",
     "heading": "Давайте создадим что-то великое.",
     "subtitle": "Я открыт к обсуждению контрактов по бэкенд-инженерии, разработке full-stack продуктов и практическим AI-интеграциям.",
     "utcNote": "Работаю из Узбекистана (UTC+5)",
@@ -261,5 +262,27 @@ export const ru: Dictionary = {
   "intro": {
     "skip": "Пропустить [ESC]",
     "skipAria": "Пропустить вступительную анимацию"
+  },
+  "certificates": {
+    "label": "04 / Сертификаты",
+    "heading": "Подтверждённые сертификаты.",
+    "subtitle": "Официальные сертификаты по AI-инженерии от Anthropic Claude Academy и веб-разработке от Algoritm Ta'lim.",
+    "verifiedBadge": "Подтверждён",
+    "verifiedCountLabel": "{count} официальных сертификата",
+    "filterAll": "Все",
+    "filterAi": "AI и Claude",
+    "filterEngineering": "Веб-разработка",
+    "issuedLabel": "Выдан",
+    "credentialIdLabel": "ID сертификата",
+    "copyId": "Копировать ID",
+    "copiedId": "Скопировано!",
+    "previewBtn": "Открыть",
+    "verifyBtn": "Проверить",
+    "closeModal": "Закрыть просмотр сертификата",
+    "prevCert": "Предыдущий сертификат",
+    "nextCert": "Следующий сертификат",
+    "issuerLabel": "Выдавшая организация",
+    "skillsLabel": "Подтверждённые навыки",
+    "verifyOfficialBtn": "Проверить подлинность"
   }
 };

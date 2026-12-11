@@ -6,6 +6,7 @@ export const ja: Dictionary = {
     "expertise": "専門領域",
     "techStack": "技術スタック",
     "projects": "制作実績",
+    "certificates": "認定資格",
     "contact": "お問い合わせ",
     "themeDark": "ダークモード",
     "themeLight": "ライトモード",
@@ -216,7 +217,7 @@ export const ja: Dictionary = {
     "decisionsTitle": "重要な技術的判断"
   },
   "approach": {
-    "label": "04 / 開発プロセス",
+    "label": "05 / 開発プロセス",
     "heading": "規律あるエンジニアリングリズム。",
     "subtitle": "課題の本質把握から本番環境への安全なデプロイに至る、整然としたアプローチ。",
     "phasePrefix": "フェーズ",
@@ -241,7 +242,7 @@ export const ja: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / お問い合わせ",
+    "label": "06 / お問い合わせ",
     "heading": "共に、卓越したプロダクトを創りましょう。",
     "subtitle": "バックエンド受託開発、フルスタックプロダクト設計、実用的なAIモデル統合に関するご相談をお待ちしております。",
     "utcNote": "拠点：ウズベキスタン（UTC+5）",
@@ -261,5 +262,27 @@ export const ja: Dictionary = {
   "intro": {
     "skip": "スキップ [ESC]",
     "skipAria": "イントロアニメーションをスキップ"
+  },
+  "certificates": {
+    "label": "04 / 認定資格",
+    "heading": "公式認定・修了証明書。",
+    "subtitle": "Anthropic Claude Academy の AI エンジニアリング認定および Algoritm Ta'lim の Web 開発公式修了証。",
+    "verifiedBadge": "認証済み",
+    "verifiedCountLabel": "{count} 件の公式認定",
+    "filterAll": "すべて",
+    "filterAi": "AI・Claude",
+    "filterEngineering": "Web 開発",
+    "issuedLabel": "発行日",
+    "credentialIdLabel": "認定 ID",
+    "copyId": "IDをコピー",
+    "copiedId": "コピー完了!",
+    "previewBtn": "拡大表示",
+    "verifyBtn": "検証",
+    "closeModal": "プレビューを閉じる",
+    "prevCert": "前の証明書",
+    "nextCert": "次の証明書",
+    "issuerLabel": "発行機関",
+    "skillsLabel": "認定スキル",
+    "verifyOfficialBtn": "公式サイトで検証する"
   }
 };

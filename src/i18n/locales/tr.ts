@@ -6,6 +6,7 @@ export const tr: Dictionary = {
     "expertise": "Uzmanlık",
     "techStack": "Teknolojiler",
     "projects": "Projeler",
+    "certificates": "Sertifikalar",
     "contact": "İletişim",
     "themeDark": "Karanlık mod",
     "themeLight": "Aydınlık mod",
@@ -216,7 +217,7 @@ export const tr: Dictionary = {
     "decisionsTitle": "Temel Teknik Kararlar"
   },
   "approach": {
-    "label": "04 / Yaklaşım",
+    "label": "05 / Yaklaşım",
     "heading": "Disiplinli mühendislik ritmi.",
     "subtitle": "Problem tanımından kararlı üretim dağıtımına kadar metodik bir iş akışı.",
     "phasePrefix": "Aşama",
@@ -241,7 +242,7 @@ export const tr: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / İletişim",
+    "label": "06 / İletişim",
     "heading": "Birlikte harika bir şey inşa edelim.",
     "subtitle": "Backend mühendisliği sözleşmeleri, full-stack ürün geliştirme ve pratik yapay zekâ entegrasyonları için açığım.",
     "utcNote": "Özbekistan'dan çalışıyorum (UTC+5)",
@@ -261,5 +262,27 @@ export const tr: Dictionary = {
   "intro": {
     "skip": "Atla [ESC]",
     "skipAria": "Giriş animasyonunu atla"
+  },
+  "certificates": {
+    "label": "04 / Sertifikalar",
+    "heading": "Doğrulanmış sertifika ve belgeler.",
+    "subtitle": "Anthropic Claude Academy yapay zeka mühendisliği ve Algoritm Ta'lim web geliştirme resmi sertifikaları.",
+    "verifiedBadge": "Doğrulandı",
+    "verifiedCountLabel": "{count} Doğrulanmış Belge",
+    "filterAll": "Tümü",
+    "filterAi": "YZ & Claude",
+    "filterEngineering": "Web Mühendisliği",
+    "issuedLabel": "Veriliş Tarihi",
+    "credentialIdLabel": "Belge Kimliği",
+    "copyId": "ID Kopyala",
+    "copiedId": "Kopyalandı!",
+    "previewBtn": "İncele",
+    "verifyBtn": "Doğrula",
+    "closeModal": "Önizlemeyi kapat",
+    "prevCert": "Önceki sertifika",
+    "nextCert": "Sonraki sertifika",
+    "issuerLabel": "Veren Kurum",
+    "skillsLabel": "Doğrulanan Yetkinlikler",
+    "verifyOfficialBtn": "Resmi Belgeyi Doğrula"
   }
 };

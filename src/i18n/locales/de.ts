@@ -6,6 +6,7 @@ export const de: Dictionary = {
     "expertise": "Expertise",
     "techStack": "Tech-Stack",
     "projects": "Projekte",
+    "certificates": "Zertifikate",
     "contact": "Kontakt",
     "themeDark": "Dunkelmodus",
     "themeLight": "Hellmodus",
@@ -216,7 +217,7 @@ export const de: Dictionary = {
     "decisionsTitle": "Wichtige technische Entscheidungen"
   },
   "approach": {
-    "label": "04 / Vorgehensweise",
+    "label": "05 / Vorgehensweise",
     "heading": "Disziplinierter Ingenieur-Rhythmus.",
     "subtitle": "Ein methodischer Arbeitsablauf von der Problemdefinition bis zur stabilen Produktionsauslieferung.",
     "phasePrefix": "Phase",
@@ -241,7 +242,7 @@ export const de: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Kontakt",
+    "label": "06 / Kontakt",
     "heading": "Lassen Sie uns etwas Großartiges schaffen.",
     "subtitle": "Ich bin offen für Backend-Engineering-Verträge, Full-Stack-Produktentwicklung und praktische KI-Integrationen.",
     "utcNote": "Standort: Usbekistan (UTC+5)",
@@ -261,5 +262,27 @@ export const de: Dictionary = {
   "intro": {
     "skip": "Überspringen [ESC]",
     "skipAria": "Intro-Animation überspringen"
+  },
+  "certificates": {
+    "label": "04 / Zertifikate",
+    "heading": "Verifizierte Nachweise & Diplome.",
+    "subtitle": "Offizielle Zertifizierungen in KI-Engineering von der Anthropic Claude Academy und Webentwicklung von Algoritm Ta'lim.",
+    "verifiedBadge": "Verifiziert",
+    "verifiedCountLabel": "{count} Verifizierte Nachweise",
+    "filterAll": "Alle",
+    "filterAi": "KI & Claude",
+    "filterEngineering": "Web-Engineering",
+    "issuedLabel": "Ausgestellt",
+    "credentialIdLabel": "Zertifikat-ID",
+    "copyId": "ID kopieren",
+    "copiedId": "Kopiert!",
+    "previewBtn": "Ansehen",
+    "verifyBtn": "Prüfen",
+    "closeModal": "Vorschau schließen",
+    "prevCert": "Vorheriges Zertifikat",
+    "nextCert": "Nächstes Zertifikat",
+    "issuerLabel": "Ausstellende Organisation",
+    "skillsLabel": "Bestätigte Kompetenzen",
+    "verifyOfficialBtn": "Offizielles Zertifikat prüfen"
   }
 };

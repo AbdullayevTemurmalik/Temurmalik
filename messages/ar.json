@@ -4,6 +4,7 @@
     "expertise": "الخبرات",
     "techStack": "التقنيات",
     "projects": "المشاريع",
+    "certificates": "الشهادات",
     "contact": "اتصل بي",
     "themeDark": "الوضع الداكن",
     "themeLight": "الوضع الفاتح",
@@ -214,7 +215,7 @@
     "decisionsTitle": "القرارات التقنية الجوهرية"
   },
   "approach": {
-    "label": "04 / منهجية العمل",
+    "label": "05 / منهجية العمل",
     "heading": "إيقاع هندسي منضبط وصارم.",
     "subtitle": "مسار عمل منظم ينطلق من الفهم الدقيق للمشكلة وحتى النشر الآمن في بيئة الإنتاج.",
     "phasePrefix": "المرحلة",
@@ -239,7 +240,7 @@
     ]
   },
   "contact": {
-    "label": "05 / تواصل معي",
+    "label": "06 / تواصل معي",
     "heading": "لنبتكر معاً شيئاً استثنائياً.",
     "subtitle": "مستعد لمناقشة عقود هندسة الواجهات الخلفية، وبناء المنتجات المتكاملة، وتطبيقات الذكاء الاصطناعي.",
     "utcNote": "أعمل من أوزبكستان (توقيت UTC+5)",
@@ -259,5 +260,27 @@
   "intro": {
     "skip": "تخطي [ESC]",
     "skipAria": "تخطي الرسوم المتحركة الافتتاحية"
+  },
+  "certificates": {
+    "label": "04 / الشهادات",
+    "heading": "شهادات واعتمادات موثقة.",
+    "subtitle": "شهادات رسمية في هندسة الذكاء الاصطناعي من Anthropic Claude Academy وتطوير الويب من Algoritm Ta'lim.",
+    "verifiedBadge": "موثقة",
+    "verifiedCountLabel": "{count} شهادات معتمدة",
+    "filterAll": "الكل",
+    "filterAi": "الذكاء الاصطناعي و Claude",
+    "filterEngineering": "هندسة الويب",
+    "issuedLabel": "تاريخ الإصدار",
+    "credentialIdLabel": "معرّف الشهادة",
+    "copyId": "نسخ المعرّف",
+    "copiedId": "تم النسخ!",
+    "previewBtn": "معاينة",
+    "verifyBtn": "تحقق",
+    "closeModal": "إغلاق المعاينة",
+    "prevCert": "الشهادة السابقة",
+    "nextCert": "الشهادة التالية",
+    "issuerLabel": "الجهة المانحة",
+    "skillsLabel": "المهارات المعتمدة",
+    "verifyOfficialBtn": "التحقق الرسمي من الشهادة"
   }
 }

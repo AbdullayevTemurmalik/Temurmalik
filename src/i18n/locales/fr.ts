@@ -6,6 +6,7 @@ export const fr: Dictionary = {
     "expertise": "Expertise",
     "techStack": "Stack Tech",
     "projects": "Projets",
+    "certificates": "Certificats",
     "contact": "Contact",
     "themeDark": "Mode sombre",
     "themeLight": "Mode clair",
@@ -216,7 +217,7 @@ export const fr: Dictionary = {
     "decisionsTitle": "Décisions techniques majeures"
   },
   "approach": {
-    "label": "04 / Démarche",
+    "label": "05 / Démarche",
     "heading": "Un rythme d'ingénierie méthodique.",
     "subtitle": "Un flux de travail rigoureux allant de la compréhension du besoin au déploiement sécurisé en production.",
     "phasePrefix": "Phase",
@@ -241,7 +242,7 @@ export const fr: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Contact",
+    "label": "06 / Contact",
     "heading": "Bâtissons quelque chose de grand.",
     "subtitle": "Je suis ouvert aux discussions concernant des contrats d'ingénierie backend, le développement de produits full-stack et des intégrations d'IA.",
     "utcNote": "Basé en Ouzbékistan (UTC+5)",
@@ -261,5 +262,27 @@ export const fr: Dictionary = {
   "intro": {
     "skip": "Passer [ESC]",
     "skipAria": "Passer l'animation d'introduction"
+  },
+  "certificates": {
+    "label": "04 / Certifications",
+    "heading": "Certifications et diplômes vérifiés.",
+    "subtitle": "Certifications officielles en ingénierie IA par Anthropic Claude Academy et en développement web par Algoritm Ta'lim.",
+    "verifiedBadge": "Vérifié",
+    "verifiedCountLabel": "{count} Certifications Vérifiées",
+    "filterAll": "Toutes",
+    "filterAi": "IA & Claude",
+    "filterEngineering": "Ingénierie Web",
+    "issuedLabel": "Délivré le",
+    "credentialIdLabel": "ID du Certificat",
+    "copyId": "Copier l'ID",
+    "copiedId": "Copié !",
+    "previewBtn": "Inspecter",
+    "verifyBtn": "Vérifier",
+    "closeModal": "Fermer l'aperçu",
+    "prevCert": "Certificat précédent",
+    "nextCert": "Certificat suivant",
+    "issuerLabel": "Organisme Émetteur",
+    "skillsLabel": "Compétences Validées",
+    "verifyOfficialBtn": "Vérifier le Certificat Officiel"
   }
 };

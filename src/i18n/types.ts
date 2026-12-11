@@ -4,6 +4,7 @@ export interface Dictionary {
     expertise: string;
     techStack: string;
     projects: string;
+    certificates: string;
     contact: string;
     themeDark: string;
     themeLight: string;
@@ -145,6 +146,28 @@ export interface Dictionary {
       title: string;
       description: string;
     }>;
+  };
+  certificates: {
+    label: string;
+    heading: string;
+    subtitle: string;
+    verifiedBadge: string;
+    verifiedCountLabel: string;
+    filterAll: string;
+    filterAi: string;
+    filterEngineering: string;
+    issuedLabel: string;
+    credentialIdLabel: string;
+    copyId: string;
+    copiedId: string;
+    previewBtn: string;
+    verifyBtn: string;
+    closeModal: string;
+    prevCert: string;
+    nextCert: string;
+    issuerLabel: string;
+    skillsLabel: string;
+    verifyOfficialBtn: string;
   };
   contact: {
     label: string;

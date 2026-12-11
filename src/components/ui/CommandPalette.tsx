@@ -116,8 +116,16 @@ export function CommandPalette() {
       action: () => navigateToSection("projects")
     },
     {
+      id: "nav-certificates",
+      title: `05 / ${t.nav.certificates}`,
+      subtitle: t.certificates.heading,
+      category: "Navigation",
+      icon: ArrowRight,
+      action: () => navigateToSection("certificates")
+    },
+    {
       id: "nav-contact",
-      title: `05 / ${t.nav.contact}`,
+      title: `06 / ${t.nav.contact}`,
       subtitle: t.contact.heading,
       category: "Navigation",
       icon: ArrowRight,

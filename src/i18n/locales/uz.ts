@@ -6,6 +6,7 @@ export const uz: Dictionary = {
     "expertise": "Yönalişlar",
     "techStack": "Texnologiyalar",
     "projects": "Loyihalar",
+    "certificates": "Sertifikatlar",
     "contact": "Boğlaniş",
     "themeDark": "Tungi rejim",
     "themeLight": "Kunduzgi rejim",
@@ -216,7 +217,7 @@ export const uz: Dictionary = {
     "decisionsTitle": "Asosiy Texnik Qarorlar"
   },
   "approach": {
-    "label": "04 / Yondaşuv",
+    "label": "05 / Yondaşuv",
     "heading": "Tartibli muhandislik maromi.",
     "subtitle": "Muammoni aniqlaşdan tortib, barqaror production tizimini işga tuşirişgaça bölgan aniq bosqiçlar.",
     "phasePrefix": "Bosqiç",
@@ -241,7 +242,7 @@ export const uz: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Boğlaniş",
+    "label": "06 / Boğlaniş",
     "heading": "Keling, ajoyib loyiha yaratamiz.",
     "subtitle": "Backend muhandisligi böyiça şartnomalar, full-stack mahsulotlar yaratiş va amaliy sun’iy intellekt integratsiyalari böyiça muloqotga tayyorman.",
     "utcNote": "Özbekistondan faoliyat yuritaman (UTC+5)",
@@ -261,5 +262,27 @@ export const uz: Dictionary = {
   "intro": {
     "skip": "Ötkazib yuboriş [ESC]",
     "skipAria": "Kiriş animatsiyasini ötkazib yuboriş"
+  },
+  "certificates": {
+    "label": "04 / Sertifikatlar",
+    "heading": "Tasdiqlangan sertifikat va diplomlar.",
+    "subtitle": "Anthropic Claude Academy sun'iy intellekt yo'nalishi hamda Algoritm Ta'lim markazining veb-dasturlash bo'yicha rasmiy sertifikatlari.",
+    "verifiedBadge": "Tasdiqlangan",
+    "verifiedCountLabel": "{count} ta rasmiy sertifikat",
+    "filterAll": "Barchasi",
+    "filterAi": "AI va Claude",
+    "filterEngineering": "Veb Muhandislik",
+    "issuedLabel": "Berilgan sana",
+    "credentialIdLabel": "Sertifikat ID",
+    "copyId": "ID nusxalash",
+    "copiedId": "Nusxalandi!",
+    "previewBtn": "Kattalashtirish",
+    "verifyBtn": "Tekshirish",
+    "closeModal": "Sertifikat oynasini yopish",
+    "prevCert": "Oldingi sertifikat",
+    "nextCert": "Keyingi sertifikat",
+    "issuerLabel": "Bergan tashkilot",
+    "skillsLabel": "Tasdiqlangan ko'nikmalar",
+    "verifyOfficialBtn": "Rasmiy saytda tekshirish"
   }
 };

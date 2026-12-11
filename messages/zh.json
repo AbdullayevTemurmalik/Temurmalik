@@ -4,6 +4,7 @@
     "expertise": "专业领域",
     "techStack": "技术栈",
     "projects": "精选项目",
+    "certificates": "证书认证",
     "contact": "联系方式",
     "themeDark": "深色模式",
     "themeLight": "浅色模式",
@@ -214,7 +215,7 @@
     "decisionsTitle": "关键技术决策拆解"
   },
   "approach": {
-    "label": "04 / 工程哲学",
+    "label": "05 / 工程哲学",
     "heading": "严谨自律的工程节奏。",
     "subtitle": "从精确剖析业务痛点，到稳健部署高可靠生产环境的标准化闭环流程。",
     "phasePrefix": "阶段",
@@ -239,7 +240,7 @@
     ]
   },
   "contact": {
-    "label": "05 / 商务联系",
+    "label": "06 / 商务联系",
     "heading": "携手打造卓越的数字系统。",
     "subtitle": "随时欢迎洽谈后端高并发开发、全栈端到端产品研发及实用型 AI 落地应用合作。",
     "utcNote": "所在地：乌兹别克斯坦 (UTC+5)",
@@ -259,5 +260,27 @@
   "intro": {
     "skip": "跳过 [ESC]",
     "skipAria": "跳过开场动画"
+  },
+  "certificates": {
+    "label": "04 / 认证证书",
+    "heading": "官方认证与结业证书。",
+    "subtitle": "来自 Anthropic Claude Academy 的人工智能工程认证与 Algoritm Ta'lim 的全栈 Web 开发官方证书。",
+    "verifiedBadge": "已认证",
+    "verifiedCountLabel": "{count} 项官方认证",
+    "filterAll": "全部证书",
+    "filterAi": "AI 与 Claude",
+    "filterEngineering": "Web 工程",
+    "issuedLabel": "颁发日期",
+    "credentialIdLabel": "证书编号",
+    "copyId": "复制编号",
+    "copiedId": "已复制!",
+    "previewBtn": "查看大图",
+    "verifyBtn": "验证",
+    "closeModal": "关闭证书预览",
+    "prevCert": "上一张证书",
+    "nextCert": "下一张证书",
+    "issuerLabel": "颁发机构",
+    "skillsLabel": "认证技能",
+    "verifyOfficialBtn": "前往官网验证"
   }
 }

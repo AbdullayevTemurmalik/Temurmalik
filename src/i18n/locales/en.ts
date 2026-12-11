@@ -6,6 +6,7 @@ export const en: Dictionary = {
     "expertise": "Expertise",
     "techStack": "Tech Stack",
     "projects": "Projects",
+    "certificates": "Certificates",
     "contact": "Contact",
     "themeDark": "Dark mode",
     "themeLight": "Light mode",
@@ -216,7 +217,7 @@ export const en: Dictionary = {
     "decisionsTitle": "Key Technical Decisions"
   },
   "approach": {
-    "label": "04 / Approach",
+    "label": "05 / Approach",
     "heading": "Disciplined engineering rhythm.",
     "subtitle": "A methodical workflow from problem definition to hardened production deployment.",
     "phasePrefix": "Phase",
@@ -241,7 +242,7 @@ export const en: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Contact",
+    "label": "06 / Contact",
     "heading": "Let's build something great.",
     "subtitle": "I'm open to discussing backend engineering contracts, full-stack product development, and practical AI integrations.",
     "utcNote": "Operating from Uzbekistan (UTC+5)",
@@ -261,5 +262,27 @@ export const en: Dictionary = {
   "intro": {
     "skip": "Skip [ESC]",
     "skipAria": "Skip introductory animation"
+  },
+  "certificates": {
+    "label": "04 / Certifications",
+    "heading": "Verified credentials & diplomas.",
+    "subtitle": "Official certifications in AI engineering from Anthropic Claude Academy and full-stack web development from Algoritm Ta'lim.",
+    "verifiedBadge": "Verified",
+    "verifiedCountLabel": "{count} Verified Credentials",
+    "filterAll": "All Credentials",
+    "filterAi": "AI & Claude",
+    "filterEngineering": "Web Engineering",
+    "issuedLabel": "Issued",
+    "credentialIdLabel": "Credential ID",
+    "copyId": "Copy ID",
+    "copiedId": "Copied!",
+    "previewBtn": "Inspect Certificate",
+    "verifyBtn": "Verify",
+    "closeModal": "Close certificate preview",
+    "prevCert": "Previous certificate",
+    "nextCert": "Next certificate",
+    "issuerLabel": "Issuing Organization",
+    "skillsLabel": "Validated Competencies",
+    "verifyOfficialBtn": "Verify Official Credential"
   }
 };

@@ -8,6 +8,7 @@ import { About } from "@/components/sections/About";
 import { Expertise } from "@/components/sections/Expertise";
 import { TechStack } from "@/components/sections/TechStack";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { TechMarquee } from "@/components/ui/TechMarquee";
@@ -179,6 +180,7 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
       />
       <TechStack />
       <ProjectsSection />
+      <CertificatesSection />
       <Approach />
       <Contact />
     </>

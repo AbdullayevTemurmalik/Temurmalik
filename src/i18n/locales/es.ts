@@ -6,6 +6,7 @@ export const es: Dictionary = {
     "expertise": "Especialidad",
     "techStack": "Stack Tecnológico",
     "projects": "Proyectos",
+    "certificates": "Certificados",
     "contact": "Contacto",
     "themeDark": "Modo oscuro",
     "themeLight": "Modo claro",
@@ -216,7 +217,7 @@ export const es: Dictionary = {
     "decisionsTitle": "Decisiones técnicas clave"
   },
   "approach": {
-    "label": "04 / Metodología",
+    "label": "05 / Metodología",
     "heading": "Ritmo de ingeniería disciplinado.",
     "subtitle": "Un flujo metódico desde la definición del problema hasta el despliegue seguro en producción.",
     "phasePrefix": "Fase",
@@ -241,7 +242,7 @@ export const es: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Contacto",
+    "label": "06 / Contacto",
     "heading": "Construyamos algo extraordinario.",
     "subtitle": "Estoy abierto a discutir contratos de ingeniería backend, desarrollo de productos full-stack e integraciones de IA.",
     "utcNote": "Operando desde Uzbekistán (UTC+5)",
@@ -261,5 +262,27 @@ export const es: Dictionary = {
   "intro": {
     "skip": "Saltar [ESC]",
     "skipAria": "Saltar animación de introducción"
+  },
+  "certificates": {
+    "label": "04 / Certificaciones",
+    "heading": "Credenciales y diplomas verificados.",
+    "subtitle": "Certificaciones oficiales en ingeniería de IA por Anthropic Claude Academy y desarrollo web por Algoritm Ta'lim.",
+    "verifiedBadge": "Verificado",
+    "verifiedCountLabel": "{count} Credenciales Verificadas",
+    "filterAll": "Todas",
+    "filterAi": "IA y Claude",
+    "filterEngineering": "Ingeniería Web",
+    "issuedLabel": "Emitido",
+    "credentialIdLabel": "ID de Credencial",
+    "copyId": "Copiar ID",
+    "copiedId": "¡Copiado!",
+    "previewBtn": "Inspeccionar",
+    "verifyBtn": "Verificar",
+    "closeModal": "Cerrar vista previa",
+    "prevCert": "Certificado anterior",
+    "nextCert": "Siguiente certificado",
+    "issuerLabel": "Entidad Emisora",
+    "skillsLabel": "Competencias Validadas",
+    "verifyOfficialBtn": "Verificar Credencial Oficial"
   }
 };

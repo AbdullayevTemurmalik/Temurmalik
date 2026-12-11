@@ -33,6 +33,7 @@ export function Header() {
     { label: t.nav.expertise, href: `/${locale}#expertise`, sectionId: "expertise" },
     { label: t.nav.techStack, href: `/${locale}#tech-stack`, sectionId: "tech-stack" },
     { label: t.nav.projects, href: `/${locale}#projects`, sectionId: "projects" },
+    { label: t.nav.certificates, href: `/${locale}#certificates`, sectionId: "certificates" },
     { label: t.nav.contact, href: `/${locale}#contact`, sectionId: "contact" }
   ];
 

@@ -6,6 +6,7 @@ export const it: Dictionary = {
     "expertise": "Competenze",
     "techStack": "Stack Tecnologico",
     "projects": "Progetti",
+    "certificates": "Certificati",
     "contact": "Contatti",
     "themeDark": "Modalità scura",
     "themeLight": "Modalità chiara",
@@ -216,7 +217,7 @@ export const it: Dictionary = {
     "decisionsTitle": "Decisioni tecniche chiave"
   },
   "approach": {
-    "label": "04 / Metodo di Lavoro",
+    "label": "05 / Metodo di Lavoro",
     "heading": "Un ritmo ingegneristico disciplinato.",
     "subtitle": "Un flusso metodico che va dall'analisi iniziale al rilascio sicuro in produzione.",
     "phasePrefix": "Fase",
@@ -241,7 +242,7 @@ export const it: Dictionary = {
     ]
   },
   "contact": {
-    "label": "05 / Contatto",
+    "label": "06 / Contatto",
     "heading": "Costruiamo qualcosa di straordinario.",
     "subtitle": "Sono a disposizione per discutere contratti di ingegneria backend, sviluppo di prodotti full-stack e integrazioni AI.",
     "utcNote": "Opero dall'Uzbekistan (UTC+5)",
@@ -261,5 +262,27 @@ export const it: Dictionary = {
   "intro": {
     "skip": "Salta [ESC]",
     "skipAria": "Salta l'animazione introduttiva"
+  },
+  "certificates": {
+    "label": "04 / Certificazioni",
+    "heading": "Credenziali e diplomi verificati.",
+    "subtitle": "Certificazioni ufficiali in ingegneria IA di Anthropic Claude Academy e sviluppo web di Algoritm Ta'lim.",
+    "verifiedBadge": "Verificato",
+    "verifiedCountLabel": "{count} Credenziali Verificate",
+    "filterAll": "Tutte",
+    "filterAi": "IA & Claude",
+    "filterEngineering": "Ingegneria Web",
+    "issuedLabel": "Rilasciato",
+    "credentialIdLabel": "ID Credenziale",
+    "copyId": "Copia ID",
+    "copiedId": "Copiato!",
+    "previewBtn": "Esamina",
+    "verifyBtn": "Verifica",
+    "closeModal": "Chiudi anteprima",
+    "prevCert": "Certificato precedente",
+    "nextCert": "Certificato successivo",
+    "issuerLabel": "Ente Rilasciante",
+    "skillsLabel": "Competenze Validate",
+    "verifyOfficialBtn": "Verifica Credenziale Ufficiale"
   }
 };
