@@ -29,8 +29,103 @@ export interface CertificateItem {
 
 export const certificates: CertificateItem[] = [
   {
-    id: "claude-code-101",
+    id: "claude-code-in-action",
     number: "01",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "4d4efbf565bd91ec6c6659b5af26dea6",
+    shortCredentialId: "4d4efbf5...af26dea6",
+    issuedIso: "2026-12-11",
+    verifyUrl: "https://academy.claude.com/verify/4d4efbf565bd91ec6c6659b5af26dea6",
+    imageSrc: "/images/certificates/claude-code-in-action.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "primary",
+    skills: ["Claude Code", "Hooks & MCP", "Subagents", "Production Workflows"],
+    translations: {
+      en: {
+        title: "Claude Code in Action",
+        track: "Applied Agentic Systems",
+        description:
+          "Advanced hands-on badge certifying real-world agentic engineering with Claude Code, including MCP integrations, custom hooks, subagent orchestration, and Git workflows.",
+        issuedDisplay: "Dec 11, 2026"
+      },
+      uz: {
+        title: "Claude Code in Action",
+        track: "Amaliy Agentli Tizimlar",
+        description:
+          "Claude Code bilan real loyihalarda MCP integratsiyasi, maxsus hooklar, subagent orkestratsiyasi va Git jarayonlarini boshqarish bo'yicha amaliy sertifikat.",
+        issuedDisplay: "11-dek, 2026"
+      },
+      ru: {
+        title: "Claude Code in Action",
+        track: "Прикладные агентные системы",
+        description:
+          "Практический сертификат по применению Claude Code в реальных проектах: интеграции MCP, хуки, оркестрация субагентов и автоматизация Git-процессов.",
+        issuedDisplay: "11 дек, 2026"
+      },
+      zh: {
+        title: "Claude Code in Action",
+        track: "智能体实战工程",
+        description:
+          "认证掌握基于 Claude Code 的实战开发体系，涵盖 MCP 集成、自定义 Hooks、子智能体编排与 Git 工程自动化工作流。",
+        issuedDisplay: "2026年12月11日"
+      },
+      es: {
+        title: "Claude Code in Action",
+        track: "Sistemas Agénticos Aplicados",
+        description:
+          "Insignia práctica que certifica ingeniería real con Claude Code, incluyendo integraciones MCP, hooks personalizados, subagentes y flujos con Git.",
+        issuedDisplay: "11 dic 2026"
+      },
+      fr: {
+        title: "Claude Code in Action",
+        track: "Systèmes Agentiques Appliqués",
+        description:
+          "Badge pratique validant l'ingénierie avancée avec Claude Code : intégrations MCP, hooks personnalisés, orchestration de sous-agents et workflows Git.",
+        issuedDisplay: "11 déc. 2026"
+      },
+      ja: {
+        title: "Claude Code in Action",
+        track: "実践エージェント開発",
+        description:
+          "Claude Code による MCP 連携、カスタムフック、サブエージェント協調、Git 自動化ワークフローの実践力を証明する認定バッジ。",
+        issuedDisplay: "2026年12月11日"
+      },
+      de: {
+        title: "Claude Code in Action",
+        track: "Angewandte Agenten-Systeme",
+        description:
+          "Praxiszertifikat für fortgeschrittenes Engineering mit Claude Code, einschließlich MCP-Integrationen, Hooks, Subagenten-Orchestrierung und Git-Workflows.",
+        issuedDisplay: "11. Dez. 2026"
+      },
+      it: {
+        title: "Claude Code in Action",
+        track: "Sistemi Agentici Applicati",
+        description:
+          "Badge pratico sull'ingegneria applicata con Claude Code, incluse integrazioni MCP, hook personalizzati, orchestrazione di subagenti e flussi Git.",
+        issuedDisplay: "11 dic 2026"
+      },
+      tr: {
+        title: "Claude Code in Action",
+        track: "Uygulamalı Ajan Sistemleri",
+        description:
+          "Claude Code ile MCP entegrasyonları, özel hooklar, alt ajan orkestrasyonu ve Git iş akışlarını kapsayan ileri seviye uygulamalı başarı sertifikası.",
+        issuedDisplay: "11 Ara 2026"
+      },
+      ar: {
+        title: "Claude Code in Action",
+        track: "أنظمة الوكلاء التطبيقية",
+        description:
+          "شارة عملية معتمدة في الهندسة الواقعية باستخدام Claude Code، وتشمل تكاملات MCP والخطافات المخصصة وتنسيق الوكلاء الفرعيين وسير عمل Git.",
+        issuedDisplay: "11 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "claude-code-101",
+    number: "02",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -125,7 +220,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: "claude-101",
-    number: "02",
+    number: "03",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -220,7 +315,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: "algoritm-backend",
-    number: "03",
+    number: "04",
     category: "engineering",
     issuer: "Algoritm Ta'lim · Algoritm Edu",
     issuerShort: "Algoritm Edu",
@@ -315,7 +410,7 @@ export const certificates: CertificateItem[] = [
   },
   {
     id: "algoritm-frontend",
-    number: "04",
+    number: "05",
     category: "engineering",
     issuer: "Algoritm Ta'lim · Algoritm Edu",
     issuerShort: "Algoritm Edu",
