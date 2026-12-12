@@ -502,5 +502,290 @@ export const certificates: CertificateItem[] = [
         issuedDisplay: "11 ديسمبر 2026"
       }
     }
+  },
+  {
+    id: "intro-mcp",
+    number: "06",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "103aca5ea27b7c724b6ec61152ef242f",
+    shortCredentialId: "103aca5e...152ef242f",
+    issuedIso: "2026-12-12",
+    verifyUrl: "https://academy.claude.com/verify/103aca5ea27b7c724b6ec61152ef242f",
+    imageSrc: "/images/certificates/intro-mcp.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "primary",
+    skills: ["Model Context Protocol", "MCP Servers", "Tool Integrations", "AI Context"],
+    translations: {
+      en: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP & Tool Architecture",
+        description:
+          "Official Anthropic Claude Academy credential validating mastery of Model Context Protocol (MCP) servers, structured tool definitions, and standardized AI-to-system integrations.",
+        issuedDisplay: "Dec 12, 2026"
+      },
+      uz: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP va Tool Arxitekturasi",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan Model Context Protocol (MCP) serverlari, vosita (tool) integratsiyalari va AI tizimlararo standart ulanishlar bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "12-dek, 2026"
+      },
+      ru: {
+        title: "Introduction to Model Context Protocol",
+        track: "Архитектура MCP и инструментов",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по Model Context Protocol (MCP): построение MCP-серверов, описание инструментов и стандартизированная интеграция ИИ.",
+        issuedDisplay: "12 дек, 2026"
+      },
+      zh: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP 与工具架构",
+        description:
+          "Anthropic Claude Academy 官方认证，涵盖模型上下文协议（MCP）服务器构建、结构化工具定义以及标准化 AI 系统集成。",
+        issuedDisplay: "2026年12月12日"
+      },
+      es: {
+        title: "Introduction to Model Context Protocol",
+        track: "Arquitectura MCP y Herramientas",
+        description:
+          "Credencial oficial de Anthropic Claude Academy que valida el dominio de servidores Model Context Protocol (MCP), definición de herramientas e integraciones estándar de IA.",
+        issuedDisplay: "12 dic 2026"
+      },
+      fr: {
+        title: "Introduction to Model Context Protocol",
+        track: "Architecture MCP & Outils",
+        description:
+          "Certification officielle d'Anthropic Claude Academy validant la conception de serveurs Model Context Protocol (MCP), les outils structurés et les intégrations IA standardisées.",
+        issuedDisplay: "12 déc. 2026"
+      },
+      ja: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP ＆ ツール設計",
+        description:
+          "Model Context Protocol（MCP）サーバー構築、構造化ツール定義、標準化された AI システム連携の修得を証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月12日"
+      },
+      de: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP- & Tool-Architektur",
+        description:
+          "Offizielles Zertifikat der Anthropic Claude Academy für Model Context Protocol (MCP) Server, strukturierte Tool-Definitionen und standardisierte KI-Integrationen.",
+        issuedDisplay: "12. Dez. 2026"
+      },
+      it: {
+        title: "Introduction to Model Context Protocol",
+        track: "Architettura MCP e Strumenti",
+        description:
+          "Credenziale ufficiale Anthropic Claude Academy dedicata a server Model Context Protocol (MCP), definizione strutturata di tool e integrazioni AI standardizzate.",
+        issuedDisplay: "12 dic 2026"
+      },
+      tr: {
+        title: "Introduction to Model Context Protocol",
+        track: "MCP ve Araç Mimarisi",
+        description:
+          "Anthropic Claude Academy tarafından verilen Model Context Protocol (MCP) sunucuları, yapılandırılmış araç tanımları ve standart yapay zeka entegrasyonu sertifikası.",
+        issuedDisplay: "12 Ara 2026"
+      },
+      ar: {
+        title: "Introduction to Model Context Protocol",
+        track: "معمارية MCP والأدوات",
+        description:
+          "شهادة رسمية من Anthropic Claude Academy توثق إتقان خوادم Model Context Protocol (MCP)، تعريف الأدوات المهيكلة، وتكاملات الذكاء الاصطناعي القياسية.",
+        issuedDisplay: "12 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "claude-platform-101",
+    number: "07",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "34cfa0acf8788af6ae146f3aebb9f87e",
+    shortCredentialId: "34cfa0ac...aebb9f87e",
+    issuedIso: "2026-12-12",
+    verifyUrl: "https://academy.claude.com/verify/34cfa0acf8788af6ae146f3aebb9f87e",
+    imageSrc: "/images/certificates/claude-platform-101.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "highlight",
+    skills: ["Anthropic API", "Tool Use", "Streaming & SDK", "AI Production"],
+    translations: {
+      en: {
+        title: "Claude Platform 101",
+        track: "Anthropic Developer Platform",
+        description:
+          "Verified developer credential covering the Anthropic Messages API, structured tool use, streaming responses, evaluation workflows, and production platform engineering.",
+        issuedDisplay: "Dec 12, 2026"
+      },
+      uz: {
+        title: "Claude Platform 101",
+        track: "Anthropic Dasturchi Platformasi",
+        description:
+          "Anthropic Messages API, tool calling, streaming javoblar va Claude Platform bazasida production AI ilovalar qurish bo'yicha tasdiqlangan rasmiy sertifikat.",
+        issuedDisplay: "12-dek, 2026"
+      },
+      ru: {
+        title: "Claude Platform 101",
+        track: "Платформа разработчика Anthropic",
+        description:
+          "Официальный сертификат разработчика по Anthropic Messages API, вызову инструментов, стримингу ответов и созданию production-решений на платформе Claude.",
+        issuedDisplay: "12 дек, 2026"
+      },
+      zh: {
+        title: "Claude Platform 101",
+        track: "Anthropic 开发者平台",
+        description:
+          "认证掌握 Anthropic Messages API、工具调用、流式响应与基于 Claude 平台的生产级 AI 应用开发能力。",
+        issuedDisplay: "2026年12月12日"
+      },
+      es: {
+        title: "Claude Platform 101",
+        track: "Plataforma de Desarrollo Anthropic",
+        description:
+          "Credencial verificada para desarrolladores sobre la API de Anthropic, uso de herramientas, respuestas en streaming e ingeniería AI en producción.",
+        issuedDisplay: "12 dic 2026"
+      },
+      fr: {
+        title: "Claude Platform 101",
+        track: "Plateforme Développeur Anthropic",
+        description:
+          "Certification développeur validant la maîtrise de l'API Messages d'Anthropic, de l'appel d'outils, du streaming et du déploiement IA en production.",
+        issuedDisplay: "12 déc. 2026"
+      },
+      ja: {
+        title: "Claude Platform 101",
+        track: "Anthropic 開発者プラットフォーム",
+        description:
+          "Anthropic Messages API、ツール呼び出し、ストリーミング応答、および本番 AI システム構築の実践力を証明する認定バッジ。",
+        issuedDisplay: "2026年12月12日"
+      },
+      de: {
+        title: "Claude Platform 101",
+        track: "Anthropic Entwicklerplattform",
+        description:
+          "Verifiziertes Entwicklerzertifikat für die Anthropic Messages API, Tool-Use, Streaming-Antworten und produktive KI-Plattform-Architektur.",
+        issuedDisplay: "12. Dez. 2026"
+      },
+      it: {
+        title: "Claude Platform 101",
+        track: "Piattaforma Sviluppatori Anthropic",
+        description:
+          "Credenziale per sviluppatori dedicata ad Anthropic Messages API, tool use, streaming delle risposte e ingegneria AI in produzione.",
+        issuedDisplay: "12 dic 2026"
+      },
+      tr: {
+        title: "Claude Platform 101",
+        track: "Anthropic Geliştirici Platformu",
+        description:
+          "Anthropic Messages API, araç kullanımı, akış yanıtları ve Claude Platform üzerinde prodüksiyon yapay zeka geliştirme yetkinlik sertifikası.",
+        issuedDisplay: "12 Ara 2026"
+      },
+      ar: {
+        title: "Claude Platform 101",
+        track: "منصة مطوري Anthropic",
+        description:
+          "شهادة مطور معتمدة تغطي واجهة Anthropic Messages API، استدعاء الأدوات، البث المباشر للردود، وهندسة تطبيقات الذكاء الاصطناعي الإنتاجية.",
+        issuedDisplay: "12 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "intro-claude-tag",
+    number: "08",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "2d3a21bc9b3c508e5fc6090e296f8d22",
+    shortCredentialId: "2d3a21bc...96f8d22",
+    issuedIso: "2026-12-12",
+    verifyUrl: "https://academy.claude.com/verify/2d3a21bc9b3c508e5fc6090e296f8d22",
+    imageSrc: "/images/certificates/intro-claude-tag.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "secondary",
+    skills: ["Claude Tag", "Structured XML", "Prompt Markup", "AI Workflows"],
+    translations: {
+      en: {
+        title: "Introduction to Claude Tag",
+        track: "Structured AI Workflows",
+        description:
+          "Completed Anthropic Claude Academy training on Claude Tag workflows, structured markup patterns, and clean collaborative AI interaction practices.",
+        issuedDisplay: "Dec 12, 2026"
+      },
+      uz: {
+        title: "Introduction to Claude Tag",
+        track: "Tuzilmali AI Jarayonlari",
+        description:
+          "Anthropic Claude Academy dasturi bo'yicha Claude Tag mexanizmlari, tuzilmali belgilash va jamoaviy AI jarayonlarini boshqarish bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "12-dek, 2026"
+      },
+      ru: {
+        title: "Introduction to Claude Tag",
+        track: "Структурированные AI-процессы",
+        description:
+          "Сертификат Anthropic Claude Academy по работе с Claude Tag, структурированной разметкой и выстраиванию эффективных рабочих процессов с ИИ.",
+        issuedDisplay: "12 дек, 2026"
+      },
+      zh: {
+        title: "Introduction to Claude Tag",
+        track: "结构化 AI 工作流",
+        description:
+          "完成 Anthropic Claude Academy「Claude Tag」课程认证，掌握结构化标签体系与高效的 AI 协作工作流。",
+        issuedDisplay: "2026年12月12日"
+      },
+      es: {
+        title: "Introduction to Claude Tag",
+        track: "Flujos Estructurados de IA",
+        description:
+          "Certificación de Anthropic Claude Academy sobre flujos con Claude Tag, patrones de marcado estructurado y prácticas colaborativas con IA.",
+        issuedDisplay: "12 dic 2026"
+      },
+      fr: {
+        title: "Introduction to Claude Tag",
+        track: "Workflows IA Structurés",
+        description:
+          "Formation certifiée Anthropic Claude Academy dédiée à Claude Tag, aux schémas de balisage structuré et aux workflows collaboratifs avec l'IA.",
+        issuedDisplay: "12 déc. 2026"
+      },
+      ja: {
+        title: "Introduction to Claude Tag",
+        track: "構造化 AI ワークフロー",
+        description:
+          "Anthropic Claude Academy による Claude Tag、構造化マークアップ設計、協調型 AI ワークフロー実践コース修了認定。",
+        issuedDisplay: "2026年12月12日"
+      },
+      de: {
+        title: "Introduction to Claude Tag",
+        track: "Strukturierte KI-Workflows",
+        description:
+          "Zertifiziertes Training der Anthropic Claude Academy zu Claude Tag, strukturierter Auszeichnung und kollaborativen KI-Arbeitsabläufen.",
+        issuedDisplay: "12. Dez. 2026"
+      },
+      it: {
+        title: "Introduction to Claude Tag",
+        track: "Workflow IA Strutturati",
+        description:
+          "Certificazione Anthropic Claude Academy dedicata a Claude Tag, pattern di markup strutturato e flussi di lavoro collaborativi con l'IA.",
+        issuedDisplay: "12 dic 2026"
+      },
+      tr: {
+        title: "Introduction to Claude Tag",
+        track: "Yapılandırılmış YZ Akışları",
+        description:
+          "Anthropic Claude Academy bünyesinde Claude Tag iş akışları, yapılandırılmış etiketleme ve iş birliğine dayalı yapay zeka pratikleri sertifikası.",
+        issuedDisplay: "12 Ara 2026"
+      },
+      ar: {
+        title: "Introduction to Claude Tag",
+        track: "مسارات الذكاء الاصطناعي المهيكلة",
+        description:
+          "شهادة تدريبية من Anthropic Claude Academy حول آليات Claude Tag، أنماط الترميز المهيكلة، وممارسات العمل التعاوني مع الذكاء الاصطناعي.",
+        issuedDisplay: "12 ديسمبر 2026"
+      }
+    }
   }
 ];
