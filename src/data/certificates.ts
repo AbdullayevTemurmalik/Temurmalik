@@ -409,103 +409,8 @@ export const certificates: CertificateItem[] = [
     }
   },
   {
-    id: "claude-101",
-    number: "05",
-    category: "ai",
-    issuer: "Claude Academy · Anthropic",
-    issuerShort: "Claude Academy",
-    credentialId: "c50f99407e382d8ded47098eaed53434",
-    shortCredentialId: "c50f9940...eaed53434",
-    issuedIso: "2026-12-11",
-    verifyUrl: "https://academy.claude.com/verify/c50f99407e382d8ded47098eaed53434",
-    imageSrc: "/images/certificates/claude-101.png",
-    imageWidth: 2200,
-    imageHeight: 1612,
-    accent: "highlight",
-    skills: ["Claude AI", "Prompt Engineering", "Applied AI", "Context Design"],
-    translations: {
-      en: {
-        title: "Claude 101",
-        track: "AI Foundations & Prompting",
-        description:
-          "Official Anthropic Claude Academy credential validating core fluency in structured prompting, context management, and practical AI integration patterns.",
-        issuedDisplay: "Dec 11, 2026"
-      },
-      uz: {
-        title: "Claude 101",
-        track: "AI Asoslari va Prompting",
-        description:
-          "Anthropic Claude Academy tomonidan berilgan tizimli prompting, kontekst boshqaruvi va amaliy AI integratsiya ko'nikmalarini tasdiqlovchi rasmiy sertifikat.",
-        issuedDisplay: "11-dek, 2026"
-      },
-      ru: {
-        title: "Claude 101",
-        track: "Основы AI и промптинг",
-        description:
-          "Официальный сертификат Anthropic Claude Academy, подтверждающий владение структурированным промптингом, управлением контекстом и практической интеграцией ИИ.",
-        issuedDisplay: "11 дек, 2026"
-      },
-      zh: {
-        title: "Claude 101",
-        track: "AI 基础与提示词工程",
-        description:
-          "Anthropic Claude Academy 官方认证，涵盖结构化提示词设计、上下文管理及实用 AI 集成模式。",
-        issuedDisplay: "2026年12月11日"
-      },
-      es: {
-        title: "Claude 101",
-        track: "Fundamentos de IA y Prompting",
-        description:
-          "Credencial oficial de Anthropic Claude Academy que valida el dominio en prompting estructurado, gestión de contexto e integración práctica de IA.",
-        issuedDisplay: "11 dic 2026"
-      },
-      fr: {
-        title: "Claude 101",
-        track: "Fondamentaux IA & Prompting",
-        description:
-          "Certification officielle d'Anthropic Claude Academy validant le prompting structuré, la gestion de contexte et l'intégration pratique de l'IA.",
-        issuedDisplay: "11 déc. 2026"
-      },
-      ja: {
-        title: "Claude 101",
-        track: "AI 基礎・プロンプト設計",
-        description:
-          "構造化プロンプト設計、コンテキスト管理、実践的な AI 連携パターンを修得したことを証明する Anthropic Claude Academy 公式認定。",
-        issuedDisplay: "2026年12月11日"
-      },
-      de: {
-        title: "Claude 101",
-        track: "KI-Grundlagen & Prompting",
-        description:
-          "Offizielles Zertifikat der Anthropic Claude Academy für strukturiertes Prompting, Kontextmanagement und praxisnahe KI-Integration.",
-        issuedDisplay: "11. Dez. 2026"
-      },
-      it: {
-        title: "Claude 101",
-        track: "Fondamenti IA e Prompting",
-        description:
-          "Credenziale ufficiale Anthropic Claude Academy che attesta competenze in prompting strutturato, gestione del contesto e integrazione pratica dell'IA.",
-        issuedDisplay: "11 dic 2026"
-      },
-      tr: {
-        title: "Claude 101",
-        track: "YZ Temelleri ve Prompt Mühendisliği",
-        description:
-          "Anthropic Claude Academy tarafından verilen yapılandırılmış prompt tasarımı, bağlam yönetimi ve pratik yapay zeka entegrasyonu yetkinlik sertifikası.",
-        issuedDisplay: "11 Ara 2026"
-      },
-      ar: {
-        title: "Claude 101",
-        track: "أساسيات الذكاء الاصطناعي والـ Prompting",
-        description:
-          "شهادة رسمية من Anthropic Claude Academy توثق إتقان هندسة الأوامر المهيكلة، إدارة السياق، وتكامل الذكاء الاصطناعي العملي.",
-        issuedDisplay: "11 ديسمبر 2026"
-      }
-    }
-  },
-  {
     id: "intro-mcp",
-    number: "06",
+    number: "05",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -599,103 +504,103 @@ export const certificates: CertificateItem[] = [
     }
   },
   {
-    id: "claude-platform-101",
-    number: "07",
+    id: "claude-101",
+    number: "06",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
-    credentialId: "34cfa0acf8788af6ae146f3aebb9f87e",
-    shortCredentialId: "34cfa0ac...aebb9f87e",
-    issuedIso: "2026-12-12",
-    verifyUrl: "https://academy.claude.com/verify/34cfa0acf8788af6ae146f3aebb9f87e",
-    imageSrc: "/images/certificates/claude-platform-101.png",
+    credentialId: "c50f99407e382d8ded47098eaed53434",
+    shortCredentialId: "c50f9940...eaed53434",
+    issuedIso: "2026-12-11",
+    verifyUrl: "https://academy.claude.com/verify/c50f99407e382d8ded47098eaed53434",
+    imageSrc: "/images/certificates/claude-101.png",
     imageWidth: 2200,
     imageHeight: 1612,
     accent: "highlight",
-    skills: ["Anthropic API", "Tool Use", "Streaming & SDK", "AI Production"],
+    skills: ["Claude AI", "Prompt Engineering", "Applied AI", "Context Design"],
     translations: {
       en: {
-        title: "Claude Platform 101",
-        track: "Anthropic Developer Platform",
+        title: "Claude 101",
+        track: "AI Foundations & Prompting",
         description:
-          "Verified developer credential covering the Anthropic Messages API, structured tool use, streaming responses, evaluation workflows, and production platform engineering.",
-        issuedDisplay: "Dec 12, 2026"
+          "Official Anthropic Claude Academy credential validating core fluency in structured prompting, context management, and practical AI integration patterns.",
+        issuedDisplay: "Dec 11, 2026"
       },
       uz: {
-        title: "Claude Platform 101",
-        track: "Anthropic Dasturchi Platformasi",
+        title: "Claude 101",
+        track: "AI Asoslari va Prompting",
         description:
-          "Anthropic Messages API, tool calling, streaming javoblar va Claude Platform bazasida production AI ilovalar qurish bo'yicha tasdiqlangan rasmiy sertifikat.",
-        issuedDisplay: "12-dek, 2026"
+          "Anthropic Claude Academy tomonidan berilgan tizimli prompting, kontekst boshqaruvi va amaliy AI integratsiya ko'nikmalarini tasdiqlovchi rasmiy sertifikat.",
+        issuedDisplay: "11-dek, 2026"
       },
       ru: {
-        title: "Claude Platform 101",
-        track: "Платформа разработчика Anthropic",
+        title: "Claude 101",
+        track: "Основы AI и промптинг",
         description:
-          "Официальный сертификат разработчика по Anthropic Messages API, вызову инструментов, стримингу ответов и созданию production-решений на платформе Claude.",
-        issuedDisplay: "12 дек, 2026"
+          "Официальный сертификат Anthropic Claude Academy, подтверждающий владение структурированным промптингом, управлением контекстом и практической интеграцией ИИ.",
+        issuedDisplay: "11 дек, 2026"
       },
       zh: {
-        title: "Claude Platform 101",
-        track: "Anthropic 开发者平台",
+        title: "Claude 101",
+        track: "AI 基础与提示词工程",
         description:
-          "认证掌握 Anthropic Messages API、工具调用、流式响应与基于 Claude 平台的生产级 AI 应用开发能力。",
-        issuedDisplay: "2026年12月12日"
+          "Anthropic Claude Academy 官方认证，涵盖结构化提示词设计、上下文管理及实用 AI 集成模式。",
+        issuedDisplay: "2026年12月11日"
       },
       es: {
-        title: "Claude Platform 101",
-        track: "Plataforma de Desarrollo Anthropic",
+        title: "Claude 101",
+        track: "Fundamentos de IA y Prompting",
         description:
-          "Credencial verificada para desarrolladores sobre la API de Anthropic, uso de herramientas, respuestas en streaming e ingeniería AI en producción.",
-        issuedDisplay: "12 dic 2026"
+          "Credencial oficial de Anthropic Claude Academy que valida el dominio en prompting estructurado, gestión de contexto e integración práctica de IA.",
+        issuedDisplay: "11 dic 2026"
       },
       fr: {
-        title: "Claude Platform 101",
-        track: "Plateforme Développeur Anthropic",
+        title: "Claude 101",
+        track: "Fondamentaux IA & Prompting",
         description:
-          "Certification développeur validant la maîtrise de l'API Messages d'Anthropic, de l'appel d'outils, du streaming et du déploiement IA en production.",
-        issuedDisplay: "12 déc. 2026"
+          "Certification officielle d'Anthropic Claude Academy validant le prompting structuré, la gestion de contexte et l'intégration pratique de l'IA.",
+        issuedDisplay: "11 déc. 2026"
       },
       ja: {
-        title: "Claude Platform 101",
-        track: "Anthropic 開発者プラットフォーム",
+        title: "Claude 101",
+        track: "AI 基礎・プロンプト設計",
         description:
-          "Anthropic Messages API、ツール呼び出し、ストリーミング応答、および本番 AI システム構築の実践力を証明する認定バッジ。",
-        issuedDisplay: "2026年12月12日"
+          "構造化プロンプト設計、コンテキスト管理、実践的な AI 連携パターンを修得したことを証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月11日"
       },
       de: {
-        title: "Claude Platform 101",
-        track: "Anthropic Entwicklerplattform",
+        title: "Claude 101",
+        track: "KI-Grundlagen & Prompting",
         description:
-          "Verifiziertes Entwicklerzertifikat für die Anthropic Messages API, Tool-Use, Streaming-Antworten und produktive KI-Plattform-Architektur.",
-        issuedDisplay: "12. Dez. 2026"
+          "Offizielles Zertifikat der Anthropic Claude Academy für strukturiertes Prompting, Kontextmanagement und praxisnahe KI-Integration.",
+        issuedDisplay: "11. Dez. 2026"
       },
       it: {
-        title: "Claude Platform 101",
-        track: "Piattaforma Sviluppatori Anthropic",
+        title: "Claude 101",
+        track: "Fondamenti IA e Prompting",
         description:
-          "Credenziale per sviluppatori dedicata ad Anthropic Messages API, tool use, streaming delle risposte e ingegneria AI in produzione.",
-        issuedDisplay: "12 dic 2026"
+          "Credenziale ufficiale Anthropic Claude Academy che attesta competenze in prompting strutturato, gestione del contesto e integrazione pratica dell'IA.",
+        issuedDisplay: "11 dic 2026"
       },
       tr: {
-        title: "Claude Platform 101",
-        track: "Anthropic Geliştirici Platformu",
+        title: "Claude 101",
+        track: "YZ Temelleri ve Prompt Mühendisliği",
         description:
-          "Anthropic Messages API, araç kullanımı, akış yanıtları ve Claude Platform üzerinde prodüksiyon yapay zeka geliştirme yetkinlik sertifikası.",
-        issuedDisplay: "12 Ara 2026"
+          "Anthropic Claude Academy tarafından verilen yapılandırılmış prompt tasarımı, bağlam yönetimi ve pratik yapay zeka entegrasyonu yetkinlik sertifikası.",
+        issuedDisplay: "11 Ara 2026"
       },
       ar: {
-        title: "Claude Platform 101",
-        track: "منصة مطوري Anthropic",
+        title: "Claude 101",
+        track: "أساسيات الذكاء الاصطناعي والـ Prompting",
         description:
-          "شهادة مطور معتمدة تغطي واجهة Anthropic Messages API، استدعاء الأدوات، البث المباشر للردود، وهندسة تطبيقات الذكاء الاصطناعي الإنتاجية.",
-        issuedDisplay: "12 ديسمبر 2026"
+          "شهادة رسمية من Anthropic Claude Academy توثق إتقان هندسة الأوامر المهيكلة، إدارة السياق، وتكامل الذكاء الاصطناعي العملي.",
+        issuedDisplay: "11 ديسمبر 2026"
       }
     }
   },
   {
     id: "intro-claude-tag",
-    number: "08",
+    number: "07",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -784,6 +689,101 @@ export const certificates: CertificateItem[] = [
         track: "مسارات الذكاء الاصطناعي المهيكلة",
         description:
           "شهادة تدريبية من Anthropic Claude Academy حول آليات Claude Tag، أنماط الترميز المهيكلة، وممارسات العمل التعاوني مع الذكاء الاصطناعي.",
+        issuedDisplay: "12 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "claude-platform-101",
+    number: "08",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "34cfa0acf8788af6ae146f3aebb9f87e",
+    shortCredentialId: "34cfa0ac...aebb9f87e",
+    issuedIso: "2026-12-12",
+    verifyUrl: "https://academy.claude.com/verify/34cfa0acf8788af6ae146f3aebb9f87e",
+    imageSrc: "/images/certificates/claude-platform-101.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "highlight",
+    skills: ["Anthropic API", "Tool Use", "Streaming & SDK", "AI Production"],
+    translations: {
+      en: {
+        title: "Claude Platform 101",
+        track: "Anthropic Developer Platform",
+        description:
+          "Verified developer credential covering the Anthropic Messages API, structured tool use, streaming responses, evaluation workflows, and production platform engineering.",
+        issuedDisplay: "Dec 12, 2026"
+      },
+      uz: {
+        title: "Claude Platform 101",
+        track: "Anthropic Dasturchi Platformasi",
+        description:
+          "Anthropic Messages API, tool calling, streaming javoblar va Claude Platform bazasida production AI ilovalar qurish bo'yicha tasdiqlangan rasmiy sertifikat.",
+        issuedDisplay: "12-dek, 2026"
+      },
+      ru: {
+        title: "Claude Platform 101",
+        track: "Платформа разработчика Anthropic",
+        description:
+          "Официальный сертификат разработчика по Anthropic Messages API, вызову инструментов, стримингу ответов и созданию production-решений на платформе Claude.",
+        issuedDisplay: "12 дек, 2026"
+      },
+      zh: {
+        title: "Claude Platform 101",
+        track: "Anthropic 开发者平台",
+        description:
+          "认证掌握 Anthropic Messages API、工具调用、流式响应与基于 Claude 平台的生产级 AI 应用开发能力。",
+        issuedDisplay: "2026年12月12日"
+      },
+      es: {
+        title: "Claude Platform 101",
+        track: "Plataforma de Desarrollo Anthropic",
+        description:
+          "Credencial verificada para desarrolladores sobre la API de Anthropic, uso de herramientas, respuestas en streaming e ingeniería AI en producción.",
+        issuedDisplay: "12 dic 2026"
+      },
+      fr: {
+        title: "Claude Platform 101",
+        track: "Plateforme Développeur Anthropic",
+        description:
+          "Certification développeur validant la maîtrise de l'API Messages d'Anthropic, de l'appel d'outils, du streaming et du déploiement IA en production.",
+        issuedDisplay: "12 déc. 2026"
+      },
+      ja: {
+        title: "Claude Platform 101",
+        track: "Anthropic 開発者プラットフォーム",
+        description:
+          "Anthropic Messages API、ツール呼び出し、ストリーミング応答、および本番 AI システム構築の実践力を証明する認定バッジ。",
+        issuedDisplay: "2026年12月12日"
+      },
+      de: {
+        title: "Claude Platform 101",
+        track: "Anthropic Entwicklerplattform",
+        description:
+          "Verifiziertes Entwicklerzertifikat für die Anthropic Messages API, Tool-Use, Streaming-Antworten und produktive KI-Plattform-Architektur.",
+        issuedDisplay: "12. Dez. 2026"
+      },
+      it: {
+        title: "Claude Platform 101",
+        track: "Piattaforma Sviluppatori Anthropic",
+        description:
+          "Credenziale per sviluppatori dedicata ad Anthropic Messages API, tool use, streaming delle risposte e ingegneria AI in produzione.",
+        issuedDisplay: "12 dic 2026"
+      },
+      tr: {
+        title: "Claude Platform 101",
+        track: "Anthropic Geliştirici Platformu",
+        description:
+          "Anthropic Messages API, araç kullanımı, akış yanıtları ve Claude Platform üzerinde prodüksiyon yapay zeka geliştirme yetkinlik sertifikası.",
+        issuedDisplay: "12 Ara 2026"
+      },
+      ar: {
+        title: "Claude Platform 101",
+        track: "منصة مطوري Anthropic",
+        description:
+          "شهادة مطور معتمدة تغطي واجهة Anthropic Messages API، استدعاء الأدوات، البث المباشر للردود، وهندسة تطبيقات الذكاء الاصطناعي الإنتاجية.",
         issuedDisplay: "12 ديسمبر 2026"
       }
     }
