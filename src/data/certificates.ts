@@ -884,103 +884,8 @@ export const certificates: CertificateItem[] = [
     }
   },
   {
-    id: "intro-claude-cowork",
-    number: "10",
-    category: "ai",
-    issuer: "Claude Academy · Anthropic",
-    issuerShort: "Claude Academy",
-    credentialId: "585f488e58555b336532ddfb0327bdfd",
-    shortCredentialId: "585f488e...0327bdfd",
-    issuedIso: "2026-12-13",
-    verifyUrl: "https://academy.claude.com/verify/585f488e58555b336532ddfb0327bdfd",
-    imageSrc: "/images/certificates/intro-claude-cowork.png",
-    imageWidth: 2200,
-    imageHeight: 1612,
-    accent: "highlight",
-    skills: ["Claude Cowork", "Agentic Collaboration", "Workspace Automation", "AI Productivity"],
-    translations: {
-      en: {
-        title: "Introduction to Claude Cowork",
-        track: "AI Collaborative Workspaces",
-        description:
-          "Verified Anthropic Claude Academy badge demonstrating proficiency in Claude Cowork for autonomous task execution, file-aware collaboration, and structured workflow delivery.",
-        issuedDisplay: "Dec 13, 2026"
-      },
-      uz: {
-        title: "Introduction to Claude Cowork",
-        track: "AI Hamkorlik Muhitlari",
-        description:
-          "Anthropic Claude Academy tomonidan berilgan Claude Cowork orqali avtonom vazifalar bajarish, fayllar bilan ishlash va tezkor jarayonlarni boshqarish bo'yicha rasmiy sertifikat.",
-        issuedDisplay: "13-dek, 2026"
-      },
-      ru: {
-        title: "Introduction to Claude Cowork",
-        track: "Совместная работа с ИИ",
-        description:
-          "Официальный сертификат Anthropic Claude Academy по использованию Claude Cowork для автономного выполнения задач, работы с файлами и автоматизации процессов.",
-        issuedDisplay: "13 дек, 2026"
-      },
-      zh: {
-        title: "Introduction to Claude Cowork",
-        track: "AI 协同工作空间",
-        description:
-          "Anthropic Claude Academy 官方认证，掌握借助 Claude Cowork 实现自主任务执行、文件协同与结构化工作流交付。",
-        issuedDisplay: "2026年12月13日"
-      },
-      es: {
-        title: "Introduction to Claude Cowork",
-        track: "Espacios Colaborativos con IA",
-        description:
-          "Insignia verificada de Anthropic Claude Academy que acredita el uso de Claude Cowork para ejecución autónoma de tareas, colaboración con archivos y flujos estructurados.",
-        issuedDisplay: "13 dic 2026"
-      },
-      fr: {
-        title: "Introduction to Claude Cowork",
-        track: "Espaces Collaboratifs IA",
-        description:
-          "Badge vérifié d'Anthropic Claude Academy validant l'usage de Claude Cowork pour l'exécution autonome de tâches, la gestion de fichiers et les workflows structurés.",
-        issuedDisplay: "13 déc. 2026"
-      },
-      ja: {
-        title: "Introduction to Claude Cowork",
-        track: "AI 協働ワークスペース",
-        description:
-          "Claude Cowork を活用した自律的タスク実行、ファイル連携、効率的な業務ワークフロー構築の習得を証明する Anthropic Claude Academy 公式認定。",
-        issuedDisplay: "2026年12月13日"
-      },
-      de: {
-        title: "Introduction to Claude Cowork",
-        track: "Kollaborative KI-Arbeitsbereiche",
-        description:
-          "Verifiziertes Zertifikat der Anthropic Claude Academy für den Einsatz von Claude Cowork bei autonomer Aufgabenausführung und strukturierter Workflow-Automation.",
-        issuedDisplay: "13. Dez. 2026"
-      },
-      it: {
-        title: "Introduction to Claude Cowork",
-        track: "Spazi di Lavoro Collaborativi IA",
-        description:
-          "Badge verificato Anthropic Claude Academy sull'uso di Claude Cowork per esecuzione autonoma di attività, collaborazione su file e flussi strutturati.",
-        issuedDisplay: "13 dic 2026"
-      },
-      tr: {
-        title: "Introduction to Claude Cowork",
-        track: "Yapay Zeka İş Birliği Alanları",
-        description:
-          "Anthropic Claude Academy tarafından verilen Claude Cowork ile otonom görev yürütme, dosya tabanlı iş birliği ve yapılandırılmış iş akışı sertifikası.",
-        issuedDisplay: "13 Ara 2026"
-      },
-      ar: {
-        title: "Introduction to Claude Cowork",
-        track: "مساحات العمل التعاونية بالذكاء الاصطناعي",
-        description:
-          "شارة معتمدة من Anthropic Claude Academy توثق استخدام Claude Cowork لتنفيذ المهام بشكل ذاتي، والتعامل مع الملفات، وتنظيم سير العمل.",
-        issuedDisplay: "13 ديسمبر 2026"
-      }
-    }
-  },
-  {
     id: "deploying-claude-enterprise",
-    number: "11",
+    number: "10",
     category: "ai",
     issuer: "Claude Academy · Anthropic",
     issuerShort: "Claude Academy",
@@ -1069,6 +974,101 @@ export const certificates: CertificateItem[] = [
         track: "نشر وحوكمة الذكاء الاصطناعي للمؤسسات",
         description:
           "شهادة من Anthropic Claude Academy حول النشر الآمن لنظام Claude Enterprise على مستوى المؤسسات، بما يشمل الحوكمة، ضوابط الوصول، واستراتيجية التبني.",
+        issuedDisplay: "13 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "intro-claude-cowork",
+    number: "11",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "585f488e58555b336532ddfb0327bdfd",
+    shortCredentialId: "585f488e...0327bdfd",
+    issuedIso: "2026-12-13",
+    verifyUrl: "https://academy.claude.com/verify/585f488e58555b336532ddfb0327bdfd",
+    imageSrc: "/images/certificates/intro-claude-cowork.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "highlight",
+    skills: ["Claude Cowork", "Agentic Collaboration", "Workspace Automation", "AI Productivity"],
+    translations: {
+      en: {
+        title: "Introduction to Claude Cowork",
+        track: "AI Collaborative Workspaces",
+        description:
+          "Verified Anthropic Claude Academy badge demonstrating proficiency in Claude Cowork for autonomous task execution, file-aware collaboration, and structured workflow delivery.",
+        issuedDisplay: "Dec 13, 2026"
+      },
+      uz: {
+        title: "Introduction to Claude Cowork",
+        track: "AI Hamkorlik Muhitlari",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan Claude Cowork orqali avtonom vazifalar bajarish, fayllar bilan ishlash va tezkor jarayonlarni boshqarish bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "13-dek, 2026"
+      },
+      ru: {
+        title: "Introduction to Claude Cowork",
+        track: "Совместная работа с ИИ",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по использованию Claude Cowork для автономного выполнения задач, работы с файлами и автоматизации процессов.",
+        issuedDisplay: "13 дек, 2026"
+      },
+      zh: {
+        title: "Introduction to Claude Cowork",
+        track: "AI 协同工作空间",
+        description:
+          "Anthropic Claude Academy 官方认证，掌握借助 Claude Cowork 实现自主任务执行、文件协同与结构化工作流交付。",
+        issuedDisplay: "2026年12月13日"
+      },
+      es: {
+        title: "Introduction to Claude Cowork",
+        track: "Espacios Colaborativos con IA",
+        description:
+          "Insignia verificada de Anthropic Claude Academy que acredita el uso de Claude Cowork para ejecución autónoma de tareas, colaboración con archivos y flujos estructurados.",
+        issuedDisplay: "13 dic 2026"
+      },
+      fr: {
+        title: "Introduction to Claude Cowork",
+        track: "Espaces Collaboratifs IA",
+        description:
+          "Badge vérifié d'Anthropic Claude Academy validant l'usage de Claude Cowork pour l'exécution autonome de tâches, la gestion de fichiers et les workflows structurés.",
+        issuedDisplay: "13 déc. 2026"
+      },
+      ja: {
+        title: "Introduction to Claude Cowork",
+        track: "AI 協働ワークスペース",
+        description:
+          "Claude Cowork を活用した自律的タスク実行、ファイル連携、効率的な業務ワークフロー構築の習得を証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月13日"
+      },
+      de: {
+        title: "Introduction to Claude Cowork",
+        track: "Kollaborative KI-Arbeitsbereiche",
+        description:
+          "Verifiziertes Zertifikat der Anthropic Claude Academy für den Einsatz von Claude Cowork bei autonomer Aufgabenausführung und strukturierter Workflow-Automation.",
+        issuedDisplay: "13. Dez. 2026"
+      },
+      it: {
+        title: "Introduction to Claude Cowork",
+        track: "Spazi di Lavoro Collaborativi IA",
+        description:
+          "Badge verificato Anthropic Claude Academy sull'uso di Claude Cowork per esecuzione autonoma di attività, collaborazione su file e flussi strutturati.",
+        issuedDisplay: "13 dic 2026"
+      },
+      tr: {
+        title: "Introduction to Claude Cowork",
+        track: "Yapay Zeka İş Birliği Alanları",
+        description:
+          "Anthropic Claude Academy tarafından verilen Claude Cowork ile otonom görev yürütme, dosya tabanlı iş birliği ve yapılandırılmış iş akışı sertifikası.",
+        issuedDisplay: "13 Ara 2026"
+      },
+      ar: {
+        title: "Introduction to Claude Cowork",
+        track: "مساحات العمل التعاونية بالذكاء الاصطناعي",
+        description:
+          "شارة معتمدة من Anthropic Claude Academy توثق استخدام Claude Cowork لتنفيذ المهام بشكل ذاتي، والتعامل مع الملفات، وتنظيم سير العمل.",
         issuedDisplay: "13 ديسمبر 2026"
       }
     }
