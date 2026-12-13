@@ -63,7 +63,7 @@ export function Contact() {
       handle: siteConfig.social.instagram.label,
       url: siteConfig.social.instagram.url,
       icon: InstagramIcon,
-      ariaLabel: "View Temurmalik's Instagram profile @temur_devv",
+      ariaLabel: "View Temurmalik's Instagram profile @temurmalik.ai",
       isExternal: true
     }
   ];

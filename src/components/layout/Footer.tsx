@@ -126,7 +126,7 @@ export function Footer() {
               href={siteConfig.social.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram @temur_devv"
+              aria-label="Instagram @temurmalik.ai"
               className="p-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-highlight)] hover:border-[var(--border-hover)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] shadow-2xs"
             >
               <InstagramIcon className="w-4 h-4" />

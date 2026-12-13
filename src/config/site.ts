@@ -92,9 +92,9 @@ export const siteConfig: SiteConfig = {
     },
     instagram: {
       name: "Instagram",
-      url: "https://instagram.com/temur_devv",
-      label: "@temur_devv",
-      handle: "temur_devv",
+      url: "https://instagram.com/temurmalik.ai",
+      label: "@temurmalik.ai",
+      handle: "temurmalik.ai",
       isConfigured: true,
       icon: "instagram"
     },
