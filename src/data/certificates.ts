@@ -787,5 +787,290 @@ export const certificates: CertificateItem[] = [
         issuedDisplay: "12 ديسمبر 2026"
       }
     }
+  },
+  {
+    id: "mcp-advanced-topics",
+    number: "09",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "750055a246acb18e908b80512ced458e",
+    shortCredentialId: "750055a2...12ced458e",
+    issuedIso: "2026-12-13",
+    verifyUrl: "https://academy.claude.com/verify/750055a246acb18e908b80512ced458e",
+    imageSrc: "/images/certificates/mcp-advanced-topics.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "primary",
+    skills: ["Advanced MCP", "Sampling & Roots", "Transports & Auth", "AI Systems"],
+    translations: {
+      en: {
+        title: "Model Context Protocol: Advanced Topics",
+        track: "Advanced MCP Engineering",
+        description:
+          "Official Anthropic Claude Academy credential covering advanced Model Context Protocol patterns, sampling, roots, transport security, and scalable MCP server design.",
+        issuedDisplay: "Dec 13, 2026"
+      },
+      uz: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Murakkab MCP Muhandisligi",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan MCP sampling, roots, transport xavfsizligi va kengaytiriladigan MCP server arxitekturasi bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "13-dek, 2026"
+      },
+      ru: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Продвинутая инженерия MCP",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по продвинутым возможностям Model Context Protocol: sampling, roots, безопасность транспортов и масштабируемые MCP-серверы.",
+        issuedDisplay: "13 дек, 2026"
+      },
+      zh: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "MCP 进阶工程",
+        description:
+          "Anthropic Claude Academy 官方认证，深入涵盖 Model Context Protocol（MCP）的采样机制、Roots、传输安全与可扩展服务端架构。",
+        issuedDisplay: "2026年12月13日"
+      },
+      es: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Ingeniería MCP Avanzada",
+        description:
+          "Credencial oficial de Anthropic Claude Academy sobre patrones avanzados de Model Context Protocol (MCP), muestreo, raíces, seguridad de transporte y servidores escalables.",
+        issuedDisplay: "13 dic 2026"
+      },
+      fr: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Ingénierie MCP Avancée",
+        description:
+          "Certification officielle d'Anthropic Claude Academy couvrant les patterns avancés du Model Context Protocol (MCP), l'échantillonnage, les racines et la sécurité des transports.",
+        issuedDisplay: "13 déc. 2026"
+      },
+      ja: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "MCP 応用エンジニアリング",
+        description:
+          "Model Context Protocol（MCP）の高度な設計パターン、サンプリング、Roots、トランスポートセキュリティ、拡張性あるサーバー構築を証明する認定バッジ。",
+        issuedDisplay: "2026年12月13日"
+      },
+      de: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Fortgeschrittenes MCP-Engineering",
+        description:
+          "Offizielles Zertifikat der Anthropic Claude Academy zu fortgeschrittenen MCP-Mustern, Sampling, Roots, Transportsicherheit und skalierbarer Serverarchitektur.",
+        issuedDisplay: "13. Dez. 2026"
+      },
+      it: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "Ingegneria MCP Avanzata",
+        description:
+          "Credenziale ufficiale Anthropic Claude Academy dedicata ai pattern avanzati di Model Context Protocol (MCP), sampling, roots e sicurezza dei trasporti.",
+        issuedDisplay: "13 dic 2026"
+      },
+      tr: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "İleri Düzey MCP Mühendisliği",
+        description:
+          "Anthropic Claude Academy tarafından verilen ileri düzey Model Context Protocol (MCP) desenleri, örnekleme, kök dizinler ve aktarım güvenliği sertifikası.",
+        issuedDisplay: "13 Ara 2026"
+      },
+      ar: {
+        title: "Model Context Protocol: Advanced topics",
+        track: "هندسة MCP المتقدمة",
+        description:
+          "شهادة رسمية من Anthropic Claude Academy تغطي الأنماط المتقدمة لبروتوكول Model Context Protocol (MCP)، وأمن النقل، وبناء خوادم قابلة للتوسع.",
+        issuedDisplay: "13 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "intro-claude-cowork",
+    number: "10",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "585f488e58555b336532ddfb0327bdfd",
+    shortCredentialId: "585f488e...0327bdfd",
+    issuedIso: "2026-12-13",
+    verifyUrl: "https://academy.claude.com/verify/585f488e58555b336532ddfb0327bdfd",
+    imageSrc: "/images/certificates/intro-claude-cowork.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "highlight",
+    skills: ["Claude Cowork", "Agentic Collaboration", "Workspace Automation", "AI Productivity"],
+    translations: {
+      en: {
+        title: "Introduction to Claude Cowork",
+        track: "AI Collaborative Workspaces",
+        description:
+          "Verified Anthropic Claude Academy badge demonstrating proficiency in Claude Cowork for autonomous task execution, file-aware collaboration, and structured workflow delivery.",
+        issuedDisplay: "Dec 13, 2026"
+      },
+      uz: {
+        title: "Introduction to Claude Cowork",
+        track: "AI Hamkorlik Muhitlari",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan Claude Cowork orqali avtonom vazifalar bajarish, fayllar bilan ishlash va tezkor jarayonlarni boshqarish bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "13-dek, 2026"
+      },
+      ru: {
+        title: "Introduction to Claude Cowork",
+        track: "Совместная работа с ИИ",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по использованию Claude Cowork для автономного выполнения задач, работы с файлами и автоматизации процессов.",
+        issuedDisplay: "13 дек, 2026"
+      },
+      zh: {
+        title: "Introduction to Claude Cowork",
+        track: "AI 协同工作空间",
+        description:
+          "Anthropic Claude Academy 官方认证，掌握借助 Claude Cowork 实现自主任务执行、文件协同与结构化工作流交付。",
+        issuedDisplay: "2026年12月13日"
+      },
+      es: {
+        title: "Introduction to Claude Cowork",
+        track: "Espacios Colaborativos con IA",
+        description:
+          "Insignia verificada de Anthropic Claude Academy que acredita el uso de Claude Cowork para ejecución autónoma de tareas, colaboración con archivos y flujos estructurados.",
+        issuedDisplay: "13 dic 2026"
+      },
+      fr: {
+        title: "Introduction to Claude Cowork",
+        track: "Espaces Collaboratifs IA",
+        description:
+          "Badge vérifié d'Anthropic Claude Academy validant l'usage de Claude Cowork pour l'exécution autonome de tâches, la gestion de fichiers et les workflows structurés.",
+        issuedDisplay: "13 déc. 2026"
+      },
+      ja: {
+        title: "Introduction to Claude Cowork",
+        track: "AI 協働ワークスペース",
+        description:
+          "Claude Cowork を活用した自律的タスク実行、ファイル連携、効率的な業務ワークフロー構築の習得を証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月13日"
+      },
+      de: {
+        title: "Introduction to Claude Cowork",
+        track: "Kollaborative KI-Arbeitsbereiche",
+        description:
+          "Verifiziertes Zertifikat der Anthropic Claude Academy für den Einsatz von Claude Cowork bei autonomer Aufgabenausführung und strukturierter Workflow-Automation.",
+        issuedDisplay: "13. Dez. 2026"
+      },
+      it: {
+        title: "Introduction to Claude Cowork",
+        track: "Spazi di Lavoro Collaborativi IA",
+        description:
+          "Badge verificato Anthropic Claude Academy sull'uso di Claude Cowork per esecuzione autonoma di attività, collaborazione su file e flussi strutturati.",
+        issuedDisplay: "13 dic 2026"
+      },
+      tr: {
+        title: "Introduction to Claude Cowork",
+        track: "Yapay Zeka İş Birliği Alanları",
+        description:
+          "Anthropic Claude Academy tarafından verilen Claude Cowork ile otonom görev yürütme, dosya tabanlı iş birliği ve yapılandırılmış iş akışı sertifikası.",
+        issuedDisplay: "13 Ara 2026"
+      },
+      ar: {
+        title: "Introduction to Claude Cowork",
+        track: "مساحات العمل التعاونية بالذكاء الاصطناعي",
+        description:
+          "شارة معتمدة من Anthropic Claude Academy توثق استخدام Claude Cowork لتنفيذ المهام بشكل ذاتي، والتعامل مع الملفات، وتنظيم سير العمل.",
+        issuedDisplay: "13 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "deploying-claude-enterprise",
+    number: "11",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "bf5beba5f6b3c3457f52803af003229a",
+    shortCredentialId: "bf5beba5...f003229a",
+    issuedIso: "2026-12-13",
+    verifyUrl: "https://academy.claude.com/verify/bf5beba5f6b3c3457f52803af003229a",
+    imageSrc: "/images/certificates/deploying-claude-enterprise.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "secondary",
+    skills: ["Claude Enterprise", "AI Rollout Strategy", "Governance & Security", "Enterprise AI"],
+    translations: {
+      en: {
+        title: "Deploying Claude Enterprise with Confidence",
+        track: "Enterprise AI Rollout & Governance",
+        description:
+          "Completed Anthropic Claude Academy certification on deploying Claude Enterprise securely at scale, covering rollout governance, access controls, adoption strategy, and team enablement.",
+        issuedDisplay: "Dec 13, 2026"
+      },
+      uz: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Korporativ AI Joriylash Strategiyasi",
+        description:
+          "Anthropic Claude Academy dasturi bo'yicha Claude Enterprise tizimini tashkilotlarda xavfsiz joriy etish, boshqaruv qarorlari va jamoaviy integratsiya bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "13-dek, 2026"
+      },
+      ru: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Внедрение корпоративного ИИ",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по стратегическому развёртыванию Claude Enterprise в компаниях: управление доступом, безопасность и масштабирование команд.",
+        issuedDisplay: "13 дек, 2026"
+      },
+      zh: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "企业级 AI 部署与治理",
+        description:
+          "完成 Anthropic Claude Academy「Claude Enterprise 企业级部署」认证，涵盖安全治理、权限体系、推广策略与团队赋能关键决策。",
+        issuedDisplay: "2026年12月13日"
+      },
+      es: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Despliegue y Gobernanza Empresarial",
+        description:
+          "Certificación de Anthropic Claude Academy sobre despliegue seguro de Claude Enterprise a escala, gobernanza, control de acceso y adopción organizacional.",
+        issuedDisplay: "13 dic 2026"
+      },
+      fr: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Déploiement IA en Entreprise",
+        description:
+          "Certification Anthropic Claude Academy dédiée au déploiement sécurisé de Claude Enterprise à grande échelle, incluant gouvernance, sécurité et adoption des équipes.",
+        issuedDisplay: "13 déc. 2026"
+      },
+      ja: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "エンタープライズ AI 導入戦略",
+        description:
+          "Claude Enterprise の安全な全社導入に向けたガバナンス設計、アクセス制御、段階的ロールアウト戦略の習得を証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月13日"
+      },
+      de: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Enterprise KI-Rollout & Governance",
+        description:
+          "Zertifizierung der Anthropic Claude Academy für die sichere Einführung von Claude Enterprise im Unternehmen inklusive Governance, Zugriffskontrolle und Rollout-Strategie.",
+        issuedDisplay: "13. Dez. 2026"
+      },
+      it: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Rollout e Governance AI Enterprise",
+        description:
+          "Certificazione Anthropic Claude Academy dedicata al deployment sicuro di Claude Enterprise su scala aziendale, tra governance, sicurezza e adozione dei team.",
+        issuedDisplay: "13 dic 2026"
+      },
+      tr: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "Kurumsal YZ Yaygınlaştırma ve Yönetişim",
+        description:
+          "Anthropic Claude Academy bünyesinde Claude Enterprise kurumsal kurulumu, güvenlik yönetişimi, erişim kontrolü ve ekip benimseme stratejileri sertifikası.",
+        issuedDisplay: "13 Ara 2026"
+      },
+      ar: {
+        title: "Deploying Claude Enterprise with confidence",
+        track: "نشر وحوكمة الذكاء الاصطناعي للمؤسسات",
+        description:
+          "شهادة من Anthropic Claude Academy حول النشر الآمن لنظام Claude Enterprise على مستوى المؤسسات، بما يشمل الحوكمة، ضوابط الوصول، واستراتيجية التبني.",
+        issuedDisplay: "13 ديسمبر 2026"
+      }
+    }
   }
 ];
