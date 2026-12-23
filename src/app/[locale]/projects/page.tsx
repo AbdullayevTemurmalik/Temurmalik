@@ -10,6 +10,9 @@ import { ArrowLeft } from "@/components/ui/Icons";
 import { Locale, locales, isValidLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/translations";
 
+// All routes are statically generated via generateStaticParams
+export const instant = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

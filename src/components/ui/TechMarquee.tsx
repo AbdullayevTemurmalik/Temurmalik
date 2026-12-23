@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import "./techMarquee.css";
 
 interface TechMarqueeProps {
   items: string[];
@@ -17,7 +18,7 @@ export function TechMarquee({
   const duplicatedItems = [...items, ...items, ...items, ...items];
 
   const animationClass =
-    direction === "right" ? "animate-marquee-right" : "animate-marquee-left";
+    direction === "right" ? "tm-marquee-track-right" : "tm-marquee-track-left";
 
   return (
     <div

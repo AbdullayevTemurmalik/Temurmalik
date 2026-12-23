@@ -9,6 +9,7 @@ import { IntroPreloader } from "@/components/ui/IntroPreloader";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { CursorSwarm } from "@/components/cursor-swarm/CursorSwarm";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -38,14 +39,10 @@ export default async function LocaleLayout({
       enableSystem={false}
       disableTransitionOnChange
     >
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `try{document.documentElement.lang='${locale}';document.documentElement.dir='${locale === "ar" ? "rtl" : "ltr"}';}catch(e){}`
-        }}
-      />
       <I18nProvider initialLocale={locale as Locale}>
         <SmoothScrollProvider>
           <ScrollProgressBar />
+          <CursorSwarm />
           <IntroPreloader />
           <CommandPalette />
           <Header />

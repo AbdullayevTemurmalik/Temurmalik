@@ -103,6 +103,7 @@ export function IntroPreloader() {
 
     return () => {
       clearTimeout(timer);
+      sequenceStartedRef.current = false;
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
       document.body.style.touchAction = "";

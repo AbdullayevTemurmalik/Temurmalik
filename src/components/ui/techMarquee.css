@@ -1,0 +1,44 @@
+@keyframes tm-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tm-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tm-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: tm-marquee-left 26s linear infinite;
+  will-change: transform;
+}
+
+.tm-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: tm-marquee-right 26s linear infinite;
+  will-change: transform;
+}
+
+.tm-marquee-track-left:hover,
+.tm-marquee-track-right:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-marquee-track-left,
+  .tm-marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+}

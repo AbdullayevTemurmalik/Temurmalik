@@ -13,6 +13,9 @@ import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { TechMarquee } from "@/components/ui/TechMarquee";
 
+// All locales are statically generated via generateStaticParams; allow blocking fallback on unprerendered params
+export const instant = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

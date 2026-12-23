@@ -31,7 +31,7 @@ export function smoothScrollTo(
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      window.scrollTo(0, targetY);
+      window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
       resolve();
       return;
     }
@@ -40,7 +40,7 @@ export function smoothScrollTo(
     const difference = targetY - startY;
 
     if (Math.abs(difference) < 3) {
-      window.scrollTo(0, targetY);
+      window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
       resolve();
       return;
     }
@@ -97,12 +97,12 @@ export function smoothScrollTo(
       // easeInOutSine: silky, natural momentum without aggressive mid-scroll acceleration
       const ease = (1 - Math.cos(Math.PI * progress)) / 2;
 
-      window.scrollTo(0, startY + difference * ease);
+      window.scrollTo({ top: startY + difference * ease, behavior: "instant" as ScrollBehavior });
 
       if (progress < 1) {
         activeScrollRaf = requestAnimationFrame(step);
       } else {
-        window.scrollTo(0, targetY);
+        window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
         activeScrollRaf = null;
         cleanup();
         resolve();

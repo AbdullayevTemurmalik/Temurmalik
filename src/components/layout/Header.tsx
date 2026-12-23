@@ -184,6 +184,7 @@ export function Header() {
                   <Link
                     key={item.sectionId}
                     href={item.href}
+                    prefetch={false}
                     onClick={(e) => handleLinkClick(e, item.sectionId)}
                     className={`relative px-3 py-1.5 rounded font-mono transition-colors duration-150 outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-secondary)] ${
                       isActive

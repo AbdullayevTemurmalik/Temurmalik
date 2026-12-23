@@ -16,6 +16,9 @@ interface ProjectPageProps {
   }>;
 }
 
+// All routes are statically generated via generateStaticParams
+export const instant = false;
+
 export async function generateStaticParams() {
   const slugs = getAllProjectSlugs();
   const params: Array<{ locale: string; slug: string }> = [];
