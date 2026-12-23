@@ -1,4 +1,4 @@
-export type StepKind = "type" | "draw";
+export type StepKind = "type" | "draw" | "media";
 
 export interface TextLineRect {
   left: number;
@@ -32,7 +32,7 @@ export interface BuildTarget {
  * Extracts merged visual line rectangles inside a text element relative to its own box.
  * Uses Range.getClientRects() once so zero layout reads happen during animation frames.
  */
-function measureElementLines(el: HTMLElement, boxLeft: number, boxTop: number): TextLineRect[] {
+export function measureElementLines(el: HTMLElement, boxLeft: number, boxTop: number): TextLineRect[] {
   const lines: TextLineRect[] = [];
   if (typeof document === "undefined" || !document.createRange) return lines;
 
@@ -108,8 +108,10 @@ export function collectBuildTargets(): BuildTarget[] {
     const totalLineWidth = lines.reduce((acc, l) => acc + l.width, 0);
     const durationSec =
       kind === "type"
-        ? Math.min(1.35, Math.max(0.45, 0.38 + totalLineWidth / 950))
-        : Math.min(0.95, Math.max(0.42, 0.36 + (r.width + r.height) / 1400));
+        ? Math.min(1.3, Math.max(0.55, 0.45 + totalLineWidth / 950))
+        : kind === "media"
+          ? Math.min(1.1, Math.max(0.6, 0.52 + (r.width + r.height) / 1500))
+          : Math.min(0.95, Math.max(0.5, 0.46 + (r.width + r.height) / 1450));
 
     targets.push({
       id: nextId++,
@@ -142,9 +144,9 @@ export function collectBuildTargets(): BuildTarget[] {
       );
       add(leftCol.querySelector(":scope > p"), "type", "hero", true);
       leftCol.querySelectorAll<HTMLElement>("a[href], button").forEach((el) => add(el, "draw", "hero", true));
-      add(leftCol.querySelector(":scope > div:last-child"), "type", "hero", true);
+      add(leftCol.querySelector(":scope > div:last-child > span:first-child"), "type", "hero", true);
     }
-    add(hero.querySelector(".terminal-window"), "draw", "hero", true);
+    add(hero.querySelector(".terminal-window"), "media", "hero", true);
   }
 
   // Marquee outer frames (preserve inner infinite scroll track!)
@@ -157,21 +159,28 @@ export function collectBuildTargets(): BuildTarget[] {
     if (secIdx === 0) return; // Hero already added granularly
     const group = sec.id || `sec-${secIdx}`;
 
-    sec.querySelectorAll<HTMLElement>("h2, h3").forEach((el) => {
-      // Avoid double-adding headings inside cards if card itself is drawn as a unit
-      if (!el.closest(".surface-card")) add(el, "type", group, false);
+    // Eyebrow labels, headings, subtitles, and body paragraphs outside cards are ALL genuinely typed line-by-line!
+    sec.querySelectorAll<HTMLElement>("h2, h3, p, span.uppercase").forEach((el) => {
+      if (el.closest(".surface-card") || el.closest("a") || el.closest("button")) return;
+      if (el.closest(".tm-marquee-track-left, .tm-marquee-track-right")) return;
+      if ((el.textContent || "").trim().length === 0) return;
+      add(el, "type", group, false);
     });
 
-    sec.querySelectorAll<HTMLElement>(".surface-card").forEach((el) => add(el, "draw", group, false));
-    sec.querySelectorAll<HTMLElement>("a[href]").forEach((el) => {
-      if (!el.closest(".surface-card")) add(el, "draw", group, false);
+    sec.querySelectorAll<HTMLElement>(".surface-card").forEach((el) => {
+      const hasImg = !!el.querySelector("img");
+      add(el, hasImg ? "media" : "draw", group, false);
     });
 
-    // Stats blocks or standalone section grids
-    if (group === "stats" || (!sec.querySelector(".surface-card") && sec.querySelector(".grid > div"))) {
-      sec.querySelectorAll<HTMLElement>(".grid > div").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.height >= 45 && r.height <= 360) add(el, "draw", group, false);
+    sec.querySelectorAll<HTMLElement>("a[href], button").forEach((el) => {
+      if (el.closest(".surface-card")) return;
+      add(el, "draw", group, false);
+    });
+
+    // Stats numeric headline blocks
+    if (secIdx === 1) {
+      sec.querySelectorAll<HTMLElement>(".grid > div .flex.items-baseline").forEach((el) => {
+        add(el, "type", group, false);
       });
     }
   });
@@ -264,6 +273,17 @@ export function applyBuildProgress(
       tipY: vy + active.top + active.height * 0.55,
       lineHeight: Math.min(72, active.height)
     };
+  }
+
+  if (t.kind === "media") {
+    const eased = 1 - Math.pow(1 - p, 3);
+    t.el.style.opacity = Math.min(1, eased * 1.15).toFixed(3);
+    const insetX = Math.max(0, (1 - eased) * 50);
+    const insetY = Math.max(0, (1 - eased) * 35);
+    t.el.style.clipPath = `inset(${insetY.toFixed(1)}% ${insetX.toFixed(1)}% ${insetY.toFixed(1)}% ${insetX.toFixed(1)}% round 8px)`;
+    const tipX = vx + t.width * (0.15 + eased * 0.72);
+    const tipY = vy + t.height * (0.15 + eased * 0.7);
+    return { tipX, tipY, lineHeight: 0 };
   }
 
   // "draw" step: perimeter cursor trace + smooth diagonal/top-down materialization

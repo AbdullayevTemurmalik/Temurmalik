@@ -10,6 +10,7 @@ import { SWARM_AGENTS, SWARM_COPY, type SwarmAgent, type SwarmTier } from "./cur
 import {
   applyBuildProgress,
   collectBuildTargets,
+  measureElementLines,
   type BuildTarget
 } from "./cursorSwarmSteps";
 import "./cursorSwarm.css";
@@ -51,11 +52,11 @@ function detectInitialQuality(): QualityLevel {
 }
 
 function filterAgents(tier: SwarmTier): readonly SwarmAgent[] {
-  if (tier === "desktop") return SWARM_AGENTS;
+  if (tier === "desktop") return SWARM_AGENTS; // 8
   if (tier === "tablet") {
-    return SWARM_AGENTS.filter((a) => a.minTier === "mobile" || a.minTier === "tablet").slice(0, 10);
+    return SWARM_AGENTS.filter((a) => a.minTier === "mobile" || a.minTier === "tablet"); // 6
   }
-  return SWARM_AGENTS.filter((a) => a.minTier === "mobile").slice(0, 5);
+  return SWARM_AGENTS.filter((a) => a.minTier === "mobile"); // 4
 }
 
 function capTier(tier: SwarmTier, quality: QualityLevel): SwarmTier {
@@ -106,7 +107,7 @@ export function CursorSwarm() {
   }, [mountedTier, reducedMotion, enabled]);
 
   const activeLimit = useMemo(() => {
-    if (!mountedTier) return 20;
+    if (!mountedTier) return 8;
     return filterAgents(capTier(mountedTier, quality)).length;
   }, [mountedTier, quality]);
 
@@ -183,6 +184,16 @@ export function CursorSwarm() {
     let ready = false;
     let isNavScrolling = false;
     let completionPlayed = false;
+    let isAutoTour = false;
+    let tourPhase: "none" | "building" | "hold" | "gliding" | "done_hold" | "returning" = "none";
+    let tourStops: number[] = [];
+    let tourStopIdx = 0;
+    let tourPhaseElapsed = 0;
+    let tourFromY = 0;
+    let tourToY = 0;
+    let tourGlideDur = 0.42;
+    let tourIgnoreNextScroll = false;
+    let ignoreOwnProgScroll = false;
     let rafId: number | null = null;
     let lastNow = 0;
     let lastDrawNow = 0;
@@ -306,6 +317,65 @@ export function CursorSwarm() {
       }
     };
 
+    const cancelAutoTour = () => {
+      if (!isAutoTour) return;
+      isAutoTour = false;
+      tourPhase = "none";
+      tourPhaseElapsed = 0;
+      finishAllTargets();
+      for (const r of runners.values()) {
+        if (r.mode === "approaching" || r.mode === "working" || r.mode === "co-working") {
+          r.mode = "clicking";
+          r.clickTimer = 0;
+          r.workTargetId = null;
+          r.caretH = 0;
+        }
+      }
+      // Keep ScrollProvider synced cleanly to current scrollY
+      ignoreOwnProgScroll = true;
+      window.dispatchEvent(
+        new CustomEvent("programmatic-scroll", { detail: { targetY: window.scrollY } })
+      );
+    };
+
+    const computeTourStops = (): number[] => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewH);
+      if (maxScroll <= 360) return [0];
+
+      const rawStops: number[] = [0];
+      const sections = document.querySelectorAll<HTMLElement>("main section, footer");
+      sections.forEach((sec) => {
+        const top = Math.max(0, Math.min(maxScroll, Math.round(sec.getBoundingClientRect().top + window.scrollY - 68)));
+        const last = rawStops[rawStops.length - 1];
+        // Skip redundant stop if section fits comfortably in the current viewport already
+        if (top - last >= Math.round(viewH * 0.58)) {
+          rawStops.push(top);
+        }
+      });
+
+      const last = rawStops[rawStops.length - 1];
+      if (maxScroll - last >= 180) {
+        rawStops.push(maxScroll);
+      } else {
+        rawStops[rawStops.length - 1] = maxScroll;
+      }
+      return rawStops;
+    };
+
+    const beginAutoTour = () => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewH);
+      if (maxScroll > 360 && window.scrollY < 160) {
+        tourStops = computeTourStops();
+        tourStopIdx = 0;
+        tourPhaseElapsed = 0;
+        isAutoTour = true;
+        tourPhase = "building";
+      } else {
+        isAutoTour = false;
+        tourPhase = "none";
+      }
+    };
+
     const assignVisibleWork = (isOpeningBurst = false) => {
       if (!ready || isNavScrolling || targets.length === 0) return;
       const sy = window.scrollY;
@@ -365,10 +435,21 @@ export function CursorSwarm() {
       });
       if (freeAgents.length === 0) return;
 
-      const primaryCount = Math.min(queue.length, freeAgents.length);
-      for (let i = 0; i < primaryCount; i++) {
+      const usedIds = new Set<number>();
+      const pickSpecialist = (kind: BuildTarget["kind"]): SwarmAgent | null => {
+        const wantedRole = kind === "type" ? "text" : kind === "media" ? "media" : "layout";
+        const exact = freeAgents.find((a) => !usedIds.has(a.id) && a.role === wantedRole);
+        if (exact) return exact;
+        return freeAgents.find((a) => !usedIds.has(a.id)) || null;
+      };
+
+      const assignedTargets: BuildTarget[] = [];
+      for (let i = 0; i < queue.length; i++) {
         const t = queue[i];
-        const agent = freeAgents[i];
+        const agent = pickSpecialist(t.kind);
+        if (!agent) break;
+        usedIds.add(agent.id);
+        assignedTargets.push(t);
         const runner = runners.get(agent.id);
         if (!runner) continue;
 
@@ -377,6 +458,9 @@ export function CursorSwarm() {
         t.docTop = r.top + sy;
         t.width = r.width;
         t.height = r.height;
+        if (t.kind === "type") {
+          t.lines = measureElementLines(t.el, r.left, r.top);
+        }
         t.assignedAgentId = agent.id;
         t.color = agent.color;
         runner.workTargetId = t.id;
@@ -393,26 +477,8 @@ export function CursorSwarm() {
         }
       }
 
-      // Send remaining free agents to collaborate simultaneously on active targets so ALL 20 cursors participate!
-      for (let i = primaryCount; i < freeAgents.length; i++) {
-        const t = queue[i % primaryCount];
-        const agent = freeAgents[i];
-        const runner = runners.get(agent.id);
-        if (!runner || !t) continue;
-
-        runner.workTargetId = t.id;
-        runner.mode = "co-working";
-        runner.delayTimer = isOpeningBurst ? agent.delayMs * 0.0004 : (i - primaryCount) * 0.025;
-        const corner = (i - primaryCount) % 3;
-        runner.coOffsetX = corner === 0 ? t.width * 0.85 : corner === 1 ? t.width * 0.5 : t.width * 0.18;
-        runner.coOffsetY = corner === 0 ? t.height * 0.25 : corner === 1 ? t.height * 0.82 : t.height * 0.72;
-        runner.targetX = Math.max(8, Math.min(viewW - 40, t.docLeft - sx + runner.coOffsetX));
-        runner.targetY = Math.max(8, Math.min(viewH - 24, t.docTop - sy + runner.coOffsetY));
-        if (runner.opacity < 0.05) {
-          runner.x = (agent.spawnX / 100) * viewW;
-          runner.y = (agent.spawnY / 100) * viewH;
-        }
-      }
+      // Idle specialists wait calmly at the outer edges instead of randomly clicking finished text
+      void assignedTargets;
 
       startLoop();
     };
@@ -452,10 +518,114 @@ export function CursorSwarm() {
         }
       }
 
-      const sy = window.scrollY;
-      const sx = window.scrollX;
       const lowFx = qualityRef.current === "low" || viewW < 640;
       let keepAlive = false;
+
+      // True SwapCursor-style section-by-section auto-build:
+      // Stop on each section -> watch 20 cursors type & draw every visible item -> brief breath -> glide to next -> return to top
+      if (isAutoTour && tourPhase !== "none") {
+        tourPhaseElapsed += dt;
+
+        if (tourPhase === "building") {
+          // Keep checking for unbuilt items in the current stopped viewport
+          let pendingVisible = 0;
+          let activeVisible = 0;
+          for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            if (t.status === "built") continue;
+            const r = t.el.getBoundingClientRect();
+            if (r.right > 0 && r.left < viewW && r.bottom > 10 && r.top < viewH - 20) {
+              if (t.status === "unbuilt") pendingVisible += 1;
+              else if (t.status === "building") activeVisible += 1;
+            }
+          }
+
+          if (pendingVisible > 0) {
+            assignVisibleWork(false);
+          }
+
+          // Advance once everything visible in THIS section is genuinely built (with 2.2s max cap per stop)
+          const stopCapSec = 3.2;
+          if ((pendingVisible === 0 && activeVisible === 0 && tourPhaseElapsed >= 1.85) || tourPhaseElapsed >= stopCapSec) {
+            // Ensure all visible items on this stop are 100% crisp before moving on
+            for (let i = 0; i < targets.length; i++) {
+              const t = targets[i];
+              if (t.status !== "built") {
+                const r = t.el.getBoundingClientRect();
+                if (r.right > 0 && r.left < viewW && r.bottom > 0 && r.top < viewH) {
+                  finishTarget(t);
+                }
+              }
+            }
+            updateProgressReadout();
+            tourPhase = tourStopIdx >= tourStops.length - 1 ? "done_hold" : "hold";
+            tourPhaseElapsed = 0;
+          }
+        } else if (tourPhase === "hold") {
+          // Brief satisfying pause to see the freshly drawn section before gliding to the next
+          if (tourPhaseElapsed >= 0.42) {
+            tourFromY = window.scrollY;
+            tourStopIdx += 1;
+            tourToY = tourStops[tourStopIdx];
+            const dist = Math.abs(tourToY - tourFromY);
+            tourGlideDur = Math.min(0.76, Math.max(0.52, dist / 1800));
+            tourPhase = "gliding";
+            tourPhaseElapsed = 0;
+          }
+        } else if (tourPhase === "gliding") {
+          const p = Math.min(1, tourPhaseElapsed / tourGlideDur);
+          const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          const nextY = Math.round(tourFromY + (tourToY - tourFromY) * ease);
+          tourIgnoreNextScroll = true;
+          window.scrollTo({ top: nextY, behavior: "instant" as ScrollBehavior });
+
+          if (p >= 1) {
+            tourIgnoreNextScroll = true;
+            window.scrollTo({ top: tourToY, behavior: "instant" as ScrollBehavior });
+            tourPhase = "building";
+            tourPhaseElapsed = 0;
+            assignVisibleWork(false);
+          }
+        } else if (tourPhase === "done_hold") {
+          // Finish anything remaining off-screen so 100% is permanently built
+          if (tourPhaseElapsed < 0.08) {
+            finishAllTargets();
+          }
+          if (tourPhaseElapsed >= 0.42) {
+            tourFromY = window.scrollY;
+            tourToY = 0;
+            tourGlideDur = 0.78;
+            tourPhase = "returning";
+            tourPhaseElapsed = 0;
+          }
+        } else if (tourPhase === "returning") {
+          const p = Math.min(1, tourPhaseElapsed / tourGlideDur);
+          const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          const nextY = Math.round(tourFromY * (1 - ease));
+          tourIgnoreNextScroll = true;
+          window.scrollTo({ top: nextY, behavior: "instant" as ScrollBehavior });
+
+          if (p >= 1) {
+            tourIgnoreNextScroll = true;
+            window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+            isAutoTour = false;
+            tourPhase = "none";
+            ignoreOwnProgScroll = true;
+            window.dispatchEvent(
+              new CustomEvent("programmatic-scroll", { detail: { targetY: 0 } })
+            );
+            for (const r of runners.values()) {
+              r.mode = "resting";
+              r.workTargetId = null;
+              r.caretH = 0;
+            }
+          }
+        }
+                keepAlive = true;
+      }
+
+      const sy = window.scrollY;
+      const sx = window.scrollX;
 
       ctx.clearRect(0, 0, viewW, viewH);
       ctx.font = `600 9.5px ${fontFamily}`;
@@ -464,7 +634,7 @@ export function CursorSwarm() {
       // 1. Draw glowing live wireframe trace on canvas for active "draw" targets
       for (let i = 0; i < targets.length; i++) {
         const t = targets[i];
-        if (t.status !== "building" || t.kind !== "draw") continue;
+        if (t.status !== "building" || t.kind === "type") continue;
 
         const vx = t.docLeft - sx;
         const vy = t.docTop - sy;
@@ -531,7 +701,8 @@ export function CursorSwarm() {
             r.mode = "resting";
             r.workTargetId = null;
           } else {
-            t.progress = Math.min(1, t.progress + dt / t.durationSec);
+            const speedBoost = isAutoTour ? 0.85 : 1.0;
+            t.progress = Math.min(1, t.progress + (dt * speedBoost) / t.durationSec);
             const tip = applyBuildProgress(t, sx, sy);
             r.x = Math.max(4, Math.min(viewW - 24, tip.tipX));
             r.y = Math.max(4, Math.min(viewH - 18, tip.tipY));
@@ -540,7 +711,7 @@ export function CursorSwarm() {
             r.caretY = tip.tipY;
             r.caretH = tip.lineHeight;
 
-            if (t.kind === "type" && Math.floor(t.progress * 10) % 2 === 0) {
+            if (t.kind === "type" && t.progress > 0.15 && t.progress < 0.85) {
               audioRef.current?.playTypeTick(agent.id);
             }
 
@@ -585,7 +756,7 @@ export function CursorSwarm() {
           keepAlive = true;
         } else if (r.mode === "resting" || r.mode === "idle") {
           // Spread neatly along top, right, left & bottom edges (staying visibly poised, never blocking middle content!)
-          const parkX = Math.max(6, Math.min(viewW - 74, (agent.parkX / 100) * viewW));
+          const parkX = Math.max(8, Math.min(viewW - 82, (agent.parkX / 100) * viewW));
           const parkY = Math.max(14, Math.min(viewH - 36, (agent.parkY / 100) * viewH));
           const factor = 1 - Math.exp(-3.4 * dt);
           const driftX = Math.sin(now * 0.0018 + agent.phase) * 5;
@@ -686,6 +857,7 @@ export function CursorSwarm() {
         armTargetsOnce();
         ready = true;
         refreshTargetBounds();
+        beginAutoTour();
         assignVisibleWork(true);
       } else {
         waited += 80;
@@ -700,43 +872,25 @@ export function CursorSwarm() {
         navPauseTimer = null;
         isNavScrolling = false;
         refreshTargetBounds();
-        // Gently swarm & click-polish visible targets at destination while keeping them 100% visible
-        const visible: BuildTarget[] = [];
-        for (let i = 0; i < targets.length; i++) {
-          const r = targets[i].el.getBoundingClientRect();
-          if (r.bottom > 20 && r.top < viewH - 20 && r.right > 0 && r.left < viewW) {
-            visible.push(targets[i]);
-          }
+        for (const r of runners.values()) {
+          r.mode = "resting";
+          r.workTargetId = null;
+          r.caretH = 0;
         }
-        if (visible.length > 0) {
-          let idx = 0;
-          for (const agent of tierAgents.slice(0, activeLimitRef.current)) {
-            const runner = runners.get(agent.id);
-            const t = visible[idx++ % visible.length];
-            if (!runner || !t) continue;
-            runner.workTargetId = t.id;
-            runner.mode = "co-working";
-            runner.coOffsetX = t.width * (0.2 + ((agent.id * 17) % 60) / 100);
-            runner.coOffsetY = t.height * (0.2 + ((agent.id * 23) % 60) / 100);
-            runner.delayTimer = 0;
-          }
-          startLoop();
-          setTimeout(() => {
-            for (const r of runners.values()) {
-              if (r.mode === "co-working") {
-                r.mode = "clicking";
-                r.clickTimer = 0;
-                r.workTargetId = null;
-              }
-            }
-          }, 750);
-        } else {
-          startLoop();
-        }
+        startLoop();
       }, 180);
     };
 
     const onProgrammaticScroll = () => {
+      if (ignoreOwnProgScroll) {
+        ignoreOwnProgScroll = false;
+        return;
+      }
+      if (isAutoTour) {
+        // User clicked a Header nav link during the tour — yield immediately to the user!
+        isAutoTour = false;
+        tourPhase = "none";
+      }
       isNavScrolling = true;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
@@ -756,6 +910,10 @@ export function CursorSwarm() {
     };
 
     const onScroll = () => {
+      if (tourIgnoreNextScroll) {
+        tourIgnoreNextScroll = false;
+        return;
+      }
       if (isNavScrolling) {
         settleNavScroll();
         return;
@@ -807,10 +965,28 @@ export function CursorSwarm() {
         }
         armTargetsOnce();
         refreshTargetBounds();
+        beginAutoTour();
         assignVisibleWork(true);
       });
     };
 
+    const onUserInterrupt = (e: Event) => {
+      if (!isAutoTour) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest(".cs-dock")) return;
+      if (e.type === "keydown") {
+        const key = (e as KeyboardEvent).key;
+        if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Escape"].includes(key)) {
+          return;
+        }
+      }
+      cancelAutoTour();
+    };
+
+    window.addEventListener("wheel", onUserInterrupt, { passive: true });
+    window.addEventListener("touchstart", onUserInterrupt, { passive: true });
+    window.addEventListener("pointerdown", onUserInterrupt, { passive: true });
+    window.addEventListener("keydown", onUserInterrupt, { passive: true });
     window.addEventListener("programmatic-scroll", onProgrammaticScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
@@ -825,6 +1001,10 @@ export function CursorSwarm() {
       if (rafId !== null) cancelAnimationFrame(rafId);
       ctx.clearRect(0, 0, viewW, viewH);
       window.removeEventListener("cs-hydrated", onHydrated);
+      window.removeEventListener("wheel", onUserInterrupt);
+      window.removeEventListener("touchstart", onUserInterrupt);
+      window.removeEventListener("pointerdown", onUserInterrupt);
+      window.removeEventListener("keydown", onUserInterrupt);
       window.removeEventListener("programmatic-scroll", onProgrammaticScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
@@ -857,10 +1037,10 @@ export function CursorSwarm() {
     tierAgents.length > 0
       ? tierAgents.length
       : mountedTier === "mobile"
-        ? 5
+        ? 4
         : mountedTier === "tablet"
-          ? 10
-          : 20;
+          ? 6
+          : 8;
 
   return (
     <>
