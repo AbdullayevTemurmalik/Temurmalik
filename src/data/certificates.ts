@@ -1072,5 +1072,195 @@ export const certificates: CertificateItem[] = [
         issuedDisplay: "13 ديسمبر 2026"
       }
     }
+  },
+  {
+    id: "build-an-mcp-server",
+    number: "12",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "970743ed29aa8c405d601bcb2f9a9a53",
+    shortCredentialId: "970743ed...2f9a9a53",
+    issuedIso: "2026-12-23",
+    verifyUrl: "https://academy.claude.com/verify/970743ed29aa8c405d601bcb2f9a9a53",
+    imageSrc: "/images/certificates/build-an-mcp-server.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "primary",
+    skills: ["MCP Server", "Tools & Resources", "Protocol Engineering", "Claude SDK"],
+    translations: {
+      en: {
+        title: "Build an MCP Server",
+        track: "MCP Implementation Engineering",
+        description:
+          "Official Anthropic Claude Academy credential certifying hands-on implementation of production Model Context Protocol servers, custom tool schemas, and resource handlers.",
+        issuedDisplay: "Dec 23, 2026"
+      },
+      uz: {
+        title: "Build an MCP server",
+        track: "MCP Server Yaratish Amaliyoti",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan Model Context Protocol serverini noldan qurish, maxsus tool sxemalari va resurs handlerlarini ishlab chiqish bo'yicha rasmiy sertifikat.",
+        issuedDisplay: "23-dek, 2026"
+      },
+      ru: {
+        title: "Build an MCP server",
+        track: "Разработка MCP-серверов",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по практической разработке серверов Model Context Protocol, проектированию схем инструментов и обработчиков ресурсов.",
+        issuedDisplay: "23 дек, 2026"
+      },
+      zh: {
+        title: "Build an MCP server",
+        track: "MCP 服务器实战开发",
+        description:
+          "Anthropic Claude Academy 官方认证，掌握从零构建生产级 Model Context Protocol 服务器、自定义工具 Schema 与资源处理器。",
+        issuedDisplay: "2026年12月23日"
+      },
+      es: {
+        title: "Build an MCP server",
+        track: "Implementación de Servidores MCP",
+        description:
+          "Credencial oficial de Anthropic Claude Academy que certifica la construcción práctica de servidores Model Context Protocol, esquemas de herramientas y controladores de recursos.",
+        issuedDisplay: "23 dic 2026"
+      },
+      fr: {
+        title: "Build an MCP server",
+        track: "Développement de Serveurs MCP",
+        description:
+          "Certification officielle d'Anthropic Claude Academy validant l'implémentation pratique de serveurs Model Context Protocol, schémas d'outils et gestionnaires de ressources.",
+        issuedDisplay: "23 déc. 2026"
+      },
+      ja: {
+        title: "Build an MCP server",
+        track: "MCP サーバー実装エンジニアリング",
+        description:
+          "Model Context Protocol（MCP）サーバーの実践的な構築、カスタムツールスキーマ設計、リソースハンドラ実装を証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月23日"
+      },
+      de: {
+        title: "Build an MCP server",
+        track: "MCP-Server-Entwicklung",
+        description:
+          "Offizielles Zertifikat der Anthropic Claude Academy für die praxisnahe Implementierung produktiver Model Context Protocol Server, Tool-Schemas und Ressourcen-Handler.",
+        issuedDisplay: "23. Dez. 2026"
+      },
+      it: {
+        title: "Build an MCP server",
+        track: "Implementazione Server MCP",
+        description:
+          "Credenziale ufficiale Anthropic Claude Academy che certifica l'implementazione pratica di server Model Context Protocol, schemi di tool e gestori di risorse.",
+        issuedDisplay: "23 dic 2026"
+      },
+      tr: {
+        title: "Build an MCP server",
+        track: "MCP Sunucusu Geliştirme",
+        description:
+          "Anthropic Claude Academy tarafından verilen Model Context Protocol sunucusu geliştirme, özel araç şemaları ve kaynak yöneticileri uygulama sertifikası.",
+        issuedDisplay: "23 Ara 2026"
+      },
+      ar: {
+        title: "Build an MCP server",
+        track: "بناء وتطوير خوادم MCP",
+        description:
+          "شهادة رسمية من Anthropic Claude Academy توثق البناء العملي لخوادم Model Context Protocol وتصميم مخططات الأدوات ومعالجات الموارد.",
+        issuedDisplay: "23 ديسمبر 2026"
+      }
+    }
+  },
+  {
+    id: "ai-fluency-framework-and-foundations",
+    number: "13",
+    category: "ai",
+    issuer: "Claude Academy · Anthropic",
+    issuerShort: "Claude Academy",
+    credentialId: "e12c08925468d18a84f4a1deb02c2028",
+    shortCredentialId: "e12c0892...eb02c2028",
+    issuedIso: "2026-12-23",
+    verifyUrl: "https://academy.claude.com/verify/e12c08925468d18a84f4a1deb02c2028",
+    imageSrc: "/images/certificates/ai-fluency-framework-and-foundations.png",
+    imageWidth: 2200,
+    imageHeight: 1612,
+    accent: "highlight",
+    skills: ["AI Fluency", "4D Framework", "Responsible AI", "AI Reasoning"],
+    translations: {
+      en: {
+        title: "AI Fluency: Framework and Foundations",
+        track: "Core AI Literacy & Strategy",
+        description:
+          "Verified Anthropic Claude Academy credential covering foundational AI fluency principles, human-AI delegation, critical discernment, and responsible evaluation frameworks.",
+        issuedDisplay: "Dec 23, 2026"
+      },
+      uz: {
+        title: "AI Fluency: Framework and foundations",
+        track: "AI Savodxonlik va Strategik Asoslar",
+        description:
+          "Anthropic Claude Academy tomonidan berilgan AI bilan samarali hamkorlik qilish, vazifalarni taqsimlash, natijalarni tanqidiy tekshirish va mas'uliyatli AI asoslari sertifikati.",
+        issuedDisplay: "23-dek, 2026"
+      },
+      ru: {
+        title: "AI Fluency: Framework and foundations",
+        track: "Фундаментальная AI-грамотность",
+        description:
+          "Официальный сертификат Anthropic Claude Academy по методологии AI Fluency: делегирование задач ИИ, критическая оценка результатов и ответственное применение.",
+        issuedDisplay: "23 дек, 2026"
+      },
+      zh: {
+        title: "AI Fluency: Framework and foundations",
+        track: "AI 素养框架与基础",
+        description:
+          "Anthropic Claude Academy 官方认证，系统掌握人机协作委托、审慎辨析与负责任 AI 应用的核心素养框架。",
+        issuedDisplay: "2026年12月23日"
+      },
+      es: {
+        title: "AI Fluency: Framework and foundations",
+        track: "Alfabetización y Estrategia IA",
+        description:
+          "Credencial verificada de Anthropic Claude Academy sobre principios fundamentales de AI Fluency, delegación humano-IA, discernimiento crítico y uso responsable.",
+        issuedDisplay: "23 dic 2026"
+      },
+      fr: {
+        title: "AI Fluency: Framework and foundations",
+        track: "Fondamentaux & Stratégie IA",
+        description:
+          "Certification officielle d'Anthropic Claude Academy couvrant les principes clés d'AI Fluency, la délégation humain-IA, l'esprit critique et l'usage responsable.",
+        issuedDisplay: "23 déc. 2026"
+      },
+      ja: {
+        title: "AI Fluency: Framework and foundations",
+        track: "AI リテラシー＆基盤戦略",
+        description:
+          "AI との適切な役割分担、出力の批判的検証、責任ある AI 活用の基本フレームワークを証明する Anthropic Claude Academy 公式認定。",
+        issuedDisplay: "2026年12月23日"
+      },
+      de: {
+        title: "AI Fluency: Framework and foundations",
+        track: "KI-Kompetenz & Grundlagen",
+        description:
+          "Verifiziertes Zertifikat der Anthropic Claude Academy über zentrale AI-Fluency-Prinzipien, Aufgabenverteilung, kritische Prüfung und verantwortungsvollen KI-Einsatz.",
+        issuedDisplay: "23. Dez. 2026"
+      },
+      it: {
+        title: "AI Fluency: Framework and foundations",
+        track: "Fondamenti e Strategia IA",
+        description:
+          "Credenziale ufficiale Anthropic Claude Academy dedicata ai principi di AI Fluency, delega uomo-IA, valutazione critica e utilizzo responsabile.",
+        issuedDisplay: "23 dic 2026"
+      },
+      tr: {
+        title: "AI Fluency: Framework and foundations",
+        track: "Temel YZ Yetkinliği ve Çerçevesi",
+        description:
+          "Anthropic Claude Academy tarafından verilen AI Fluency ilkeleri, insan-yapay zeka iş bölümü, eleştirel değerlendirme ve sorumlu yapay zeka kullanımı sertifikası.",
+        issuedDisplay: "23 Ara 2026"
+      },
+      ar: {
+        title: "AI Fluency: Framework and foundations",
+        track: "أساسيات وإطار إتقان الذكاء الاصطناعي",
+        description:
+          "شهادة رسمية من Anthropic Claude Academy تغطي مبادئ AI Fluency، تفويض المهام بين الإنسان والذكاء الاصطناعي، التقييم النقدي، والاستخدام المسؤول.",
+        issuedDisplay: "23 ديسمبر 2026"
+      }
+    }
   }
 ];
