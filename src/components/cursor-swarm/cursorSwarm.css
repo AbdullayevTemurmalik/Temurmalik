@@ -51,3 +51,20 @@ html.light .cs-dock {
     display: none !important;
   }
 }
+
+[data-cs-stage="unbuilt"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+[data-cs-stage="building"] {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cs-stage="unbuilt"] {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}

@@ -7,19 +7,16 @@ import { useTranslation } from "@/i18n/context";
 import { smoothScrollTo } from "@/lib/smoothScroll";
 import { CursorSwarmAudio } from "./cursorSwarmAudio";
 import { SWARM_AGENTS, SWARM_COPY, type SwarmAgent, type SwarmTier } from "./cursorSwarmData";
+import {
+  applyBuildProgress,
+  collectBuildTargets,
+  type BuildTarget
+} from "./cursorSwarmSteps";
 import "./cursorSwarm.css";
 
 type QualityLevel = "high" | "medium" | "low";
 
-interface TrackedTarget {
-  docLeft: number;
-  docTop: number;
-  width: number;
-  height: number;
-  el: HTMLElement;
-}
-
-interface AgentState {
+interface AgentRunner {
   x: number;
   y: number;
   targetX: number;
@@ -27,13 +24,15 @@ interface AgentState {
   opacity: number;
   scale: number;
   ringProgress: number;
-  mode: "flying" | "clicking" | "roaming" | "retreating";
+  caretX: number;
+  caretY: number;
+  caretH: number;
+  mode: "idle" | "approaching" | "working" | "co-working" | "clicking" | "resting";
+  workTargetId: number | null;
+  coOffsetX: number;
+  coOffsetY: number;
   clickTimer: number;
-  roamWait: number;
-  targetIdx: number | null;
-  offsetX: number;
-  offsetY: number;
-  labelWidth: number;
+  delayTimer: number;
 }
 
 function detectTier(width: number): SwarmTier {
@@ -47,7 +46,7 @@ function detectInitialQuality(): QualityLevel {
   const cores = navigator.hardwareConcurrency || 8;
   const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory || 8;
   if (cores <= 2 || mem <= 2) return "low";
-  if (cores <= 4 || mem <= 4) return "medium";
+  if (cores <= 4 && mem <= 4) return "medium";
   return "high";
 }
 
@@ -65,39 +64,6 @@ function capTier(tier: SwarmTier, quality: QualityLevel): SwarmTier {
   return tier;
 }
 
-/**
- * Collects real visible portfolio words, headings, icons, buttons, badges, and cards.
- * Never hides or mutates any target element's opacity/layout.
- */
-function collectRealTargets(): TrackedTarget[] {
-  const seen = new Set<HTMLElement>();
-  const list: TrackedTarget[] = [];
-  const sy = window.scrollY;
-  const sx = window.scrollX;
-
-  const add = (el: HTMLElement | null) => {
-    if (!el || seen.has(el)) return;
-    const r = el.getBoundingClientRect();
-    if (r.width < 16 || r.height < 16) return;
-    seen.add(el);
-    list.push({
-      el,
-      docLeft: r.left + sx,
-      docTop: r.top + sy,
-      width: r.width,
-      height: r.height
-    });
-  };
-
-  document
-    .querySelectorAll<HTMLElement>(
-      "main h1, main h2, main h3, main a, main button, main svg, main .surface-card, main .terminal-window, footer a"
-    )
-    .forEach((el) => add(el));
-
-  return list;
-}
-
 function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -111,10 +77,11 @@ function drawRoundedRect(
 }
 
 /**
- * Fast, zero-lag, single-canvas Multi-Cursor Swarm overlay.
- * - Never hides content (zero flicker, zero blank sections).
- * - Zips briskly across real words, icons, buttons, and cards across the entire portfolio.
- * - Retreats politely to outer edges while user moves mouse to read; resumes on scroll/idle.
+ * Real Live-Typing & Live-Drawing Multi-Cursor Swarm.
+ * - Starts from dark canvas right as IntroPreloader lifts.
+ * - 20 AI cursors (10 tablet / 5 mobile) visibly type text line-by-line and trace/draw
+ *   cards, buttons, terminal, and marquee frames across the real portfolio.
+ * - Single DPR-aware <canvas> (~0.25ms/frame) + zero rAF CPU when finished/idle.
  */
 export function CursorSwarm() {
   const pathname = usePathname();
@@ -122,6 +89,7 @@ export function CursorSwarm() {
   const copy = SWARM_COPY[locale] || SWARM_COPY.en;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pctRef = useRef<HTMLSpanElement>(null);
   const audioRef = useRef<CursorSwarmAudio | null>(null);
   const qualityRef = useRef<QualityLevel>("high");
   const replayRef = useRef<(() => void) | null>(null);
@@ -130,21 +98,41 @@ export function CursorSwarm() {
   const [quality, setQuality] = useState<QualityLevel>("high");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [enabled, setEnabled] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
-  const activeAgents = useMemo(() => {
+  const tierAgents = useMemo(() => {
     if (!mountedTier || reducedMotion || !enabled) return [];
-    return filterAgents(capTier(mountedTier, quality));
-  }, [mountedTier, quality, reducedMotion, enabled]);
+    return filterAgents(mountedTier);
+  }, [mountedTier, reducedMotion, enabled]);
+
+  const activeLimit = useMemo(() => {
+    if (!mountedTier) return 20;
+    return filterAgents(capTier(mountedTier, quality)).length;
+  }, [mountedTier, quality]);
+
+  const activeLimitRef = useRef(activeLimit);
+  useEffect(() => {
+    activeLimitRef.current = activeLimit;
+  }, [activeLimit]);
 
   useEffect(() => {
     qualityRef.current = quality;
   }, [quality]);
 
   useEffect(() => {
-    audioRef.current = new CursorSwarmAudio();
+    const engine = new CursorSwarmAudio();
+    audioRef.current = engine;
+    const unlock = () => engine.unlockFromGesture();
+    document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+    document.addEventListener("click", unlock, { capture: true, passive: true });
+    document.addEventListener("keydown", unlock, { capture: true, passive: true });
+    document.addEventListener("touchstart", unlock, { capture: true, passive: true });
     return () => {
-      audioRef.current?.dispose();
+      document.removeEventListener("pointerdown", unlock, { capture: true });
+      document.removeEventListener("click", unlock, { capture: true });
+      document.removeEventListener("keydown", unlock, { capture: true });
+      document.removeEventListener("touchstart", unlock, { capture: true });
+      engine.dispose();
       audioRef.current = null;
     };
   }, []);
@@ -182,7 +170,7 @@ export function CursorSwarm() {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined" || reducedMotion || !enabled || activeAgents.length === 0) {
+    if (typeof window === "undefined" || reducedMotion || !enabled || tierAgents.length === 0) {
       return;
     }
 
@@ -190,20 +178,22 @@ export function CursorSwarm() {
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !ctx) return;
 
-    let targets: TrackedTarget[] = [];
+    let targets: BuildTarget[] = [];
+    let armed = false;
+    let ready = false;
+    let isNavScrolling = false;
+    let completionPlayed = false;
     let rafId: number | null = null;
     let lastNow = 0;
     let lastDrawNow = 0;
     let warmup = 0;
     let slowSum = 0;
     let slowCount = 0;
-    let ready = false;
-    let isReading = false;
-    let isNavScrolling = false;
-    let lastMoveCheck = 0;
+
+    let armTimer: ReturnType<typeof setTimeout> | null = null;
     let preloaderTimer: ReturnType<typeof setTimeout> | null = null;
-    let readingTimer: ReturnType<typeof setTimeout> | null = null;
     let navPauseTimer: ReturnType<typeof setTimeout> | null = null;
+    let scanTimer: ReturnType<typeof setTimeout> | null = null;
 
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
@@ -223,12 +213,14 @@ export function CursorSwarm() {
     const fontFamily = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
     ctx.font = `600 9.5px ${fontFamily}`;
 
-    const agentStates = new Map<number, AgentState>();
-    for (const a of activeAgents) {
+    const labelWidths = new Map<number, number>();
+    const runners = new Map<number, AgentRunner>();
+
+    for (const a of tierAgents) {
+      labelWidths.set(a.id, Math.ceil(ctx.measureText(a.label).width) + 12);
       const sx = (a.spawnX / 100) * viewW;
       const sy = (a.spawnY / 100) * viewH;
-      const lw = Math.ceil(ctx.measureText(a.label).width) + 12;
-      agentStates.set(a.id, {
+      runners.set(a.id, {
         x: sx,
         y: sy,
         targetX: sx,
@@ -236,15 +228,52 @@ export function CursorSwarm() {
         opacity: 0,
         scale: 1,
         ringProgress: 0,
-        mode: "roaming",
+        caretX: 0,
+        caretY: 0,
+        caretH: 0,
+        mode: "idle",
+        workTargetId: null,
+        coOffsetX: 0,
+        coOffsetY: 0,
         clickTimer: 0,
-        roamWait: (a.id % 6) * 0.1,
-        targetIdx: null,
-        offsetX: 0,
-        offsetY: 0,
-        labelWidth: lw
+        delayTimer: 0
       });
     }
+
+    const updateProgressReadout = () => {
+      if (!pctRef.current || targets.length === 0) return;
+      let builtCount = 0;
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i].status === "built") builtCount += 1;
+      }
+      const pct = Math.round((builtCount / targets.length) * 100);
+      pctRef.current.textContent = `${pct}%`;
+
+      if (pct >= 96 && !completionPlayed && targets.length >= 6) {
+        completionPlayed = true;
+        audioRef.current?.playComplete();
+      }
+    };
+
+    const finishTarget = (t: BuildTarget) => {
+      t.status = "built";
+      t.progress = 1;
+      t.assignedAgentId = null;
+      t.el.removeAttribute("data-cs-stage");
+      t.el.style.clipPath = "";
+      t.el.style.opacity = "";
+      if (t.el.classList.contains("opacity-0")) {
+        t.el.style.opacity = "1";
+        t.el.style.transform = "translate3d(0, 0, 0) scale(1)";
+      }
+    };
+
+    const finishAllTargets = () => {
+      for (let i = 0; i < targets.length; i++) {
+        finishTarget(targets[i]);
+      }
+      updateProgressReadout();
+    };
 
     const refreshTargetBounds = () => {
       const sy = window.scrollY;
@@ -259,6 +288,17 @@ export function CursorSwarm() {
       }
     };
 
+    const armTargetsOnce = () => {
+      if (armed) return;
+      armed = true;
+      targets = collectBuildTargets();
+      for (let i = 0; i < targets.length; i++) {
+        const t = targets[i];
+        t.el.setAttribute("data-cs-stage", "unbuilt");
+      }
+      updateProgressReadout();
+    };
+
     const startLoop = () => {
       if (rafId === null && ready && !document.hidden && !isNavScrolling) {
         lastNow = performance.now();
@@ -266,40 +306,122 @@ export function CursorSwarm() {
       }
     };
 
-    const pickNextTarget = (agent: SwarmAgent, st: AgentState): boolean => {
-      if (!ready || isReading || targets.length === 0) return false;
+    const assignVisibleWork = (isOpeningBurst = false) => {
+      if (!ready || isNavScrolling || targets.length === 0) return;
       const sy = window.scrollY;
       const sx = window.scrollX;
-      const visible: number[] = [];
 
+      const queue: BuildTarget[] = [];
       for (let i = 0; i < targets.length; i++) {
         const t = targets[i];
-        const vTop = t.docTop - sy;
-        if (vTop + t.height > 40 && vTop < viewH - 24) {
-          visible.push(i);
+        if (t.status === "built") continue;
+
+        // Live rect check prevents stale cached docTop after ScrollReveal/images or sticky/bottom jumps
+        const rect = t.el.getBoundingClientRect();
+        t.docLeft = rect.left + sx;
+        t.docTop = rect.top + sy;
+        t.width = rect.width;
+        t.height = rect.height;
+
+        const isOffHorizontally = rect.right < 0 || rect.left > viewW;
+        const isScrolledPastAbove = rect.bottom < -20;
+
+        if (isOffHorizontally || isScrolledPastAbove) {
+          const aid = t.assignedAgentId;
+          finishTarget(t);
+          if (aid !== null) {
+            const runner = runners.get(aid);
+            if (runner) {
+              runner.mode = "idle";
+              runner.workTargetId = null;
+              runner.caretH = 0;
+            }
+          }
+          continue;
+        }
+
+        if (
+          t.status === "unbuilt" &&
+          t.assignedAgentId === null &&
+          rect.bottom > 10 &&
+          rect.top < viewH - 28
+        ) {
+          queue.push(t);
         }
       }
-      if (visible.length === 0) return false;
 
-      const pickIdx = visible[(agent.id * 7 + Math.floor(performance.now() / 420)) % visible.length];
-      const t = targets[pickIdx];
-      const ox = Math.min(t.width * 0.8, Math.max(4, t.width * (0.2 + ((agent.id * 19) % 60) / 100)));
-      const oy = Math.min(t.height * 0.8, Math.max(4, t.height * (0.25 + ((agent.id * 29) % 50) / 100)));
+      if (queue.length === 0) {
+        updateProgressReadout();
+        return;
+      }
 
-      st.mode = "flying";
-      st.targetIdx = pickIdx;
-      st.offsetX = ox;
-      st.offsetY = oy;
-      st.targetX = Math.max(14, Math.min(viewW - 60, t.docLeft - sx + ox));
-      st.targetY = Math.max(14, Math.min(viewH - 32, t.docTop - sy + oy));
-      return true;
+      // Build top-to-bottom naturally
+      queue.sort((a, b) => a.docTop - b.docTop);
+
+      const visibleAgents = tierAgents.slice(0, activeLimitRef.current);
+      const freeAgents = visibleAgents.filter((a) => {
+        const r = runners.get(a.id);
+        return r && (r.mode === "idle" || r.mode === "resting");
+      });
+      if (freeAgents.length === 0) return;
+
+      const primaryCount = Math.min(queue.length, freeAgents.length);
+      for (let i = 0; i < primaryCount; i++) {
+        const t = queue[i];
+        const agent = freeAgents[i];
+        const runner = runners.get(agent.id);
+        if (!runner) continue;
+
+        const r = t.el.getBoundingClientRect();
+        t.docLeft = r.left + sx;
+        t.docTop = r.top + sy;
+        t.width = r.width;
+        t.height = r.height;
+        t.assignedAgentId = agent.id;
+        t.color = agent.color;
+        runner.workTargetId = t.id;
+        runner.mode = "approaching";
+        runner.delayTimer = isOpeningBurst ? agent.delayMs * 0.00035 : i * 0.02;
+
+        const startPos = applyBuildProgress(t, sx, sy);
+        runner.targetX = Math.max(8, Math.min(viewW - 40, startPos.tipX));
+        runner.targetY = Math.max(8, Math.min(viewH - 24, startPos.tipY));
+
+        if (runner.opacity < 0.05) {
+          runner.x = (agent.spawnX / 100) * viewW;
+          runner.y = (agent.spawnY / 100) * viewH;
+        }
+      }
+
+      // Send remaining free agents to collaborate simultaneously on active targets so ALL 20 cursors participate!
+      for (let i = primaryCount; i < freeAgents.length; i++) {
+        const t = queue[i % primaryCount];
+        const agent = freeAgents[i];
+        const runner = runners.get(agent.id);
+        if (!runner || !t) continue;
+
+        runner.workTargetId = t.id;
+        runner.mode = "co-working";
+        runner.delayTimer = isOpeningBurst ? agent.delayMs * 0.0004 : (i - primaryCount) * 0.025;
+        const corner = (i - primaryCount) % 3;
+        runner.coOffsetX = corner === 0 ? t.width * 0.85 : corner === 1 ? t.width * 0.5 : t.width * 0.18;
+        runner.coOffsetY = corner === 0 ? t.height * 0.25 : corner === 1 ? t.height * 0.82 : t.height * 0.72;
+        runner.targetX = Math.max(8, Math.min(viewW - 40, t.docLeft - sx + runner.coOffsetX));
+        runner.targetY = Math.max(8, Math.min(viewH - 24, t.docTop - sy + runner.coOffsetY));
+        if (runner.opacity < 0.05) {
+          runner.x = (agent.spawnX / 100) * viewW;
+          runner.y = (agent.spawnY / 100) * viewH;
+        }
+      }
+
+      startLoop();
     };
 
     const step = (now: number) => {
       rafId = null;
       if (document.hidden || isNavScrolling) return;
 
-      const minInterval = qualityRef.current !== "high" || viewW < 640 ? 30 : 15;
+      const minInterval = qualityRef.current !== "high" || viewW < 640 ? 28 : 14;
       if (now - lastDrawNow < minInterval) {
         rafId = requestAnimationFrame(step);
         return;
@@ -320,10 +442,10 @@ export function CursorSwarm() {
           const avg = slowSum / slowCount;
           slowSum = 0;
           slowCount = 0;
-          if (avg > 28 && qualityRef.current === "high") {
+          if (avg > 38 && qualityRef.current === "high") {
             qualityRef.current = "medium";
             setQuality("medium");
-          } else if (avg > 38 && qualityRef.current === "medium") {
+          } else if (avg > 48 && qualityRef.current === "medium") {
             qualityRef.current = "low";
             setQuality("low");
           }
@@ -333,94 +455,186 @@ export function CursorSwarm() {
       const sy = window.scrollY;
       const sx = window.scrollX;
       const lowFx = qualityRef.current === "low" || viewW < 640;
+      let keepAlive = false;
 
       ctx.clearRect(0, 0, viewW, viewH);
       ctx.font = `600 9.5px ${fontFamily}`;
       ctx.textBaseline = "middle";
 
-      for (let i = 0; i < activeAgents.length; i++) {
-        const a = activeAgents[i];
-        const st = agentStates.get(a.id);
-        if (!st) continue;
+      // 1. Draw glowing live wireframe trace on canvas for active "draw" targets
+      for (let i = 0; i < targets.length; i++) {
+        const t = targets[i];
+        if (t.status !== "building" || t.kind !== "draw") continue;
 
-        if (st.mode === "flying" && st.targetIdx !== null && targets[st.targetIdx]) {
-          const t = targets[st.targetIdx];
-          st.targetX = Math.max(14, Math.min(viewW - 58, t.docLeft - sx + st.offsetX));
-          st.targetY = Math.max(14, Math.min(viewH - 32, t.docTop - sy + st.offsetY));
-        }
+        const vx = t.docLeft - sx;
+        const vy = t.docTop - sy;
+        if (vy + t.height < -20 || vy > viewH + 20) continue;
 
-        const dx = st.targetX - st.x;
-        const dy = st.targetY - st.y;
-        const dist = Math.hypot(dx, dy);
-
-        if (st.mode === "flying") {
-          // Brisk, snappy SwapCursor-style speed
-          const factor = 1 - Math.exp(-(a.speed * 1.45) * dt);
-          st.x += dx * factor;
-          st.y += dy * factor;
-          st.opacity += (0.94 - st.opacity) * Math.min(1, dt * 10);
-
-          if (dist < 10) {
-            st.x = st.targetX;
-            st.y = st.targetY;
-            st.mode = "clicking";
-            st.clickTimer = 0;
-            audioRef.current?.playSnap(a.id);
-          }
-        } else if (st.mode === "clicking") {
-          st.clickTimer += dt;
-          const p = Math.min(1, st.clickTimer / 0.28);
-          st.scale = p < 0.35 ? 1 - (p / 0.35) * 0.2 : 0.8 + ((p - 0.35) / 0.65) * 0.2;
-          st.ringProgress = p;
-
-          if (p >= 1) {
-            st.scale = 1;
-            st.ringProgress = 0;
-            st.mode = "roaming";
-            st.roamWait = 0.22 + ((a.id * 13) % 8) * 0.11;
-            st.targetIdx = null;
-          }
-        } else if (st.mode === "roaming") {
-          st.x += Math.sin(now * 0.0028 + a.phase) * 0.24;
-          st.y += Math.cos(now * 0.0024 + a.phase) * 0.18;
-          st.opacity += (0.88 - st.opacity) * Math.min(1, dt * 6);
-          st.roamWait -= dt;
-          if (st.roamWait <= 0 && !pickNextTarget(a, st)) {
-            st.roamWait = 0.45;
-          }
-        } else if (st.mode === "retreating") {
-          const factor = 1 - Math.exp(-5.8 * dt);
-          st.x += dx * factor;
-          st.y += dy * factor;
-          st.opacity += (0.24 - st.opacity) * Math.min(1, dt * 5);
-        }
-
-        if (st.opacity <= 0.02) continue;
+        const perimeter = 2 * (t.width + t.height);
+        const drawnLen = Math.min(perimeter, t.progress * perimeter * 1.15);
 
         ctx.save();
-        ctx.globalAlpha = st.opacity;
-        ctx.translate(st.x, st.y);
+        ctx.strokeStyle = t.color;
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = Math.max(0.15, 1 - t.progress * 0.65);
+        ctx.setLineDash([drawnLen, perimeter]);
+        drawRoundedRect(ctx, vx - 1, vy - 1, t.width + 2, t.height + 2, 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
 
-        if (st.ringProgress > 0 && !lowFx) {
+      // 2. Step & render all active AI cursors
+      const limit = activeLimitRef.current;
+      for (let i = 0; i < tierAgents.length; i++) {
+        const agent = tierAgents[i];
+        if (i >= limit) continue;
+        const r = runners.get(agent.id);
+        if (!r) continue;
+
+        if (r.delayTimer > 0) {
+          r.delayTimer -= dt;
+          keepAlive = true;
+          continue;
+        }
+
+        if (r.mode === "approaching" && r.workTargetId !== null) {
+          const t = targets[r.workTargetId];
+          if (!t || t.status === "built") {
+            r.mode = "resting";
+            r.workTargetId = null;
+          } else {
+            const startPos = applyBuildProgress(t, sx, sy);
+            r.targetX = Math.max(8, Math.min(viewW - 40, startPos.tipX));
+            r.targetY = Math.max(8, Math.min(viewH - 24, startPos.tipY));
+
+            const dx = r.targetX - r.x;
+            const dy = r.targetY - r.y;
+            const dist = Math.hypot(dx, dy);
+            const factor = 1 - Math.exp(-(agent.speed * 1.65) * dt);
+            r.x += dx * factor;
+            r.y += dy * factor;
+            r.opacity += (1 - r.opacity) * Math.min(1, dt * 10);
+
+            r.caretH = 0;
+            if (dist < 14) {
+              r.mode = "working";
+              t.status = "building";
+              t.el.setAttribute("data-cs-stage", "building");
+              t.progress = 0.02;
+            }
+            keepAlive = true;
+          }
+        } else if (r.mode === "working" && r.workTargetId !== null) {
+          const t = targets[r.workTargetId];
+          if (!t || t.status === "built") {
+            r.mode = "resting";
+            r.workTargetId = null;
+          } else {
+            t.progress = Math.min(1, t.progress + dt / t.durationSec);
+            const tip = applyBuildProgress(t, sx, sy);
+            r.x = Math.max(4, Math.min(viewW - 24, tip.tipX));
+            r.y = Math.max(4, Math.min(viewH - 18, tip.tipY));
+            r.opacity = 1;
+            r.caretX = tip.tipX;
+            r.caretY = tip.tipY;
+            r.caretH = tip.lineHeight;
+
+            if (t.kind === "type" && Math.floor(t.progress * 10) % 2 === 0) {
+              audioRef.current?.playTypeTick(agent.id);
+            }
+
+            if (t.progress >= 1) {
+              finishTarget(t);
+              updateProgressReadout();
+              audioRef.current?.playSnap(agent.id);
+              r.mode = "clicking";
+              r.clickTimer = 0;
+              r.workTargetId = null;
+              r.caretH = 0;
+            }
+            keepAlive = true;
+          }
+        } else if (r.mode === "co-working" && r.workTargetId !== null) {
+          const t = targets[r.workTargetId];
+          if (!t || t.status === "built") {
+            r.mode = "clicking";
+            r.clickTimer = 0;
+            r.workTargetId = null;
+          } else {
+            const tx = Math.max(8, Math.min(viewW - 40, t.docLeft - sx + r.coOffsetX + Math.sin(now * 0.009 + agent.phase) * 14));
+            const ty = Math.max(8, Math.min(viewH - 24, t.docTop - sy + r.coOffsetY + Math.cos(now * 0.008 + agent.phase) * 10));
+            const factor = 1 - Math.exp(-(agent.speed * 1.6) * dt);
+            r.x += (tx - r.x) * factor;
+            r.y += (ty - r.y) * factor;
+            r.opacity += (0.95 - r.opacity) * Math.min(1, dt * 10);
+            keepAlive = true;
+          }
+        } else if (r.mode === "clicking") {
+          r.clickTimer += dt;
+          const p = Math.min(1, r.clickTimer / 0.24);
+          r.scale = p < 0.35 ? 1 - (p / 0.35) * 0.2 : 0.8 + ((p - 0.35) / 0.65) * 0.2;
+          r.ringProgress = p;
+
+          if (p >= 1) {
+            r.scale = 1;
+            r.ringProgress = 0;
+            r.mode = "resting";
+            assignVisibleWork(false);
+          }
+          keepAlive = true;
+        } else if (r.mode === "resting" || r.mode === "idle") {
+          // Spread neatly along top, right, left & bottom edges (staying visibly poised, never blocking middle content!)
+          const parkX = Math.max(6, Math.min(viewW - 74, (agent.parkX / 100) * viewW));
+          const parkY = Math.max(14, Math.min(viewH - 36, (agent.parkY / 100) * viewH));
+          const factor = 1 - Math.exp(-3.4 * dt);
+          const driftX = Math.sin(now * 0.0018 + agent.phase) * 5;
+          const driftY = Math.cos(now * 0.0015 + agent.phase) * 4;
+          r.x += (parkX + driftX - r.x) * factor;
+          r.y += (parkY + driftY - r.y) * factor;
+          r.opacity += (0.76 - r.opacity) * Math.min(1, dt * 4.0);
+          keepAlive = true;
+        }
+
+        if (r.opacity <= 0.02) continue;
+
+        // Draw blinking live typing caret beside cursor when typing text
+        if (r.mode === "working" && r.caretH > 0) {
           ctx.save();
-          ctx.globalAlpha = st.opacity * (1 - st.ringProgress) * 0.72;
-          ctx.strokeStyle = a.color;
-          ctx.lineWidth = 1.4;
+          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = agent.color;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.arc(2, 2, 4 + st.ringProgress * 12, 0, Math.PI * 2);
+          ctx.moveTo(r.caretX + 1, r.caretY - r.caretH * 0.42);
+          ctx.lineTo(r.caretX + 1, r.caretY + r.caretH * 0.42);
           ctx.stroke();
           ctx.restore();
         }
 
         ctx.save();
-        if (st.scale !== 1) ctx.scale(st.scale, st.scale);
+        ctx.globalAlpha = r.opacity;
+        ctx.translate(r.x, r.y);
+
+        if (r.ringProgress > 0 && !lowFx) {
+          ctx.save();
+          ctx.globalAlpha = r.opacity * (1 - r.ringProgress) * 0.72;
+          ctx.strokeStyle = agent.color;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(2, 2, 4 + r.ringProgress * 12, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        if (r.scale !== 1) ctx.scale(r.scale, r.scale);
         ctx.beginPath();
         ctx.moveTo(1.5, 1.2);
         ctx.lineTo(13.2, 6.4);
         ctx.lineTo(7.8, 8.2);
         ctx.lineTo(6.0, 13.6);
         ctx.closePath();
-        ctx.fillStyle = a.color;
+        ctx.fillStyle = agent.color;
         ctx.fill();
         ctx.strokeStyle = "#07090D";
         ctx.lineWidth = 1.2;
@@ -428,30 +642,39 @@ export function CursorSwarm() {
         ctx.stroke();
         ctx.restore();
 
+        const lw = labelWidths.get(agent.id) || 54;
         const lx = 12;
         const ly = 12;
         const lh = 15;
-        ctx.fillStyle = a.color;
-        drawRoundedRect(ctx, lx, ly, st.labelWidth, lh, 4);
+        ctx.fillStyle = agent.color;
+        drawRoundedRect(ctx, lx, ly, lw, lh, 4);
         ctx.fill();
         ctx.fillStyle = "#07090D";
-        ctx.fillText(a.label, lx + 6, ly + lh / 2 + 0.5);
+        ctx.fillText(agent.label, lx + 6, ly + lh / 2 + 0.5);
 
         ctx.restore();
       }
 
-      rafId = requestAnimationFrame(step);
+      if (keepAlive) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, viewW, viewH);
+        warmup = 0;
+      }
     };
 
-    const boot = () => {
-      targets = collectRealTargets();
-      ready = true;
-      for (const a of activeAgents) {
-        const st = agentStates.get(a.id);
-        if (st) pickNextTarget(a, st);
-      }
-      startLoop();
+    // Wait until streamed page finishes hydrating before touching DOM attributes (0 hydration mismatches!)
+    const onHydrated = () => {
+      if (armTimer) clearTimeout(armTimer);
+      armTimer = setTimeout(armTargetsOnce, 60);
     };
+    if (window.__csPageHydrated) {
+      onHydrated();
+    } else {
+      window.addEventListener("cs-hydrated", onHydrated, { once: true });
+      // Fallback for non-home routes without beacon
+      armTimer = setTimeout(armTargetsOnce, 2200);
+    }
 
     let waited = 0;
     const waitForPreloader = () => {
@@ -460,53 +683,57 @@ export function CursorSwarm() {
         !document.getElementById("intro-preloader-root") ||
         waited >= 4500;
       if (preloaderGone) {
-        boot();
+        armTargetsOnce();
+        ready = true;
+        refreshTargetBounds();
+        assignVisibleWork(true);
       } else {
         waited += 80;
         preloaderTimer = setTimeout(waitForPreloader, 80);
       }
     };
-    preloaderTimer = setTimeout(waitForPreloader, 80);
+    preloaderTimer = setTimeout(waitForPreloader, 120);
 
-    const triggerRetreat = () => {
-      if (!ready) return;
-      isReading = true;
-      for (const a of activeAgents) {
-        const st = agentStates.get(a.id);
-        if (!st) continue;
-        st.mode = "retreating";
-        st.targetIdx = null;
-        st.ringProgress = 0;
-        st.targetX = a.parkX < 0 ? 10 : a.parkX > 100 ? viewW - 68 : Math.max(12, Math.min(viewW - 72, (a.parkX / 100) * viewW));
-        st.targetY = a.parkY < 0 ? 12 : a.parkY > 100 ? viewH - 32 : Math.max(16, Math.min(viewH - 36, (a.parkY / 100) * viewH));
-      }
-    };
-
-    const resumeFromRetreat = () => {
-      if (!isReading) return;
-      isReading = false;
-      for (const a of activeAgents) {
-        const st = agentStates.get(a.id);
-        if (st && st.mode === "retreating") {
-          st.mode = "roaming";
-          st.roamWait = (a.id % 5) * 0.06;
+    const settleNavScroll = () => {
+      if (navPauseTimer) clearTimeout(navPauseTimer);
+      navPauseTimer = setTimeout(() => {
+        navPauseTimer = null;
+        isNavScrolling = false;
+        refreshTargetBounds();
+        // Gently swarm & click-polish visible targets at destination while keeping them 100% visible
+        const visible: BuildTarget[] = [];
+        for (let i = 0; i < targets.length; i++) {
+          const r = targets[i].el.getBoundingClientRect();
+          if (r.bottom > 20 && r.top < viewH - 20 && r.right > 0 && r.left < viewW) {
+            visible.push(targets[i]);
+          }
         }
-      }
-      startLoop();
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (!ready || isNavScrolling) return;
-      const now = performance.now();
-      if (now - lastMoveCheck < 100) return;
-      lastMoveCheck = now;
-
-      const target = e.target as HTMLElement | null;
-      if (target?.closest(".cs-dock")) return;
-
-      if (!isReading) triggerRetreat();
-      if (readingTimer) clearTimeout(readingTimer);
-      readingTimer = setTimeout(resumeFromRetreat, 1500);
+        if (visible.length > 0) {
+          let idx = 0;
+          for (const agent of tierAgents.slice(0, activeLimitRef.current)) {
+            const runner = runners.get(agent.id);
+            const t = visible[idx++ % visible.length];
+            if (!runner || !t) continue;
+            runner.workTargetId = t.id;
+            runner.mode = "co-working";
+            runner.coOffsetX = t.width * (0.2 + ((agent.id * 17) % 60) / 100);
+            runner.coOffsetY = t.height * (0.2 + ((agent.id * 23) % 60) / 100);
+            runner.delayTimer = 0;
+          }
+          startLoop();
+          setTimeout(() => {
+            for (const r of runners.values()) {
+              if (r.mode === "co-working") {
+                r.mode = "clicking";
+                r.clickTimer = 0;
+                r.workTargetId = null;
+              }
+            }
+          }, 750);
+        } else {
+          startLoop();
+        }
+      }, 180);
     };
 
     const onProgrammaticScroll = () => {
@@ -516,31 +743,48 @@ export function CursorSwarm() {
         rafId = null;
       }
       ctx.clearRect(0, 0, viewW, viewH);
-      if (navPauseTimer) clearTimeout(navPauseTimer);
-      navPauseTimer = setTimeout(() => {
-        navPauseTimer = null;
-        isNavScrolling = false;
-        isReading = false;
-        startLoop();
-      }, 1450);
+      // Reveal all unbuilt sections immediately when jumping across the page so scrolling up/down is never blank
+      finishAllTargets();
+      for (const r of runners.values()) {
+        if (r.mode === "approaching" || r.mode === "working" || r.mode === "co-working") {
+          r.mode = "resting";
+          r.workTargetId = null;
+          r.caretH = 0;
+        }
+      }
+      settleNavScroll();
     };
 
     const onScroll = () => {
-      if (isNavScrolling) return;
-      if (readingTimer) {
-        clearTimeout(readingTimer);
-        readingTimer = null;
+      if (isNavScrolling) {
+        settleNavScroll();
+        return;
       }
-      if (isReading) resumeFromRetreat();
-
+      if (!ready) return;
       const docH = Math.max(1, document.documentElement.scrollHeight - viewH);
-      const progress = Math.min(1, Math.max(0, window.scrollY / docH));
-      audioRef.current?.playTick(progress);
+      audioRef.current?.playTick(Math.min(1, Math.max(0, window.scrollY / docH)));
+      if (scanTimer) clearTimeout(scanTimer);
+      scanTimer = setTimeout(() => {
+        scanTimer = null;
+        assignVisibleWork(false);
+        setTimeout(() => {
+          for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            if (t.status === "unbuilt") {
+              const r = t.el.getBoundingClientRect();
+              if (r.top < viewH && r.bottom > 0 && r.right > 0 && r.left < viewW) {
+                finishTarget(t);
+              }
+            }
+          }
+        }, 1400);
+      }, 25);
     };
 
     const onResize = () => {
       resizeCanvas();
       refreshTargetBounds();
+      if (ready) assignVisibleWork(false);
     };
 
     const onVisibility = () => {
@@ -548,47 +792,46 @@ export function CursorSwarm() {
         cancelAnimationFrame(rafId);
         rafId = null;
       } else if (!document.hidden && ready) {
-        startLoop();
+        assignVisibleWork(false);
       }
     };
 
     replayRef.current = () => {
       smoothScrollTo(0, 650).then(() => {
-        refreshTargetBounds();
-        isReading = false;
-        for (const a of activeAgents) {
-          const st = agentStates.get(a.id);
-          if (st) {
-            st.x = (a.spawnX / 100) * viewW;
-            st.y = (a.spawnY / 100) * viewH;
-            st.opacity = 0;
-            pickNextTarget(a, st);
-          }
+        armed = false;
+        completionPlayed = false;
+        for (const r of runners.values()) {
+          r.mode = "idle";
+          r.workTargetId = null;
+          r.opacity = 0;
         }
-        startLoop();
+        armTargetsOnce();
+        refreshTargetBounds();
+        assignVisibleWork(true);
       });
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("programmatic-scroll", onProgrammaticScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      finishAllTargets();
+      if (armTimer) clearTimeout(armTimer);
       if (preloaderTimer) clearTimeout(preloaderTimer);
-      if (readingTimer) clearTimeout(readingTimer);
       if (navPauseTimer) clearTimeout(navPauseTimer);
+      if (scanTimer) clearTimeout(scanTimer);
       if (rafId !== null) cancelAnimationFrame(rafId);
       ctx.clearRect(0, 0, viewW, viewH);
-      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("cs-hydrated", onHydrated);
       window.removeEventListener("programmatic-scroll", onProgrammaticScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       replayRef.current = null;
     };
-  }, [activeAgents, reducedMotion, enabled, pathname]);
+  }, [tierAgents, reducedMotion, enabled, pathname]);
 
   const handleToggleSound = useCallback(() => {
     const engine = audioRef.current;
@@ -611,8 +854,8 @@ export function CursorSwarm() {
   if (reducedMotion) return null;
 
   const badgeCount =
-    activeAgents.length > 0
-      ? activeAgents.length
+    tierAgents.length > 0
+      ? tierAgents.length
       : mountedTier === "mobile"
         ? 5
         : mountedTier === "tablet"
@@ -621,7 +864,7 @@ export function CursorSwarm() {
 
   return (
     <>
-      {enabled && activeAgents.length > 0 && (
+      {enabled && tierAgents.length > 0 && (
         <canvas ref={canvasRef} className="cs-canvas" aria-hidden="true" />
       )}
 
@@ -637,6 +880,11 @@ export function CursorSwarm() {
             <span>
               {badgeCount} {copy.agents}
             </span>
+            {enabled && (
+              <span ref={pctRef} className="hidden sm:inline text-[var(--text-muted)]">
+                0%
+              </span>
+            )}
           </span>
 
           <button

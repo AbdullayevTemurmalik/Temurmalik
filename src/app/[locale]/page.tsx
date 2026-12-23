@@ -12,6 +12,7 @@ import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { TechMarquee } from "@/components/ui/TechMarquee";
+import { SwarmHydrationBeacon } from "@/components/cursor-swarm/SwarmHydrationBeacon";
 
 // All locales are statically generated via generateStaticParams; allow blocking fallback on unprerendered params
 export const instant = false;
@@ -186,6 +187,7 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
       <CertificatesSection />
       <Approach />
       <Contact />
+      <SwarmHydrationBeacon />
     </>
   );
 }
