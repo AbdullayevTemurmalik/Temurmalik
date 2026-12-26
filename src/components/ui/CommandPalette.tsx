@@ -9,7 +9,6 @@ import {
   SearchIcon,
   GitHubIcon,
   TelegramIcon,
-  MailIcon,
   TerminalIcon,
   ArrowRight
 } from "@/components/ui/Icons";
@@ -27,7 +26,6 @@ export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [copiedText, setCopiedText] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -59,19 +57,6 @@ export function CommandPalette() {
     },
     [isHome, locale, router]
   );
-
-  const copyToClipboard = useCallback(async (text: string, label: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedText(label);
-    } catch {
-      setCopiedText(text);
-    }
-    setTimeout(() => {
-      setCopiedText(null);
-      setIsOpen(false);
-    }, 1200);
-  }, []);
 
   const items: PaletteItem[] = [
     // Navigation
@@ -106,6 +91,14 @@ export function CommandPalette() {
       category: "Navigation",
       icon: ArrowRight,
       action: () => navigateToSection("tech-stack")
+    },
+    {
+      id: "nav-services",
+      title: "04 / Services & Pricing",
+      subtitle: "Full Website, Mobile App, Backend, Telegram Bot",
+      category: "Navigation",
+      icon: ArrowRight,
+      action: () => navigateToSection("services")
     },
     {
       id: "nav-projects",
@@ -168,14 +161,6 @@ export function CommandPalette() {
     },
 
     // Quick Actions
-    {
-      id: "act-email",
-      title: "Copy Email",
-      subtitle: siteConfig.social.email.url.replace("mailto:", ""),
-      category: "Actions",
-      icon: MailIcon,
-      action: () => copyToClipboard(siteConfig.social.email.url.replace("mailto:", ""), "Email Copied!")
-    },
     {
       id: "act-telegram",
       title: "Open Telegram",
@@ -313,15 +298,7 @@ export function CommandPalette() {
           ref={listRef}
           className="max-h-[380px] overflow-y-auto overscroll-contain p-2 space-y-1"
         >
-          {copiedText ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="p-6 text-center text-xs font-mono text-[var(--accent-primary)]"
-            >
-              ✓ {copiedText}
-            </div>
-          ) : filteredItems.length === 0 ? (
+          {filteredItems.length === 0 ? (
             <div className="p-8 text-center text-xs text-[var(--text-muted)]">
               No matching commands found for “{query}”.
             </div>

@@ -1,106 +1,199 @@
 "use client";
 
-import React, { useState } from "react";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { localizedProjects } from "@/data/localizedProjects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { StickyProjectStack } from "@/components/projects/StickyProjectStack";
+import { GitHubIcon } from "@/components/ui/Icons";
 import { useTranslation } from "@/i18n/context";
-import { Locale } from "@/i18n/config";
 
-type ProjectFilter = "all" | "fullstack" | "ai" | "backend";
-
-const localizedFilterLabels: Record<Locale, Record<ProjectFilter, string>> = {
-  en: { all: "All Engineering", fullstack: "Full-Stack", ai: "AI & Bots", backend: "Backend Architecture" },
-  uz: { all: "Barchasi", fullstack: "Full-Stack", ai: "AI va Botlar", backend: "Backend Arxitektura" },
-  ru: { all: "Все проекты", fullstack: "Full-Stack", ai: "AI и Боты", backend: "Бэкенд-архитектура" },
-  zh: { all: "全部工程", fullstack: "全栈应用", ai: "AI 与机器人", backend: "后端架构" },
-  es: { all: "Todos", fullstack: "Full-Stack", ai: "IA y Bots", backend: "Arquitectura Backend" },
-  fr: { all: "Tout", fullstack: "Full-Stack", ai: "IA & Bots", backend: "Architecture Backend" },
-  ja: { all: "すべて", fullstack: "フルスタック", ai: "AI・Bot", backend: "バックエンド設計" },
-  de: { all: "Alle Systeme", fullstack: "Full-Stack", ai: "KI & Bots", backend: "Backend-Architektur" },
-  it: { all: "Tutti", fullstack: "Full-Stack", ai: "IA & Bot", backend: "Architettura Backend" },
-  tr: { all: "Tümü", fullstack: "Full-Stack", ai: "YZ & Botlar", backend: "Backend Mimarisi" },
-  ar: { all: "جميع المشاريع", fullstack: "تطوير متكامل", ai: "الذكاء الاصطناعي والبوتات", backend: "هندسة الخوادم" }
-};
+const SHEET_TONES = ["sheet-mint", "sheet-sage", "sheet-stone"] as const;
 
 export function ProjectsSection() {
   const { t, locale } = useTranslation();
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
 
-  const filteredProjects = localizedProjects.filter((p) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "fullstack") return p.id === "runcode-web";
-    if (activeFilter === "ai") return p.id === "donik-coach-ai";
-    if (activeFilter === "backend") return p.id === "al-harameen";
-    return true;
-  });
-
-  const labels = localizedFilterLabels[locale] || localizedFilterLabels.en;
-
-  const filters: Array<{ id: ProjectFilter; label: string; count: number }> = [
-    { id: "all", label: labels.all, count: localizedProjects.length },
-    { id: "fullstack", label: labels.fullstack, count: 1 },
-    { id: "ai", label: labels.ai, count: 1 },
-    { id: "backend", label: labels.backend, count: 1 }
-  ];
+  const isUz = locale === "uz";
+  const isRu = locale === "ru";
+  const liveDemoLabel = isUz ? "Demoni ochish" : isRu ? "Открыть демо" : "Open live demo";
+  const detailsLabel = isUz ? "Batafsil" : isRu ? "Подробнее" : "Case study";
 
   return (
-    <section id="projects" className="py-20 sm:py-28 scroll-mt-20">
-      <Container>
-        <SectionHeading
-          label={t.projects.label}
-          title={t.projects.heading}
-          subtitle={t.projects.subtitle}
-        />
+    <section
+      id="projects"
+      aria-label={t.nav.projects}
+      className="relative pt-4 sm:pt-6 px-2 sm:px-3 lg:px-4 scroll-mt-20"
+    >
+      {/* Full-Width Edge-to-Edge Tonal Sticky Stacking Project Sheets */}
+      <StickyProjectStack variant="projects">
+        {localizedProjects.map((project, index) => {
+          const content = project.translations[locale] || project.translations.en;
+          const toneClass = SHEET_TONES[index % SHEET_TONES.length];
+          const isSplitHero = index === 0;
 
-        {/* Interactive Filter Pills with native aria-pressed state */}
-        <div
-          role="group"
-          aria-label="Filter projects by engineering domain"
-          className="flex flex-wrap items-center gap-2 mb-10 pb-3 border-b border-[var(--border-subtle)]/60 font-mono text-xs"
-        >
-          {filters.map((f) => {
-            const isPressed = activeFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={isPressed}
-                onClick={() => setActiveFilter(f.id)}
-                className={`px-3 py-1.5 rounded-md transition-[color,background-color,border-color,box-shadow] duration-150 cursor-pointer flex items-center gap-2 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] ${
-                  isPressed
-                    ? "bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold border border-[var(--accent-primary)]/35 shadow-2xs"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] border border-transparent"
-                }`}
-              >
-                <span>{f.label}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
-                    isPressed
-                      ? "bg-[var(--accent-primary)] text-[var(--bg-base)] font-bold"
-                      : "bg-[var(--bg-surface)] text-[var(--text-muted)]"
-                  }`}
-                >
-                  {f.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Project Cards List */}
-        <div className="space-y-10 sm:space-y-12">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
+          return (
+            <article
               key={project.id}
-              project={project}
-              locale={locale}
-              reverse={index % 2 === 1}
-            />
-          ))}
-        </div>
-      </Container>
+              aria-labelledby={`project-sheet-title-${project.id}`}
+              className={`relative rounded-[28px] sm:rounded-[36px] border stack-card-surface ${toneClass} overflow-hidden flex flex-col justify-between min-h-[76svh] sm:min-h-[84svh] lg:min-h-[86svh]`}
+            >
+              {isSplitHero ? (
+                /* Composition A (like Screenshot 2): Bold Left Editorial + Large Right Visual */
+                <div className="flex-1 w-full max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className="lg:col-span-5 space-y-6">
+                    <h2
+                      id={`project-sheet-title-${project.id}`}
+                      className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.04]"
+                    >
+                      {content.title}
+                    </h2>
+
+                    <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+                      {content.description}
+                    </p>
+
+                    <p className="font-mono text-xs sm:text-sm text-[var(--text-muted)]">
+                      {project.technologies.slice(0, 5).join(", ")}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-5 pt-2">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-accent inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                      >
+                        {liveDemoLabel}
+                      </a>
+
+                      <Link
+                        href={`/${locale}/projects/${project.slug}`}
+                        className="text-sm font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors"
+                      >
+                        {detailsLabel}
+                      </Link>
+
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors"
+                        >
+                          <GitHubIcon className="w-4 h-4" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <Link
+                      href={`/${locale}/projects/${project.slug}`}
+                      aria-label={`${detailsLabel} — ${content.title}`}
+                      className="group/img block relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl aspect-[16/10] bg-[var(--bg-base)]"
+                    >
+                      <Image
+                        src={project.imageSrc}
+                        alt={project.imageAlt}
+                        width={1280}
+                        height={800}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        priority
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.02]"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                /* Composition B (like Screenshots 3 & 4): Split Top Header + Giant Centered Screenshot */
+                <div className="flex-1 w-full max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 lg:pt-16 pb-0 flex flex-col justify-between gap-8 sm:gap-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                    <div className="lg:col-span-6">
+                      <h2
+                        id={`project-sheet-title-${project.id}`}
+                        className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.04]"
+                      >
+                        {content.title}
+                      </h2>
+                    </div>
+
+                    <div className="lg:col-span-6 space-y-4">
+                      <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+                        {content.description}
+                      </p>
+
+                      <p className="font-mono text-xs sm:text-sm text-[var(--text-muted)]">
+                        {project.technologies.slice(0, 5).join(", ")}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-5 pt-1">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-accent inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                        >
+                          {liveDemoLabel}
+                        </a>
+
+                        {project.secondaryLiveUrl && (
+                          <a
+                            href={project.secondaryLiveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors"
+                          >
+                            Web App
+                          </a>
+                        )}
+
+                        <Link
+                          href={`/${locale}/projects/${project.slug}`}
+                          className="text-sm font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors"
+                        >
+                          {detailsLabel}
+                        </Link>
+
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors"
+                          >
+                            <GitHubIcon className="w-4 h-4" />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Wide Rising Showcase Screenshot */}
+                  <div className="w-full max-w-[1040px] mx-auto mt-auto">
+                    <Link
+                      href={`/${locale}/projects/${project.slug}`}
+                      aria-label={`${detailsLabel} — ${content.title}`}
+                      className="group/img block relative rounded-t-2xl overflow-hidden border border-b-0 border-black/10 dark:border-white/10 shadow-2xl aspect-[16/9] bg-[var(--bg-base)]"
+                    >
+                      <Image
+                        src={project.imageSrc}
+                        alt={project.imageAlt}
+                        width={1280}
+                        height={720}
+                        sizes="(max-width: 1024px) 100vw, 80vw"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.02]"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </StickyProjectStack>
     </section>
   );
 }

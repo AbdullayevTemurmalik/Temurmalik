@@ -1,6 +1,6 @@
 export const locales = [
-  "en",
   "uz",
+  "en",
   "ru",
   "zh",
   "es",
@@ -13,7 +13,7 @@ export const locales = [
 ] as const;
 
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "uz";
 
 export interface LocaleMeta {
   code: Locale;
@@ -23,8 +23,8 @@ export interface LocaleMeta {
 }
 
 export const localeDetails: LocaleMeta[] = [
-  { code: "en", label: "English", nativeName: "English" },
   { code: "uz", label: "Uzbek", nativeName: "O‘zbekcha" },
+  { code: "en", label: "English", nativeName: "English" },
   { code: "ru", label: "Russian", nativeName: "Русский" },
   { code: "zh", label: "Chinese", nativeName: "简体中文" },
   { code: "es", label: "Spanish", nativeName: "Español" },

@@ -19,7 +19,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <div
-        className="w-8 h-8 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-50"
+        className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 opacity-50"
         aria-hidden="true"
       />
     );
@@ -116,7 +116,7 @@ export function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={isDark ? t.nav.themeLight : t.nav.themeDark}
-      className="p-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] active:scale-90 transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] cursor-pointer select-none"
+      className="w-8 h-8 flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] active:scale-90 transition-[transform,color,border-color] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] cursor-pointer select-none"
       title={isDark ? t.nav.themeLight : t.nav.themeDark}
     >
       <span className="relative w-4 h-4 flex items-center justify-center">

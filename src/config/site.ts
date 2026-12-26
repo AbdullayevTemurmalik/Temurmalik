@@ -100,10 +100,10 @@ export const siteConfig: SiteConfig = {
     },
     email: {
       name: "Email",
-      url: "mailto:tmaq77@gmail.com",
-      label: "tmaq77@gmail.com",
-      handle: "tmaq77@gmail.com",
-      isConfigured: true,
+      url: "",
+      label: "",
+      handle: "",
+      isConfigured: false,
       icon: "email"
     }
   },

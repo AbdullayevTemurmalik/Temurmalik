@@ -2,12 +2,12 @@ import { Dictionary } from "../types";
 
 export const uz: Dictionary = {
   "nav": {
-    "about": "Haqida",
+    "about": "Men haqimda",
     "expertise": "Yönalişlar",
     "techStack": "Texnologiyalar",
-    "projects": "Loyihalar",
+    "projects": "Ishlar",
     "certificates": "Sertifikatlar",
-    "contact": "Boğlaniş",
+    "contact": "Aloqa",
     "themeDark": "Tungi rejim",
     "themeLight": "Kunduzgi rejim",
     "language": "Til",
@@ -15,12 +15,12 @@ export const uz: Dictionary = {
     "closeMenu": "Menyuni yopiş"
   },
   "hero": {
-    "eyebrow": "Assalomu alaykum, men Temurmalik.",
-    "heading": "Full-Stack Dasturçi.",
-    "subheading": "Backend va AI Muhandisligiga ixtisoslaşgan.",
-    "description": "Men Temurmalik Abdullayev — Özbekistondan 17 yoşli dasturçiman. Işonçli backend tizimlari, zamonaviy veb-ilovalar va sun’iy intellektga asoslangan mahsulotlar yarataman.",
-    "exploreBtn": "Loyihalarni köriş",
-    "contactBtn": "Boğlaniş",
+    "eyebrow": "Assalomu alaykum, men",
+    "heading": "Temurmalik",
+    "subheading": "Full-Stack Developer & AI Engineer",
+    "description": "Zamonaviy veb-mahsulotlar, kengayuvchan backend tizimlari va sun’iy intellektga asoslangan aqlli yechimlar yarataman.",
+    "exploreBtn": "Ishlarni ko‘rish",
+    "contactBtn": "Aloqa",
     "availableText": "Yangi loyihalar va şartnomalar uçun oçiq",
     "metaTags": "Özbekiston · Backend · AI · Veb Muhandislik"
   },
@@ -191,7 +191,7 @@ export const uz: Dictionary = {
   "projects": {
     "label": "03 / Tanlangan Işlar",
     "heading": "Tanlangan loyihalar. Real mahsulotlar.",
-    "subtitle": "Backend muhandisligi, töliq stekli arxitektura va amaliy sun’iy intellekt integratsiyasini namoyiş etuvçi törtta asosiy production tizim.",
+    "subtitle": "Backend muhandisligi, to‘liq stekli arxitektura va amaliy sun’iy intellekt integratsiyasini namoyish etuvchi uchta asosiy production tizim.",
     "viewCaseStudy": "Loyihani Köriş",
     "liveProject": "Jonli Sayt",
     "sourceCode": "Kod Ombbori",
@@ -242,9 +242,9 @@ export const uz: Dictionary = {
     ]
   },
   "contact": {
-    "label": "06 / Boğlaniş",
-    "heading": "Keling, ajoyib loyiha yaratamiz.",
-    "subtitle": "Backend muhandisligi böyiça şartnomalar, full-stack mahsulotlar yaratiş va amaliy sun’iy intellekt integratsiyalari böyiça muloqotga tayyorman.",
+    "label": "06 / Aloqa",
+    "heading": "Loyihangizni birgalikda yaratamiz.",
+    "subtitle": "Yangi g‘oyangiz bormi? Keling, uni haqiqiy mahsulotga aylantiramiz.",
     "utcNote": "Özbekistondan faoliyat yuritaman (UTC+5)",
     "remoteBadge": "● Butun dunyo böylab masofaviy hamkorlik uçun oçiq"
   },

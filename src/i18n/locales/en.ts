@@ -15,10 +15,10 @@ export const en: Dictionary = {
     "closeMenu": "Close menu"
   },
   "hero": {
-    "eyebrow": "Hello, I'm Temurmalik.",
-    "heading": "Full-Stack Developer.",
-    "subheading": "Focused on Backend & AI Engineering.",
-    "description": "I'm Temurmalik Abdullayev, a 17-year-old developer from Uzbekistan. I build reliable backend systems, modern web applications, and AI-powered products.",
+    "eyebrow": "Hello, I'm",
+    "heading": "Temurmalik",
+    "subheading": "Full-Stack Developer & AI Engineer",
+    "description": "I build modern web products, scalable backend systems and intelligent AI-powered solutions.",
     "exploreBtn": "Explore Projects",
     "contactBtn": "Contact",
     "availableText": "Available for select engineering contracts",
@@ -191,7 +191,7 @@ export const en: Dictionary = {
   "projects": {
     "label": "03 / Selected Work",
     "heading": "Selected projects. Real products.",
-    "subtitle": "Four core production systems demonstrating backend engineering, full-stack architectures, and practical AI integrations.",
+    "subtitle": "Three core production systems demonstrating backend engineering, full-stack architectures, and practical AI integrations.",
     "viewCaseStudy": "View Case Study",
     "liveProject": "Live Project",
     "sourceCode": "Source Repository",
@@ -243,8 +243,8 @@ export const en: Dictionary = {
   },
   "contact": {
     "label": "06 / Contact",
-    "heading": "Let's build something great.",
-    "subtitle": "I'm open to discussing backend engineering contracts, full-stack product development, and practical AI integrations.",
+    "heading": "Let's build your project together.",
+    "subtitle": "Have a new idea? Let's turn it into a reliable, production-ready product.",
     "utcNote": "Operating from Uzbekistan (UTC+5)",
     "remoteBadge": "● Responsive for remote collaboration worldwide"
   },

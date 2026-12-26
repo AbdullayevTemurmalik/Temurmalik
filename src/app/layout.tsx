@@ -1,17 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Onest, Rubik, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const onest = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-onest",
+  display: "swap"
+});
+
+const rubik = Rubik({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-rubik",
   display: "swap"
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains",
   display: "swap"
 });
 
@@ -110,7 +119,6 @@ export default function RootLayout({
     jobTitle: siteConfig.title,
     description: siteConfig.shortBio,
     url: siteConfig.url,
-    email: "tmaq77@gmail.com",
     sameAs: [
       siteConfig.social.github.url,
       siteConfig.social.telegram.url,
@@ -144,7 +152,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${onest.variable} ${rubik.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

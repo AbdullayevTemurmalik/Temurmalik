@@ -7,12 +7,12 @@ import { Stats } from "@/components/sections/Stats";
 import { About } from "@/components/sections/About";
 import { Expertise } from "@/components/sections/Expertise";
 import { TechStack } from "@/components/sections/TechStack";
+import { Services } from "@/components/sections/Services";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { TechMarquee } from "@/components/ui/TechMarquee";
-import { SwarmHydrationBeacon } from "@/components/cursor-swarm/SwarmHydrationBeacon";
 
 // All locales are statically generated via generateStaticParams; allow blocking fallback on unprerendered params
 export const instant = false;
@@ -158,6 +158,10 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
   return (
     <>
       <Hero />
+      <ProjectsSection />
+      <Services />
+      <Approach />
+      <About />
       <Stats />
       <TechMarquee
         items={[
@@ -169,7 +173,6 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
         ]}
         direction="left"
       />
-      <About />
       <Expertise />
       <TechMarquee
         items={[
@@ -183,11 +186,8 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
         direction="right"
       />
       <TechStack />
-      <ProjectsSection />
       <CertificatesSection />
-      <Approach />
       <Contact />
-      <SwarmHydrationBeacon />
     </>
   );
 }

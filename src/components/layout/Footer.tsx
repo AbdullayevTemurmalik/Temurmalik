@@ -8,7 +8,6 @@ import {
   GitHubIcon,
   TelegramIcon,
   InstagramIcon,
-  MailIcon,
   ArrowUp
 } from "@/components/ui/Icons";
 import { useTranslation } from "@/i18n/context";
@@ -99,15 +98,6 @@ export function Footer() {
               className="p-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] hover:border-[var(--border-hover)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] shadow-2xs"
             >
               <TelegramIcon className="w-4 h-4" />
-            </a>
-
-            {/* Email */}
-            <a
-              href={siteConfig.social.email.url}
-              aria-label="Email tmaq77@gmail.com"
-              className="p-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--border-hover)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-secondary)] shadow-2xs"
-            >
-              <MailIcon className="w-4 h-4" />
             </a>
 
             {/* GitHub */}

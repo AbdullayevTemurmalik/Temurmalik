@@ -9,7 +9,6 @@ import { IntroPreloader } from "@/components/ui/IntroPreloader";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
-import { CursorSwarm } from "@/components/cursor-swarm/CursorSwarm";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -42,11 +41,10 @@ export default async function LocaleLayout({
       <I18nProvider initialLocale={locale as Locale}>
         <SmoothScrollProvider>
           <ScrollProgressBar />
-          <CursorSwarm />
           <IntroPreloader />
           <CommandPalette />
           <Header />
-          <main id="main-content" className="flex-1 flex flex-col">
+          <main id="main-content" className="flex-1 flex flex-col pt-[76px] sm:pt-[86px]">
             {children}
           </main>
           <Footer />
