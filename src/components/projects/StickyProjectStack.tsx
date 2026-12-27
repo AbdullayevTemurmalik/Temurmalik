@@ -21,12 +21,12 @@ const STACK_CONFIG = {
   },
   services: {
     mobileBase: 72,
-    mobileStep: 9,
+    mobileStep: 7,
     tabletBase: 78,
-    tabletStep: 11,
+    tabletStep: 9,
     desktopBase: 82,
-    desktopStep: 12,
-    scalePerLayer: 0.012,
+    desktopStep: 10,
+    scalePerLayer: 0.011,
     maxScaleDrop: 0.08,
     gapClass: "mb-8 sm:mb-10 lg:mb-12"
   },

@@ -12,6 +12,7 @@ const SERVICE_TONES = [
   "sheet-stone",
   "sheet-blue",
   "sheet-slate",
+  "sheet-mint",
   "sheet-stone",
   "sheet-blue"
 ] as const;

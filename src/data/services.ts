@@ -240,8 +240,52 @@ export const servicesList: ServiceItem[] = [
     }
   },
   {
-    id: "database",
+    id: "telegram-personal-agent",
     number: "06",
+    title: {
+      uz: "Telegram uchun shaxsiy agent",
+      en: "Personal Telegram AI Agent",
+      ru: "Личный AI-агент для Telegram"
+    },
+    price: "$399",
+    delivery: {
+      uz: "5–7 kun",
+      en: "5–7 days",
+      ru: "5–7 дней"
+    },
+    description: {
+      uz: "Bot orqali boshqariladi: siz oflayn bo‘lganingizda kelgan chatlarda o‘rningizga aqlli va tabiiy javob beradi.",
+      en: "Controlled via a dedicated bot: replies naturally in incoming chats on your behalf while you are offline.",
+      ru: "Управляется через отдельного бота: автоматически и естественно отвечает во входящих чатах, пока вы офлайн."
+    },
+    deliverables: {
+      uz: [
+        "Oflayn bo‘lganingizda shaxsiy chatlarda avtomatik aqlli javoblar",
+        "Bot orqali yoqish/o‘chirish, uslub va qoidalarni boshqarish",
+        "Xavfsiz API kalitlar va muhim xabarlar haqida bildirishnoma"
+      ],
+      en: [
+        "Smart auto-replies in incoming chats while you're offline",
+        "Bot control panel to toggle, tune tone, and manage rules",
+        "Secure configuration and alerts for important messages"
+      ],
+      ru: [
+        "Умные автоответы во входящих чатах, когда вы офлайн",
+        "Управление через бота: включение, стиль и правила ответов",
+        "Безопасные настройки и уведомления о важных сообщениях"
+      ]
+    },
+    technologies: ["Node.js", "TypeScript", "Telegram API", "Gemini AI", "Webhooks"],
+    icon: "bot",
+    telegramMessage: {
+      uz: "Assalomu alaykum, Temurmalik! Telegram uchun shaxsiy agent ($399) xizmati bo‘yicha gaplashmoqchiman.",
+      en: "Hello Temurmalik! I'd like to discuss the Personal Telegram AI Agent ($399) service.",
+      ru: "Здравствуйте, Темурмалик! Хочу обсудить личного AI-агента для Telegram ($399)."
+    }
+  },
+  {
+    id: "database",
+    number: "07",
     title: {
       uz: "Ma’lumotlar bazasi",
       en: "Database Architecture",
@@ -285,7 +329,7 @@ export const servicesList: ServiceItem[] = [
   },
   {
     id: "telegram-bot",
-    number: "07",
+    number: "08",
     title: {
       uz: "Telegram bot",
       en: "Telegram Bot",
