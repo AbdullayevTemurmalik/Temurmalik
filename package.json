@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "audit:rust": "cargo run --quiet --manifest-path tools/portfolio-auditor/Cargo.toml"
   },
   "dependencies": {
     "lucide-react": "^1.73.0",

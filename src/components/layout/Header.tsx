@@ -71,8 +71,6 @@ export function Header() {
   ];
 
   const moreItems = [
-    { label: t.nav.expertise, href: `/${locale}#expertise`, sectionId: "expertise" },
-    { label: t.nav.techStack, href: `/${locale}#tech-stack`, sectionId: "tech-stack" },
     { label: extraCopy.processLabel, href: `/${locale}#approach`, sectionId: "approach" },
     { label: t.nav.certificates, href: `/${locale}#certificates`, sectionId: "certificates" }
   ];

@@ -48,3 +48,6 @@ next-env.d.ts
 # python cache
 __pycache__/
 *.py[cod]
+
+# rust build artifacts
+/tools/portfolio-auditor/target/

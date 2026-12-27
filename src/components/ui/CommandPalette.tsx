@@ -77,24 +77,8 @@ export function CommandPalette() {
       action: () => navigateToSection("about")
     },
     {
-      id: "nav-expertise",
-      title: `02 / ${t.nav.expertise}`,
-      subtitle: t.expertise.heading,
-      category: "Navigation",
-      icon: ArrowRight,
-      action: () => navigateToSection("expertise")
-    },
-    {
-      id: "nav-tech-stack",
-      title: `03 / ${t.nav.techStack}`,
-      subtitle: "35+ Verified technologies & official links",
-      category: "Navigation",
-      icon: ArrowRight,
-      action: () => navigateToSection("tech-stack")
-    },
-    {
       id: "nav-services",
-      title: "04 / Services & Pricing",
+      title: "02 / Services & Pricing",
       subtitle: "Full Website, Mobile App, Backend, Telegram Bot",
       category: "Navigation",
       icon: ArrowRight,
@@ -102,15 +86,15 @@ export function CommandPalette() {
     },
     {
       id: "nav-projects",
-      title: `04 / ${t.nav.projects}`,
-      subtitle: "RunCode Web, Donik Coach AI, Al Harameen",
+      title: `03 / ${t.nav.projects}`,
+      subtitle: "RunCode Web, Muborak, Donik Coach AI, Al Harameen",
       category: "Navigation",
       icon: ArrowRight,
       action: () => navigateToSection("projects")
     },
     {
       id: "nav-certificates",
-      title: `05 / ${t.nav.certificates}`,
+      title: `04 / ${t.nav.certificates}`,
       subtitle: t.certificates.heading,
       category: "Navigation",
       icon: ArrowRight,
@@ -118,7 +102,7 @@ export function CommandPalette() {
     },
     {
       id: "nav-contact",
-      title: `06 / ${t.nav.contact}`,
+      title: `05 / ${t.nav.contact}`,
       subtitle: t.contact.heading,
       category: "Navigation",
       icon: ArrowRight,

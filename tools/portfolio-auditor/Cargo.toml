@@ -1,0 +1,9 @@
+[package]
+name = "portfolio-auditor"
+version = "0.1.0"
+edition = "2021"
+description = "Fast zero-dependency Rust auditor for Temurmalik's portfolio (assets, i18n, links, security, and metrics)."
+
+[[bin]]
+name = "portfolio-auditor"
+path = "src/main.rs"

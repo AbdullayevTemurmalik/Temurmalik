@@ -10,7 +10,7 @@ import { useInView } from "@/components/ui/ScrollReveal";
 
 const STACK_ROWS = [
   { label: "Web", value: "React, Next.js, TypeScript, Tailwind CSS" },
-  { label: "Server", value: "Node.js, Express, PostgreSQL, Prisma, MongoDB" },
+  { label: "Server", value: "Node.js, Express, PostgreSQL, Prisma, MongoDB, Rust" },
   { label: "Mobil", value: "Flutter, Dart, Telegram Web Apps" },
   { label: "AI", value: "Python, Gemini API, Telegram Bots, Docker" }
 ];

@@ -5,14 +5,11 @@ import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
 import { About } from "@/components/sections/About";
-import { Expertise } from "@/components/sections/Expertise";
-import { TechStack } from "@/components/sections/TechStack";
 import { Services } from "@/components/sections/Services";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
-import { TechMarquee } from "@/components/ui/TechMarquee";
 
 // All locales are statically generated via generateStaticParams; allow blocking fallback on unprerendered params
 export const instant = false;
@@ -163,29 +160,6 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
       <Approach />
       <About />
       <Stats />
-      <TechMarquee
-        items={[
-          "Backend Developer",
-          "Full-Stack Developer",
-          "Frontend Developer",
-          "AI Engineer",
-          "Software Engineer"
-        ]}
-        direction="left"
-      />
-      <Expertise />
-      <TechMarquee
-        items={[
-          "Node.js",
-          "React.js",
-          "Next.js",
-          "Vue.js",
-          "Python",
-          "JavaScript"
-        ]}
-        direction="right"
-      />
-      <TechStack />
       <CertificatesSection />
       <Contact />
     </>
