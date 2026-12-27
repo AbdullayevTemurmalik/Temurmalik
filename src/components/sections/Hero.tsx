@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
 import { Terminal } from "./Terminal";
 import { siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/context";
@@ -31,7 +30,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[calc(100svh-82px)] grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-x-clip">
       {/* Left Spacious Editorial Column */}
-      <div className="lg:col-span-7 flex flex-col justify-center px-5 sm:px-8 lg:px-14 xl:px-20 py-14 sm:py-20 lg:py-24">
+      <div className="lg:col-span-6 flex flex-col justify-center px-5 sm:px-8 lg:px-14 xl:px-20 py-14 sm:py-20 lg:py-24">
         <div className="max-w-xl space-y-7 sm:space-y-9">
           <div className="space-y-3 sm:space-y-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.01]">
@@ -65,15 +64,15 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Right Full-Height Signature Tonal Panel housing Temurmalik's live Terminal */}
-      <div className="lg:col-span-5 relative sheet-mint border-t lg:border-t-0 lg:border-s border-[var(--border-subtle)] flex items-center justify-center px-5 sm:px-8 lg:px-10 py-14 sm:py-16 lg:py-20 overflow-hidden">
+      {/* Right Full-Height Signature Tonal Panel housing Temurmalik's live macOS Terminal */}
+      <div className="lg:col-span-6 relative sheet-mint border-t lg:border-t-0 lg:border-s border-[var(--border-subtle)] flex items-center justify-center px-5 sm:px-8 lg:px-10 xl:px-14 py-14 sm:py-16 lg:py-20 overflow-hidden">
         <div
           className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none"
           aria-hidden="true"
         />
-        <Container className="relative z-10 max-w-lg px-0 md:px-0 lg:px-0">
+        <div className="relative z-10 w-full max-w-[600px]">
           <Terminal />
-        </Container>
+        </div>
       </div>
     </section>
   );
