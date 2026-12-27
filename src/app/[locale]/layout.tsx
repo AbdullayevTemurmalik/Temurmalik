@@ -9,6 +9,7 @@ import { IntroPreloader } from "@/components/ui/IntroPreloader";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { LambdaCursor } from "@/components/ui/LambdaCursor";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -34,13 +35,14 @@ export default async function LocaleLayout({
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange
     >
       <I18nProvider initialLocale={locale as Locale}>
         <SmoothScrollProvider>
           <ScrollProgressBar />
+          <LambdaCursor />
           <IntroPreloader />
           <CommandPalette />
           <Header />
