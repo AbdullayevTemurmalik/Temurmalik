@@ -623,8 +623,307 @@ export const localizedProjects: LocalizedProject[] = [
     }
   },
   {
-    id: "donik-coach-ai",
+    id: "muborak",
     number: "02",
+    slug: "muborak",
+    year: "2026",
+    liveUrl: "https://muboraktaklifnoma.vercel.app/",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Responsive UI",
+      "Vercel"
+    ],
+    accentColor: "#6B2433",
+    imageSrc: "/images/projects/muborak.jpg",
+    imageAlt: "Muborak Uzbek digital event invitations platform interface preview",
+    status: "Shipped",
+    translations: {
+      en: {
+        title: "Muborak",
+        tagline: "Elegant Uzbek digital invitation platform",
+        category: "Web Platform / Digital Invitations",
+        description:
+          "Handcrafted digital invitations for weddings, nikoh, engagements, and private celebrations — with 14 unique templates, 9 event types, and real-time editing.",
+        detailedDescription: [
+          "Muborak is a refined digital invitation platform crafted for modern Uzbek ceremonial culture.",
+          "Users can pick from 14 distinctive templates across 9 event types, customize invitation details in real time, preview live designs, and share a single link that opens cleanly on any device."
+        ],
+        role: "Full-Stack Developer & UI Engineer",
+        timeline: "2026",
+        statusText: "Shipped in 2026",
+        verifiedHighlights: [
+          "14 unique invitation templates tailored for Uzbek ceremonies",
+          "Supports 9 event types including weddings, nikoh, and engagements",
+          "Real-time editing with instant live preview and management view",
+          "Single shareable link optimized for mobile, tablet, and desktop"
+        ],
+        problemAndGoal:
+          "Traditional paper invitations are slow to edit, expensive to reprint, and hard to distribute to distant guests. Muborak solves this by pairing timeless Uzbek editorial aesthetics with instant digital customization and one-link sharing.",
+        solutionAndArchitecture: [
+          "Designed an editorial, multi-section showcase highlighting templates, workflow, features, pricing, and management.",
+          "Built live preview cards and structured template selection across 14 curated visual styles and 9 event categories.",
+          "Delivered responsive single-link rendering so every guest opens invitations cleanly on any screen size."
+        ],
+        verifiedFeatures: [
+          "14 unique ceremonial invitation templates",
+          "9 supported celebration and event categories",
+          "Real-time editing and live preview mode",
+          "Multi-language interface and single-link sharing"
+        ],
+        technicalDecisions: [
+          {
+            title: "Editorial Typography & Cultural Aesthetics",
+            description:
+              "Paired refined serif headlines with clean spacing and warm cream/burgundy tones to convey elegance without visual clutter."
+          },
+          {
+            title: "Device-Agnostic Single Link",
+            description:
+              "Optimized layouts so invitations render cleanly whether opened from Telegram, mobile browsers, or desktop screens."
+          }
+        ]
+      },
+      uz: {
+        title: "Muborak",
+        tagline: "O‘zbek nafis raqamli taklifnomalar platformasi",
+        category: "Veb-platforma / Raqamli Taklifnomalar",
+        description:
+          "To‘y, nikoh, unashtiruv va shaxsiy tantanalar uchun qo‘lda sayqallangan raqamli taklifnomalar — 14 noyob shablon, 9 tadbir turi va real vaqtda tahrirlash.",
+        detailedDescription: [
+          "Muborak — zamonaviy o‘zbek marosim madaniyatiga moslab yaratilgan nafis raqamli taklifnomalar platformasi.",
+          "Foydalanuvchilar 9 xil tadbir turi uchun 14 ta noyob shablondan tanlab, real vaqtda tahrirlashi, jonli ko‘rinishni tekshirishi va mehmonlarga bitta havola orqali yuborishi mumkin."
+        ],
+        role: "Full-Stack Dasturchi va UI Muhandis",
+        timeline: "2026",
+        statusText: "2026 yilda ishga tushirilgan",
+        verifiedHighlights: [
+          "O‘zbek marosimlari uchun moslashtirilgan 14 ta noyob shablon",
+          "To‘y, nikoh va unashtiruv kabi 9 xil tadbir turini qo‘llab-quvvatlaydi",
+          "Real vaqtda tahrirlash, jonli ko‘rish va boshqaruv bo‘limi",
+          "Istalgan qurilmada bitta havola orqali tezkor ochiladi"
+        ],
+        problemAndGoal:
+          "An’anaviy qog‘oz taklifnomalarni o‘zgartirish, qayta chop etish va uzoqdagi mehmonlarga yetkazish ko‘p vaqt talab qiladi. Muborak esa nafis milliy estetikani qulay raqamli tahrirlash va bitta havola bilan ulashish imkoniyati bilan birlashtiradi.",
+        solutionAndArchitecture: [
+          "Shablonlar, ishlash tartibi, imkoniyatlar, tariflar va boshqaruv bo‘limlarini birlashtirgan toza editorial tuzilma yaratildi.",
+          "14 ta shablon va 9 ta tadbir turi bo‘yicha qulay tanlash hamda jonli ko‘rish (preview) kartalari ishlab chiqildi.",
+          "Har qanday ekran o‘lchamida silliq ochiladigan bitta havola arxitekturasi joriy qilindi."
+        ],
+        verifiedFeatures: [
+          "14 ta noyob raqamli taklifnoma shabloni",
+          "9 xil tadbir va tantana turi",
+          "Real vaqtda tahrirlash va jonli ko‘rish",
+          "Ko‘p tilli interfeys va bitta havola orqali ulashish"
+        ],
+        technicalDecisions: [
+          {
+            title: "Nafis tipografika va milliy ruh",
+            description:
+              "Yorqin bezaklardan voz kechib, iliq krem va to‘q olcha ranglar hamda nafis shriftlar orqali tantanavor kayfiyat yaratildi."
+          },
+          {
+            title: "Har qanday qurilmada bitta havola",
+            description:
+              "Telegram, mobil brauzer yoki kompyuterdan ochilganda ham birdek tartibli ko‘rinishga optimallashtirildi."
+          }
+        ]
+      },
+      ru: {
+        title: "Muborak",
+        tagline: "Элегантная платформа узбекских цифровых пригласительных",
+        category: "Веб-платформа / Цифровые пригласительные",
+        description:
+          "Изящные цифровые пригласительные для свадеб, никоха, помолвок и частных торжеств — 14 уникальных шаблонов, 9 типов событий и редактирование в реальном времени.",
+        detailedDescription: [
+          "Muborak — платформа цифровых пригласительных, созданная с учётом современной узбекской культуры торжеств.",
+          "Пользователи выбирают один из 14 шаблонов для 9 типов мероприятий, редактируют детали в реальном времени, смотрят предпросмотр и отправляют гостям одну ссылку."
+        ],
+        role: "Full-Stack разработчик и UI-инженер",
+        timeline: "2026",
+        statusText: "Запущено в 2026",
+        verifiedHighlights: [
+          "14 уникальных шаблонов в современной узбекской эстетике",
+          "9 типов мероприятий: свадьбы, никох, помолвки и частные события",
+          "Редактирование в реальном времени, живой предпросмотр и управление",
+          "Открывается по одной ссылке на любом устройстве"
+        ],
+        problemAndGoal:
+          "Бумажные пригласительные сложно менять, дорого перепечатывать и неудобно рассылать гостям. Muborak объединяет утончённую эстетику и мгновенную цифровую отправку по одной ссылке.",
+        solutionAndArchitecture: [
+          "Спроектирована понятная структура: шаблоны, принцип работы, возможности, тарифы и управление.",
+          "Реализованы карточки живого предпросмотра для 14 шаблонов и 9 категорий событий.",
+          "Адаптивная вёрстка гарантирует корректное открытие с телефона, планшета и ПК."
+        ],
+        verifiedFeatures: [
+          "14 уникальных шаблонов пригласительных",
+          "9 категорий мероприятий и торжеств",
+          "Редактирование и живой предпросмотр в реальном времени",
+          "Мультиязычный интерфейс и отправка одной ссылкой"
+        ],
+        technicalDecisions: [
+          {
+            title: "Редакционная типографика и эстетика",
+            description:
+              "Сочетание элегантных засечек, спокойной кремово-бордовой палитры и свободного пространства подчёркивает статус события."
+          },
+          {
+            title: "Единая ссылка для всех устройств",
+            description:
+              "Пригласительные одинаково аккуратно открываются из Telegram, мобильных браузеров и на десктопе."
+          }
+        ]
+      },
+      zh: {
+        title: "Muborak",
+        tagline: "优雅的乌兹别克数字请柬平台",
+        category: "Web 平台 / 数字请柬",
+        description: "面向婚礼、订婚及私人庆典的精致数字请柬，提供 14 套独特模板、9 类活动及实时编辑。",
+        detailedDescription: [
+          "Muborak 是一款结合乌兹别克庆典美学的数字请柬平台。",
+          "用户可在 9 类活动中选择 14 套模板，实时编辑内容并通过一条链接分享给所有宾客。"
+        ],
+        role: "全栈开发与 UI 工程师",
+        timeline: "2026",
+        statusText: "2026 年已上线",
+        verifiedHighlights: ["14 套独特请柬模板", "支持 9 类活动", "实时编辑与在线预览", "单链接跨设备打开"],
+        problemAndGoal: "让请柬制作、修改与跨地区分享变得即时且优雅。",
+        solutionAndArchitecture: ["清晰的模板展示、实时预览及全端响应式布局。"],
+        verifiedFeatures: ["14 套独特模板", "9 种活动类型", "实时编辑预览", "单链接分享"],
+        technicalDecisions: [{ title: "典雅排版", description: "通过奶油色与酒红色搭配打造精致仪式感。" }]
+      },
+      es: {
+        title: "Muborak",
+        tagline: "Plataforma elegante de invitaciones digitales uzbekas",
+        category: "Plataforma Web / Invitaciones Digitales",
+        description: "Invitaciones digitales para bodas, compromisos y celebraciones con 14 plantillas únicas, 9 tipos de eventos y edición en tiempo real.",
+        detailedDescription: [
+          "Muborak es una plataforma de invitaciones digitales inspirada en la estética ceremonial uzbeka.",
+          "Permite elegir entre 14 plantillas, editar en tiempo real y compartir un único enlace en cualquier dispositivo."
+        ],
+        role: "Desarrollador Full-Stack y UI",
+        timeline: "2026",
+        statusText: "Lanzado en 2026",
+        verifiedHighlights: ["14 plantillas únicas", "9 tipos de eventos", "Edición y vista previa en vivo", "Enlace único adaptable"],
+        problemAndGoal: "Reemplazar invitaciones impresas lentas de editar con una experiencia digital elegante e inmediata.",
+        solutionAndArchitecture: ["Diseño editorial adaptable con vista previa en vivo y gestión sencilla."],
+        verifiedFeatures: ["14 plantillas", "9 categorías de eventos", "Vista previa en tiempo real", "Enlace único"],
+        technicalDecisions: [{ title: "Tipografía editorial", description: "Paleta crema y burdeos para transmitir elegancia sin recargar." }]
+      },
+      fr: {
+        title: "Muborak",
+        tagline: "Plateforme élégante d’invitations numériques ouzbèkes",
+        category: "Plateforme Web / Invitations Numériques",
+        description: "Invitations numériques pour mariages, fiançailles et célébrations avec 14 modèles uniques, 9 types d’événements et édition en direct.",
+        detailedDescription: [
+          "Muborak est une plateforme d’invitations numériques conçue dans l’esthétique cérémonielle ouzbèke.",
+          "Choisissez parmi 14 modèles, personnalisez en temps réel et partagez un lien unique."
+        ],
+        role: "Développeur Full-Stack & UI",
+        timeline: "2026",
+        statusText: "Lancé en 2026",
+        verifiedHighlights: ["14 modèles uniques", "9 types d’événements", "Édition et aperçu en direct", "Lien unique responsive"],
+        problemAndGoal: "Simplifier la personnalisation et le partage des invitations sans réimpression.",
+        solutionAndArchitecture: ["Vitrine éditoriale responsive avec aperçu en direct."],
+        verifiedFeatures: ["14 modèles", "9 types d’événements", "Aperçu en direct", "Partage par lien unique"],
+        technicalDecisions: [{ title: "Esthétique éditoriale", description: "Typographie soignée et tons crème/bordeaux raffinés." }]
+      },
+      ja: {
+        title: "Muborak",
+        tagline: "洗練されたウズベクのデジタル招待状プラットフォーム",
+        category: "Webプラットフォーム / デジタル招待状",
+        description: "結婚式・婚約・各種祝賀会向けのデジタル招待状。14種類のテンプレート、9つのイベント種別、リアルタイム編集に対応。",
+        detailedDescription: [
+          "Muborakは現代のウズベク祝賀文化に合わせたデジタル招待状プラットフォームです。",
+          "9種類のイベントに対応した14テンプレートから選び、リアルタイム編集して1つのリンクで共有できます。"
+        ],
+        role: "フルスタック・UIエンジニア",
+        timeline: "2026",
+        statusText: "2026年リリース",
+        verifiedHighlights: ["14種類のテンプレート", "9つのイベント種別", "リアルタイム編集とプレビュー", "1リンクで全端末対応"],
+        problemAndGoal: "紙の招待状の修正・再印刷・配布の手間をなくし、美しい体験を提供。",
+        solutionAndArchitecture: ["レスポンシブな単一リンク構成とライブプレビュー設計。"],
+        verifiedFeatures: ["14テンプレート", "9イベント種別", "ライブプレビュー", "単一リンク共有"],
+        technicalDecisions: [{ title: "上品なタイポグラフィ", description: "クリームとバーガンディの配色で洗練された印象を実現。" }]
+      },
+      de: {
+        title: "Muborak",
+        tagline: "Elegante usbekische Plattform für digitale Einladungen",
+        category: "Web-Plattform / Digitale Einladungen",
+        description: "Digitale Einladungen für Hochzeiten, Verlobungen und Feiern mit 14 einzigartigen Vorlagen, 9 Event-Typen und Echtzeit-Bearbeitung.",
+        detailedDescription: [
+          "Muborak verbindet moderne usbekische Festästhetik mit schneller digitaler Gestaltung.",
+          "Nutzer wählen aus 14 Vorlagen, bearbeiten Inhalte in Echtzeit und teilen alles über einen einzigen Link."
+        ],
+        role: "Full-Stack- & UI-Entwickler",
+        timeline: "2026",
+        statusText: "Veröffentlicht 2026",
+        verifiedHighlights: ["14 einzigartige Vorlagen", "9 Event-Kategorien", "Echtzeit-Editor & Live-Vorschau", "Ein Link für jedes Gerät"],
+        problemAndGoal: "Druck- und Änderungshürden durch eine elegante digitale Lösung ersetzen.",
+        solutionAndArchitecture: ["Responsives Editorial-Layout mit Live-Vorschau."],
+        verifiedFeatures: ["14 Vorlagen", "9 Event-Typen", "Live-Vorschau", "Teilen per Link"],
+        technicalDecisions: [{ title: "Editorial-Ästhetik", description: "Feine Serifenschrift und ruhige Creme-/Burgunder-Töne." }]
+      },
+      it: {
+        title: "Muborak",
+        tagline: "Piattaforma elegante di inviti digitali uzbeki",
+        category: "Piattaforma Web / Inviti Digitali",
+        description: "Inviti digitali per matrimoni, fidanzamenti e celebrazioni con 14 modelli unici, 9 tipi di eventi e modifica in tempo reale.",
+        detailedDescription: [
+          "Muborak unisce estetica editoriale e semplicità digitale per le celebrazioni uzbeke.",
+          "14 modelli personalizzabili in tempo reale e condivisibili tramite un unico link."
+        ],
+        role: "Sviluppatore Full-Stack e UI",
+        timeline: "2026",
+        statusText: "Lanciato nel 2026",
+        verifiedHighlights: ["14 modelli unici", "9 tipi di eventi", "Modifica e anteprima dal vivo", "Link unico responsive"],
+        problemAndGoal: "Semplificare personalizzazione e condivisione degli inviti senza ristampe.",
+        solutionAndArchitecture: ["Interfaccia editoriale responsive con anteprima immediata."],
+        verifiedFeatures: ["14 modelli", "9 eventi", "Anteprima dal vivo", "Link unico"],
+        technicalDecisions: [{ title: "Stile editoriale", description: "Palette crema e bordeaux pensata per eventi eleganti." }]
+      },
+      tr: {
+        title: "Muborak",
+        tagline: "Zarif Özbek dijital davetiye platformu",
+        category: "Web Platformu / Dijital Davetiyeler",
+        description: "Düğün, nikah, nişan ve özel kutlamalar için 14 özgün şablon, 9 etkinlik türü ve gerçek zamanlı düzenleme sunan dijital davetiye platformu.",
+        detailedDescription: [
+          "Muborak, modern Özbek davet kültürünü zarif dijital deneyimle buluşturur.",
+          "9 etkinlik türü için 14 şablondan seçip gerçek zamanlı düzenleyebilir ve tek bir bağlantıyla paylaşabilirsiniz."
+        ],
+        role: "Full-Stack Geliştirici ve UI Mühendisi",
+        timeline: "2026",
+        statusText: "2026’da yayınlandı",
+        verifiedHighlights: ["14 özgün şablon", "9 etkinlik türü", "Gerçek zamanlı düzenleme ve canlı önizleme", "Tek bağlantıyla tüm cihazlarda açılır"],
+        problemAndGoal: "Basılı davetiyelerdeki değişiklik ve dağıtım zahmetini zarif bir dijital çözümle ortadan kaldırmak.",
+        solutionAndArchitecture: ["Canlı önizlemeli, duyarlı ve çok dilli editoryal mimari."],
+        verifiedFeatures: ["14 şablon", "9 etkinlik türü", "Canlı önizleme", "Tek link paylaşım"],
+        technicalDecisions: [{ title: "Editoryal tipografi", description: "Krem ve bordo tonlarıyla sade, seçkin bir davet havası." }]
+      },
+      ar: {
+        title: "Muborak",
+        tagline: "منصة أنيقة للدعوات الرقمية الأوزبكية",
+        category: "منصة ويب / دعوات رقمية",
+        description: "دعوات رقمية راقية للأعراس والخطوبة والاحتفالات الخاصة مع 14 قالباً فريداً و9 أنواع من المناسبات وتحرير فوري.",
+        detailedDescription: [
+          "تجمع منصة Muborak بين أناقة المناسبات الأوزبكية وسهولة التحرير والمشاركة الرقمية.",
+          "يمكن للمستخدمين الاختيار من بين 14 قالباً لـ 9 أنواع من المناسبات ومشاركة الدعوة عبر رابط واحد."
+        ],
+        role: "مطور Full-Stack ومهندس واجهات",
+        timeline: "2026",
+        statusText: "تم الإطلاق في 2026",
+        verifiedHighlights: ["14 قالباً فريداً", "دعم 9 أنواع من المناسبات", "تحرير ومعاينة مباشرة", "رابط واحد متجاوب مع جميع الأجهزة"],
+        problemAndGoal: "توفير بديل رقمي أنيق وسريع للدعوات الورقية دون عناء إعادة الطباعة.",
+        solutionAndArchitecture: ["تصميم تحريري متجاوب مع معاينة حية ومشاركة برابط واحد."],
+        verifiedFeatures: ["14 قالباً", "9 مناسبات", "معاينة فورية", "رابط واحد"],
+        technicalDecisions: [{ title: "هوية تحريرية راقية", description: "ألوان كريمية وعنابية هادئة تبرز طابع المناسبة." }]
+      }
+    }
+  },
+  {
+    id: "donik-coach-ai",
+    number: "03",
     slug: "donik-coach-ai",
     year: "2026",
     liveUrl: "https://t.me/donikcoach_bot",
@@ -1155,7 +1454,7 @@ export const localizedProjects: LocalizedProject[] = [
   },
   {
     id: "al-harameen",
-    number: "03",
+    number: "04",
     slug: "al-harameen",
     year: "2025",
     liveUrl: "https://www.alharameenuz.uz/",

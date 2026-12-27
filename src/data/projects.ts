@@ -101,8 +101,57 @@ export const projects: Project[] = [
     imageSrc: "/images/projects/runcode-web.svg"
   },
   {
-    id: "donik-coach-ai",
+    id: "muborak",
     number: "02",
+    slug: "muborak",
+    title: "Muborak",
+    tagline: "Elegant Uzbek digital invitation platform",
+    category: "Web Platform / Digital Invitations",
+    description:
+      "Handcrafted digital invitations for weddings, nikoh, engagements, and private celebrations — with 14 unique templates, 9 event types, and real-time editing.",
+    detailedDescription: [
+      "Muborak is a refined digital invitation platform crafted for modern Uzbek ceremonial culture.",
+      "Users can choose from 14 unique templates across 9 event types, edit in real time, preview live designs, and share one link that opens cleanly on any device."
+    ],
+    liveUrl: "https://muboraktaklifnoma.vercel.app/",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Responsive UI", "Vercel"],
+    role: "Full-Stack Developer & UI Engineer",
+    timeline: "2026 — Present",
+    featured: true,
+    status: "Shipped",
+    verifiedHighlights: [
+      "14 unique invitation templates tailored for Uzbek ceremonies",
+      "9 event types including weddings, nikoh, and engagements",
+      "Real-time editing with instant live preview",
+      "Single shareable link optimized across mobile, tablet, and desktop"
+    ],
+    problemAndGoal:
+      "Traditional paper invitations are slow to edit and hard to share widely. Muborak combines timeless aesthetics with instant digital customization and one-link sharing.",
+    solutionAndArchitecture: [
+      "Built an editorial multi-section showcase highlighting templates, workflow, features, pricing, and management.",
+      "Designed live preview cards and structured template selection across 14 styles and 9 event types.",
+      "Optimized responsive single-link rendering across Telegram, mobile, and desktop."
+    ],
+    verifiedFeatures: [
+      "14 unique invitation templates",
+      "9 event types",
+      "Real-time editing and live preview",
+      "Single-link cross-device sharing"
+    ],
+    technicalDecisions: [
+      {
+        title: "Editorial Aesthetics",
+        description:
+          "Balanced serif typography with cream and burgundy tones for an elevated ceremonial feel."
+      }
+    ],
+    accentColor: "#6B2433",
+    imageAlt: "Muborak digital invitations platform preview",
+    imageSrc: "/images/projects/muborak.jpg"
+  },
+  {
+    id: "donik-coach-ai",
+    number: "03",
     slug: "donik-coach-ai",
     title: "Donik Coach AI",
     tagline: "Telegram-based fitness assistant & AI nutrition tracker",
@@ -164,7 +213,7 @@ export const projects: Project[] = [
   },
   {
     id: "al-harameen",
-    number: "03",
+    number: "04",
     slug: "al-harameen",
     title: "Al Harameen Uzbekistan",
     tagline: "Official distributor digital brand & product showcase",

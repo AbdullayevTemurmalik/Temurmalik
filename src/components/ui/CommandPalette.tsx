@@ -138,6 +138,17 @@ export function CommandPalette() {
       }
     },
     {
+      id: "proj-muborak",
+      title: "Muborak",
+      subtitle: "Uzbek digital invitations — 14 templates, 9 event types",
+      category: "Projects",
+      icon: TerminalIcon,
+      action: () => {
+        setIsOpen(false);
+        router.push(`/${locale}/projects/muborak`);
+      }
+    },
+    {
       id: "proj-donik",
       title: "Donik Coach AI",
       subtitle: "Multi-model AI coaching system & Telegram bot",
