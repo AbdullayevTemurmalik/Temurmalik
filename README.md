@@ -63,3 +63,9 @@ node scripts/validate-seo.mjs
 # Production build
 npm run build
 ```
+
+## Collaboration
+
+Contributed by [abdullobannayev6-afk](https://github.com/abdullobannayev6-afk).
+
+
