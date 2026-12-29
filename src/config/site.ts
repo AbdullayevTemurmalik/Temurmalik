@@ -52,21 +52,21 @@ export const siteConfig: SiteConfig = {
   title: "Full-Stack Developer",
   specialization: "Focused on Backend & AI Engineering",
   shortBio:
-    "I'm Temurmalik Abdullayev, a 17-year-old developer from Uzbekistan. I build reliable backend systems, modern web applications, and AI-powered products.",
+    "I'm Temurmalik Abdullayev, a Full-Stack Developer from Namangan, Uzbekistan focused on Backend Development, Node.js, AI Engineering, and modern web applications.",
   longBio: [
-    "I specialize in architecting resilient backend systems, designing clean RESTful APIs, and building modern, responsive web applications. My engineering philosophy centers on simplicity, predictable data flows, and maintainable software that solves real user needs.",
-    "Over the past 3 years, I have engineered full-stack architectures using Node.js, Express, PostgreSQL, and React/Next.js, while exploring practical artificial intelligence integrations including Google Gemini models and real-time bots.",
+    "I specialize in architecting resilient backend systems, designing clean RESTful APIs, and building modern, responsive web applications for clients in Namangan, across Uzbekistan, and remotely. My engineering philosophy centers on simplicity, predictable data flows, and maintainable software that solves real user needs.",
+    "Over the past 3 years, I have engineered full-stack architectures using Node.js, Express, PostgreSQL, and React/Next.js, while exploring practical artificial intelligence integrations including Google Gemini models and real-time Telegram bots.",
     "I believe in shipping production-ready code with disciplined error handling, typed safety, and verified functionality rather than over-engineering or vanity features."
   ],
   age: 17,
-  location: "Uzbekistan",
+  location: "Namangan, Uzbekistan",
   experienceYears: "3+",
   projectsCount: "100+",
   clientsCount: "10+",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://temurmalik.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://temur-malik.uz",
   isAvailableForWork: true,
   availabilityText: "Available for select engineering contracts",
-  heroFocusTags: ["Uzbekistan", "Backend", "AI", "Web Engineering"],
+  heroFocusTags: ["Namangan, Uzbekistan", "Backend", "AI", "Web Engineering"],
   terminal: {
     user: "temurmalik",
     host: "portfolio",

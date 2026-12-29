@@ -519,7 +519,7 @@ export const journeyCopyByLocale: Record<"en" | "uz" | "ru", JourneyCopy> = {
     story: [
       "Men dasturlashni HTML'dagi oddiy Hello World! bilan boshlaganman. Dastlab oddiy sahifalar yaratish menga qiziq tuyulardi. Keyinchalik JavaScript, React va zamonaviy frontend texnologiyalarini o‘rgandim.",
       "Vaqt o‘tishi bilan faqat ko‘rinadigan interfeyslar yaratish bilan cheklanib qolishni istamadim. Loyihalarning ichki ishlash mexanizmlariga qiziqib, Node.js, Express, ma’lumotlar bazalari va API ishlab chiqishni chuqurroq o‘rgandim.",
-      "Bugun esa oddiy veb-sahifalardan tashqariga chiqib, real foydalanuvchilar foydalanadigan katta web-platformalar, mobil ilovalar, backend tizimlari va AI yechimlarini yaratishga intilaman."
+      "Bugun Namanganda turib O‘zbekiston bo‘ylab va masofaviy buyurtmachilar uchun web-saytlar, mobil ilovalar, kengayuvchan backend tizimlari va AI yechimlarini yaratishga intilaman."
     ],
     closing:
       "Men uchun dasturlash — shunchaki kod yozish emas. Bu g‘oyalarni ishlaydigan, foydali va kengaytirish mumkin bo‘lgan mahsulotlarga aylantirish jarayoni."
@@ -531,7 +531,7 @@ export const journeyCopyByLocale: Record<"en" | "uz" | "ru", JourneyCopy> = {
     story: [
       "I started programming with a simple Hello World! in HTML. Building basic pages sparked my curiosity, leading me into JavaScript, React, and modern frontend engineering.",
       "Over time, I wanted to go deeper than visible interfaces. I studied how systems work under the hood — Node.js, Express, databases, and structured API architecture.",
-      "Today I aim beyond simple web pages: building scalable web platforms, mobile applications, resilient backend systems, and practical AI-powered products."
+      "Today, based in Namangan, Uzbekistan, I build scalable web platforms, mobile applications, resilient Node.js backend systems, and practical AI-powered products."
     ],
     closing:
       "To me, programming is not just writing code — it is the craft of turning ideas into working, useful, and scalable products."
@@ -543,7 +543,7 @@ export const journeyCopyByLocale: Record<"en" | "uz" | "ru", JourneyCopy> = {
     story: [
       "Я начал программировать с простого Hello World! в HTML. Сначала было интересно собирать простые страницы, затем я изучил JavaScript, React и современный фронтенд.",
       "Со временем мне захотелось понимать внутреннюю механику систем — я углубился в Node.js, Express, базы данных и проектирование API.",
-      "Сегодня я стремлюсь выходить за рамки обычных сайтов и создавать веб-платформы, мобильные приложения, серверные системы и практичные AI-решения."
+      "Сегодня я работаю в Намангане и создаю веб-платформы, мобильные приложения, серверные системы на Node.js и практичные AI-решения для клиентов из Узбекистана и удалённо."
     ],
     closing:
       "Для меня программирование — это не просто код, а процесс превращения идей в работающие, полезные и масштабируемые продукты."

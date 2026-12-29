@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   subtitle?: string;
   className?: string;
   id?: string;
+  as?: "h1" | "h2";
 }
 
 export function SectionHeading({
@@ -16,8 +17,10 @@ export function SectionHeading({
   title,
   subtitle,
   className = "",
-  id
+  id,
+  as = "h2"
 }: SectionHeadingProps) {
+  const HeadingTag = as;
   const { ref, inView } = useInView<HTMLDivElement>({
     threshold: 0.1,
     rootMargin: "0px 0px -65px 0px",
@@ -42,9 +45,9 @@ export function SectionHeading({
         </span>
         <span className="h-px w-8 bg-[var(--border-subtle)]" />
       </div>
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
+      <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
         {title}
-      </h2>
+      </HeadingTag>
       {subtitle && (
         <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
           {subtitle}

@@ -33,6 +33,13 @@ export function Hero() {
       <div className="lg:col-span-6 flex flex-col justify-center px-5 sm:px-8 lg:px-14 xl:px-20 py-14 sm:py-20 lg:py-24">
         <div className="max-w-xl space-y-7 sm:space-y-9">
           <div className="space-y-3 sm:space-y-4">
+            <p className="font-mono text-xs sm:text-sm font-medium tracking-wide text-[var(--accent-primary)]">
+              {isUz
+                ? "Full-Stack Dasturchi · Namangan, O'zbekiston"
+                : isRu
+                  ? "Full-Stack разработчик · Наманган, Узбекистан"
+                  : "Full-Stack Developer · Namangan, Uzbekistan"}
+            </p>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.01]">
               {siteConfig.name}
               <br />

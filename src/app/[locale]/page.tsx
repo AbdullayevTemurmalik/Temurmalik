@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Locale, locales, isValidLocale } from "@/i18n/config";
 import { siteConfig } from "@/config/site";
+import { servicesList } from "@/data/services";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
 import { About } from "@/components/sections/About";
@@ -26,21 +27,21 @@ interface HomePageProps {
 
 const localizedMeta: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   en: {
-    title: "Temurmalik Abdullayev | Full-Stack, Backend & AI Developer",
+    title: "Temurmalik Abdullayev | Full-Stack, Backend & AI Developer in Namangan, Uzbekistan",
     description:
-      "Temurmalik Abdullayev is a Full-Stack Developer from Uzbekistan focused on Backend & AI Engineering. Explore RunCode Web, Donik Coach AI, Al Harameen and more.",
+      "Full-Stack Developer, Node.js Backend Developer & AI Engineer based in Namangan, Uzbekistan. Building websites, REST APIs, Telegram bots, and AI-powered web apps.",
     ogLocale: "en_US"
   },
   uz: {
-    title: "Temurmalik Abdullayev | Full-Stack va Backend Dasturçi",
+    title: "Temurmalik Abdullayev | Namangan — Full-Stack, Backend va AI Dasturchi",
     description:
-      "Temurmalik Abdullayev — Özbekistondagi Full-Stack dasturçi. Backend tizimlari, AI integratsiyalari va zamonaviy veb-ilovalar yaratadi. RunCode Web, Donik Coach AI va Al Harameen loyihalarini köring.",
+      "Namanganda sayt yasash, backend dasturlash, Node.js, Telegram bot va AI yechimlar. Temurmalik Abdullayev — O'zbekistondagi Full-Stack dasturchi. Loyihalarni ko'ring.",
     ogLocale: "uz_UZ"
   },
   ru: {
-    title: "Темурмалик Абдуллаев | Full-Stack, Backend и AI разработчик",
+    title: "Темурмалик Абдуллаев | Full-Stack, Backend и AI разработчик — Наманган, Узбекистан",
     description:
-      "Темурмалик Абдуллаев — разработчик из Узбекистана, специализирующийся на бэкенде, веб-платформах и AI-интеграциях. Изучите проекты RunCode Web, Donik Coach AI и Al Harameen.",
+      "Разработка сайтов, backend на Node.js, Telegram-боты и AI-интеграции в Намангане и по всему Узбекистану. Портфолио Full-Stack разработчика Темурмалика Абдуллаева.",
     ogLocale: "ru_RU"
   },
   zh: {
@@ -152,8 +153,58 @@ export default async function LocalizedHomePage({ params }: HomePageProps) {
     notFound();
   }
 
+  const typedLocale = locale as Locale;
+  const langKey: "en" | "uz" | "ru" =
+    typedLocale === "uz" ? "uz" : typedLocale === "ru" ? "ru" : "en";
+  const baseUrl = siteConfig.url;
+
+  const profilePageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${baseUrl}/${typedLocale}#profilepage`,
+    url: `${baseUrl}/${typedLocale}`,
+    name: (localizedMeta[typedLocale] || localizedMeta.en).title,
+    inLanguage: typedLocale,
+    isPartOf: { "@id": `${baseUrl}/#website` },
+    mainEntity: { "@id": `${baseUrl}/#person` }
+  };
+
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${baseUrl}/${typedLocale}#services-list`,
+    name:
+      langKey === "uz"
+        ? "Dasturlash xizmatlari — Namangan, O'zbekiston"
+        : langKey === "ru"
+          ? "Услуги разработки — Наманган, Узбекистан"
+          : "Web Development & Engineering Services — Namangan, Uzbekistan",
+    itemListElement: servicesList.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        name: service.title[langKey],
+        description: service.description[langKey],
+        provider: { "@id": `${baseUrl}/#person` },
+        areaServed: [
+          { "@type": "City", name: "Namangan" },
+          { "@type": "Country", name: "Uzbekistan" }
+        ]
+      }
+    }))
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       <Hero />
       <ProjectsSection />
       <Services />

@@ -46,8 +46,12 @@ for (const loc of expectedLocales) {
 const siteConfigPath = path.join(rootDir, "src/config/site.ts");
 const siteContent = fs.readFileSync(siteConfigPath, "utf8");
 assert(
-  siteContent.includes('process.env.NEXT_PUBLIC_SITE_URL || "https://temurmalik.vercel.app"'),
-  "Canonical URL defaults to actual deployed domain 'https://temurmalik.vercel.app' with env override"
+  siteContent.includes('process.env.NEXT_PUBLIC_SITE_URL || "https://temur-malik.uz"'),
+  "Canonical URL defaults to primary domain 'https://temur-malik.uz' with env override"
+);
+assert(
+  siteContent.includes('location: "Namangan, Uzbekistan"'),
+  "Location includes 'Namangan, Uzbekistan'"
 );
 assert(
   siteContent.includes('name: "Temurmalik"'),
@@ -76,6 +80,20 @@ assert(
 assert(
   rootLayoutContent.includes("siteConfig.social.telegram.url"),
   "Person schema includes verified Telegram sameAs via siteConfig"
+);
+const homePagePath = path.join(rootDir, "src/app/[locale]/page.tsx");
+const homePageContent = fs.readFileSync(homePagePath, "utf8");
+assert(
+  homePageContent.includes('"@type": "ProfilePage"'),
+  "Localized homepage includes Schema.org ProfilePage structured data"
+);
+assert(
+  homePageContent.includes('"@type": "Service"'),
+  "Localized homepage includes Schema.org Service structured data"
+);
+assert(
+  homePageContent.includes("Dasturchi") && !homePageContent.includes("Dasturçi"),
+  "Uzbek homepage metadata uses proper Uzbek Latin spelling ('Dasturchi')"
 );
 
 // 5. Validate Sitemap covers all 12 locales & 36 project pages

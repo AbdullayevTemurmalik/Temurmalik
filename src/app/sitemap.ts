@@ -5,7 +5,7 @@ import { locales } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  const lastModified = new Date("2026-11-25T00:00:00.000Z");
+  const lastModified = new Date("2026-12-29T00:00:00.000Z");
   const slugs = getAllProjectSlugs();
 
   // Root alternates mapping
@@ -24,17 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     projectsArchiveLanguages[loc] = `${baseUrl}/${loc}/projects`;
   }
 
-  const entries: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0,
-      alternates: {
-        languages: rootLanguages
-      }
-    }
-  ];
+  // Only include canonical 200 OK URLs (omit redirecting root `/`)
+  const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {
     entries.push(

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Onest, Rubik, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { defaultLocale } from "@/i18n/config";
 
 const onest = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -46,15 +47,21 @@ export const metadata: Metadata = {
   keywords: [
     "Temurmalik",
     "Temurmalik Abdullayev",
-    "Full-Stack Developer",
-    "Backend Engineer",
-    "AI Engineering",
+    "Dasturchi Namangan",
+    "Namangan dasturchi",
+    "Namanganda sayt yasash",
+    "Sayt yaratish xizmati Namangan",
+    "Full-Stack Developer Uzbekistan",
+    "Backend Developer Uzbekistan",
+    "Node.js Developer Uzbekistan",
+    "AI Engineer Uzbekistan",
+    "Web Developer Namangan",
     "Node.js",
-    "Express",
+    "Express.js",
+    "TypeScript",
     "React",
     "Next.js",
-    "PostgreSQL",
-    "Uzbekistan Developer"
+    "PostgreSQL"
   ],
   openGraph: {
     type: "website",
@@ -89,9 +96,6 @@ export const metadata: Metadata = {
       "max-snippet": -1
     }
   },
-  alternates: {
-    canonical: "/"
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -114,11 +118,13 @@ export default function RootLayout({
   const jsonLdPerson = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteConfig.url}/#person`,
     name: siteConfig.fullName,
     alternateName: siteConfig.name,
     jobTitle: siteConfig.title,
     description: siteConfig.shortBio,
     url: siteConfig.url,
+    image: `${siteConfig.url}/images/og-image.png`,
     sameAs: [
       siteConfig.social.github.url,
       siteConfig.social.telegram.url,
@@ -126,30 +132,49 @@ export default function RootLayout({
     ],
     address: {
       "@type": "PostalAddress",
-      addressCountry: "Uzbekistan"
+      addressLocality: "Namangan",
+      addressRegion: "Namangan",
+      addressCountry: "UZ"
     },
+    homeLocation: {
+      "@type": "Place",
+      name: "Namangan, Uzbekistan"
+    },
+    knowsLanguage: ["uz", "en", "ru"],
     knowsAbout: [
+      "Backend Development",
       "Backend Architecture",
       "API Development",
       "Full-Stack Web Development",
-      "Artificial Intelligence Integration",
+      "Artificial Intelligence Engineering",
       "Node.js",
+      "Express.js",
+      "TypeScript",
       "PostgreSQL",
-      "React"
+      "Prisma ORM",
+      "React",
+      "Next.js",
+      "Telegram Bot API",
+      "Flutter"
     ]
   };
 
   const jsonLdWebSite = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     name: `${siteConfig.name} Portfolio`,
+    alternateName: `${siteConfig.fullName} — Full-Stack Developer`,
     url: siteConfig.url,
-    description: `${siteConfig.fullName} — Personal Portfolio & Engineering Case Studies.`
+    inLanguage: ["uz", "en", "ru"],
+    author: { "@id": `${siteConfig.url}/#person` },
+    publisher: { "@id": `${siteConfig.url}/#person` },
+    description: `${siteConfig.fullName} — Full-Stack Developer, Backend & AI Engineer based in Namangan, Uzbekistan.`
   };
 
   return (
     <html
-      lang="en"
+      lang={defaultLocale}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${onest.variable} ${rubik.variable} ${jetbrainsMono.variable}`}

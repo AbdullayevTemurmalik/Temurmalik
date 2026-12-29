@@ -123,7 +123,7 @@ export default async function LocalizedProjectDetailPage({
         "@type": "ListItem",
         position: 2,
         name: "Projects",
-        item: `${baseUrl}/${locale}#projects`
+        item: `${baseUrl}/${locale}/projects`
       },
       {
         "@type": "ListItem",

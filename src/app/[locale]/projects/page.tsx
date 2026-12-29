@@ -48,6 +48,27 @@ export async function generateMetadata({
     alternates: {
       canonical: `${baseUrl}/${locale}/projects`,
       languages: languageAlternates
+    },
+    openGraph: {
+      type: "website",
+      url: `${baseUrl}/${locale}/projects`,
+      siteName: siteConfig.name,
+      title,
+      description,
+      images: [
+        {
+          url: "/images/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: title
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/images/og-image.png"]
     }
   };
 }
@@ -63,9 +84,33 @@ export default async function LocalizedProjectsPage({
 
   const typedLocale = locale as Locale;
   const t = dictionaries[typedLocale];
+  const baseUrl = siteConfig.url;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t.projects.backHome,
+        item: `${baseUrl}/${typedLocale}`
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t.nav.projects,
+        item: `${baseUrl}/${typedLocale}/projects`
+      }
+    ]
+  };
 
   return (
     <div className="pt-[15px] md:pt-[20px] lg:pt-[40px] pb-16 sm:pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Container>
         {/* Breadcrumb */}
         <nav
@@ -82,6 +127,7 @@ export default async function LocalizedProjectsPage({
         <div className="pb-8 mb-10 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <SectionHeading
+              as="h1"
               label={t.projects.label}
               title={t.projects.allProjectsHeading}
               subtitle={t.projects.allProjectsSubtitle}
