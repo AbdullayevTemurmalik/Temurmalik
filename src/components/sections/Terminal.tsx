@@ -74,12 +74,17 @@ ${t.terminal.statusText}`;
     }
   };
 
-  const blockClass = (tab: TerminalTab) =>
-    `animate-terminal-step rounded-lg px-2.5 py-1.5 transition-[opacity,background-color] duration-200 ${
-      activeTab === tab
-        ? "opacity-100 bg-[var(--accent-primary)]/[0.06]"
-        : "opacity-85 hover:opacity-100"
+  const blockClass = (tab: TerminalTab, step: number) => {
+    const isRevealed = visibleSteps >= step;
+    const isActive = activeTab === tab;
+    return `rounded-lg px-2.5 py-1.5 transition-[opacity,transform,background-color] duration-300 ease-out ${
+      !isRevealed
+        ? "opacity-0 translate-y-1 pointer-events-none select-none"
+        : isActive
+          ? "opacity-100 translate-y-0 bg-[var(--accent-primary)]/[0.06]"
+          : "opacity-85 translate-y-0 hover:opacity-100"
     }`;
+  };
 
   return (
     <div
@@ -137,129 +142,123 @@ ${t.terminal.statusText}`;
         ))}
       </div>
 
-      {/* Scroll-Free Natural macOS Terminal Body */}
+      {/* Scroll-Free Fixed-Height macOS Terminal Body (Zero layout shift / resizing) */}
       <div className="p-4 sm:p-5 text-[var(--text-secondary)] space-y-2.5">
         {/* Command 1: whoami */}
-        {visibleSteps >= 1 && (
-          <div className={blockClass("whoami")}>
-            <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
-              <span className="text-[var(--accent-secondary)]">whoami</span>
-            </div>
-            <div
-              className={`mt-1 pl-3 border-l text-[var(--text-primary)] space-y-0.5 ${
-                activeTab === "whoami" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
-              }`}
-            >
-              <p className="font-semibold text-[var(--text-primary)]">{siteConfig.fullName}</p>
-              <p className="text-[var(--text-secondary)] text-xs">
-                {t.terminal.role} · {t.terminal.focusValue}
-              </p>
-            </div>
+        <div className={blockClass("whoami", 1)}>
+          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
+            <span className="text-[var(--accent-secondary)]">whoami</span>
           </div>
-        )}
-
-        {/* Command 2: uptime */}
-        {visibleSteps >= 2 && (
-          <div className={blockClass("uptime")}>
-            <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
-              <span className="text-[var(--accent-secondary)]">uptime</span>
-            </div>
-            <p
-              className={`mt-1 pl-3 border-l text-xs ${
-                activeTab === "uptime" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
-              }`}
-            >
-              <span className="text-[var(--accent-primary)] font-semibold tabular-nums">
-                3 {t.terminal.yearsUnit}
-              </span>{" "}
-              <span className="text-[var(--text-muted)]">({t.terminal.uptimeDesc})</span>
+          <div
+            className={`mt-1 pl-3 border-l text-[var(--text-primary)] space-y-0.5 ${
+              activeTab === "whoami" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
+            }`}
+          >
+            <p className="font-semibold text-[var(--text-primary)]">{siteConfig.fullName}</p>
+            <p className="text-[var(--text-secondary)] text-xs">
+              {t.terminal.role} · {t.terminal.focusValue}
             </p>
           </div>
-        )}
+        </div>
+
+        {/* Command 2: uptime */}
+        <div className={blockClass("uptime", 2)} aria-hidden={visibleSteps < 2}>
+          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
+            <span className="text-[var(--accent-secondary)]">uptime</span>
+          </div>
+          <p
+            className={`mt-1 pl-3 border-l text-xs ${
+              activeTab === "uptime" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
+            }`}
+          >
+            <span className="text-[var(--accent-primary)] font-semibold tabular-nums">
+              3 {t.terminal.yearsUnit}
+            </span>{" "}
+            <span className="text-[var(--text-muted)]">({t.terminal.uptimeDesc})</span>
+          </p>
+        </div>
 
         {/* Command 3: cat profile.json */}
-        {visibleSteps >= 3 && (
-          <div className={blockClass("profile")}>
-            <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
-              <span className="text-[var(--accent-secondary)]">cat profile.json</span>
-            </div>
-            <pre
-              className={`mt-1 pl-3 border-l text-[var(--text-secondary)] text-[11.5px] sm:text-xs font-mono leading-relaxed overflow-x-auto ${
-                activeTab === "profile" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
-              }`}
-            >
+        <div className={blockClass("profile", 3)} aria-hidden={visibleSteps < 3}>
+          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
+            <span className="text-[var(--accent-secondary)]">cat profile.json</span>
+          </div>
+          <pre
+            className={`mt-1 pl-3 border-l text-[var(--text-secondary)] text-[11.5px] sm:text-xs font-mono leading-relaxed overflow-x-auto ${
+              activeTab === "profile" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
+            }`}
+          >
 {`{
   "age": ${siteConfig.age}, "location": "${siteConfig.location}",
   "projects": "${siteConfig.projectsCount}", "clients": "${siteConfig.clientsCount}",
   "focus": ["Backend", "AI", "Full-Stack", "Rust"]
 }`}
-            </pre>
-          </div>
-        )}
+          </pre>
+        </div>
 
         {/* Command 4: ls projects/ — All 4 real projects cleanly on one line */}
-        {visibleSteps >= 4 && (
-          <div className={blockClass("projects")}>
-            <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
-              <span className="text-[var(--accent-secondary)]">ls projects/</span>
-            </div>
-            <div
-              className={`mt-1 pl-3 border-l flex flex-wrap items-center gap-x-4 gap-y-1 text-xs ${
-                activeTab === "projects" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
-              }`}
-            >
-              <Link
-                href={`/${locale}/projects/runcode-web`}
-                className="text-[var(--accent-primary)] hover:underline whitespace-nowrap"
-              >
-                runcode-web/
-              </Link>
-              <Link
-                href={`/${locale}/projects/muborak`}
-                className="text-[var(--text-primary)] hover:underline whitespace-nowrap"
-              >
-                muborak/
-              </Link>
-              <Link
-                href={`/${locale}/projects/donik-coach-ai`}
-                className="text-[var(--accent-secondary)] hover:underline whitespace-nowrap"
-              >
-                donik-coach-ai/
-              </Link>
-              <Link
-                href={`/${locale}/projects/al-harameen`}
-                className="text-[var(--accent-highlight)] hover:underline whitespace-nowrap"
-              >
-                al-harameen/
-              </Link>
-            </div>
+        <div className={blockClass("projects", 4)} aria-hidden={visibleSteps < 4}>
+          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
+            <span className="text-[var(--accent-secondary)]">ls projects/</span>
           </div>
-        )}
+          <div
+            className={`mt-1 pl-3 border-l flex flex-wrap items-center gap-x-4 gap-y-1 text-xs ${
+              activeTab === "projects" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
+            }`}
+          >
+            <Link
+              href={`/${locale}/projects/runcode-web`}
+              tabIndex={visibleSteps < 4 ? -1 : 0}
+              className="text-[var(--accent-primary)] hover:underline whitespace-nowrap"
+            >
+              runcode-web/
+            </Link>
+            <Link
+              href={`/${locale}/projects/muborak`}
+              tabIndex={visibleSteps < 4 ? -1 : 0}
+              className="text-[var(--text-primary)] hover:underline whitespace-nowrap"
+            >
+              muborak/
+            </Link>
+            <Link
+              href={`/${locale}/projects/donik-coach-ai`}
+              tabIndex={visibleSteps < 4 ? -1 : 0}
+              className="text-[var(--accent-secondary)] hover:underline whitespace-nowrap"
+            >
+              donik-coach-ai/
+            </Link>
+            <Link
+              href={`/${locale}/projects/al-harameen`}
+              tabIndex={visibleSteps < 4 ? -1 : 0}
+              className="text-[var(--accent-highlight)] hover:underline whitespace-nowrap"
+            >
+              al-harameen/
+            </Link>
+          </div>
+        </div>
 
         {/* Command 5: status */}
-        {visibleSteps >= 5 && (
-          <div className={blockClass("status")}>
-            <div className="flex items-center gap-2 text-[var(--text-primary)]">
-              <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
-              <span className="text-[var(--accent-secondary)]">status</span>
-            </div>
-            <div
-              className={`mt-1 pl-3 border-l text-xs text-[var(--text-secondary)] flex items-center gap-2 ${
-                activeTab === "status" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
-              }`}
-            >
-              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28C840] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28C840]" />
-              </span>
-              <span>{t.terminal.statusText}</span>
-            </div>
+        <div className={blockClass("status", 5)} aria-hidden={visibleSteps < 5}>
+          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <span className="text-[var(--accent-primary)] font-semibold">~ %</span>
+            <span className="text-[var(--accent-secondary)]">status</span>
           </div>
-        )}
+          <div
+            className={`mt-1 pl-3 border-l text-xs text-[var(--text-secondary)] flex items-center gap-2 ${
+              activeTab === "status" ? "border-[var(--accent-primary)]" : "border-[var(--border-subtle)]"
+            }`}
+          >
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#28C840] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#28C840]" />
+            </span>
+            <span>{t.terminal.statusText}</span>
+          </div>
+        </div>
 
         {/* Active blinking zsh prompt */}
         <div className="pt-1 px-2.5 flex items-center gap-2 text-[var(--text-secondary)]" aria-hidden="true">

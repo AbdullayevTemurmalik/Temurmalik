@@ -24,10 +24,26 @@ const GREETINGS: Greeting[] = [
   { text: "Assalomu alaykum", lang: "uz", duration: 380 }
 ];
 
+let hasIntroPlayedInDocument = false;
+
+const markIntroSeen = () => {
+  hasIntroPlayedInDocument = true;
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.add("intro-seen");
+  }
+};
+
 const emptySubscribe = () => () => {};
 
 const isSeenSnapshot = (): boolean => {
+  if (hasIntroPlayedInDocument) return true;
   try {
+    if (
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("intro-seen")
+    ) {
+      return true;
+    }
     return (
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -53,6 +69,7 @@ export function IntroPreloader() {
   const sequenceStartedRef = useRef(false);
 
   const handleSkip = () => {
+    markIntroSeen();
     document.body.style.overflow = "";
     document.body.style.touchAction = "";
     setIsFinished(true);
@@ -81,10 +98,12 @@ export function IntroPreloader() {
       if (currIdx >= GREETINGS.length - 1) {
         // Last greeting ("Assalomu alaykum") - linger slightly, then slide up exit
         timer = setTimeout(() => {
+          hasIntroPlayedInDocument = true;
           setIsExiting(true);
 
           // Exit transition duration: 550ms with cubic-bezier(0.76, 0, 0.24, 1)
           timer = setTimeout(() => {
+            markIntroSeen();
             document.body.style.overflow = "";
             document.body.style.touchAction = "";
             setIsFinished(true);

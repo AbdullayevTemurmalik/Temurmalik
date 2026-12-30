@@ -21,14 +21,14 @@ const STACK_CONFIG = {
   },
   services: {
     mobileBase: 72,
-    mobileStep: 7,
+    mobileStep: 4,
     tabletBase: 78,
-    tabletStep: 9,
+    tabletStep: 8,
     desktopBase: 82,
     desktopStep: 10,
     scalePerLayer: 0.011,
     maxScaleDrop: 0.08,
-    gapClass: "mb-8 sm:mb-10 lg:mb-12"
+    gapClass: "mb-6 sm:mb-10 lg:mb-12"
   },
   certificates: {
     mobileBase: 72,
@@ -68,6 +68,10 @@ export function StickyProjectStack({
     }
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const navWithMemory = navigator as Navigator & { deviceMemory?: number };
+    const isLowMemoryDevice =
+      typeof navWithMemory.deviceMemory === "number" && navWithMemory.deviceMemory <= 2;
 
     const resetStyles = () => {
       for (let i = 0; i < count; i++) {
@@ -78,11 +82,8 @@ export function StickyProjectStack({
       }
     };
 
-    if (mediaQuery.matches) {
-      resetStyles();
-      return;
-    }
-
+    // On phones/tablets or low-memory devices, keep pure CSS position: sticky stacking
+    // with zero JS scroll-frame layout reads so scrolling stays 60fps and stutter-free.
     let rafId: number | null = null;
     let isListening = false;
 
@@ -155,8 +156,23 @@ export function StickyProjectStack({
       }
     };
 
+    const attachOrReset = () => {
+      if (mediaQuery.matches || !desktopQuery.matches || isLowMemoryDevice) {
+        observer.unobserve(container);
+        detachListeners();
+        resetStyles();
+      } else {
+        observer.observe(container);
+        attachListeners();
+      }
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (mediaQuery.matches || !desktopQuery.matches || isLowMemoryDevice) {
+          detachListeners();
+          return;
+        }
         if (entry.isIntersecting) {
           attachListeners();
         } else {
@@ -166,23 +182,24 @@ export function StickyProjectStack({
       { rootMargin: "260px 0px 260px 0px" }
     );
 
-    observer.observe(container);
-    scheduleUpdate();
+    if (!mediaQuery.matches && desktopQuery.matches && !isLowMemoryDevice) {
+      observer.observe(container);
+      scheduleUpdate();
+    } else {
+      resetStyles();
+    }
 
     const handleMotionChange = () => {
-      if (mediaQuery.matches) {
-        detachListeners();
-        resetStyles();
-      } else {
-        attachListeners();
-      }
+      attachOrReset();
     };
     mediaQuery.addEventListener("change", handleMotionChange);
+    desktopQuery.addEventListener("change", handleMotionChange);
 
     return () => {
       observer.disconnect();
       detachListeners();
       mediaQuery.removeEventListener("change", handleMotionChange);
+      desktopQuery.removeEventListener("change", handleMotionChange);
       resetStyles();
     };
   }, [count, isStackActive, cfg]);
@@ -221,12 +238,12 @@ export function StickyProjectStack({
               ref={(el) => {
                 innerRefs.current[index] = el;
               }}
-              className="relative origin-top rounded-[28px] sm:rounded-[36px] will-change-transform"
+              className="relative origin-top rounded-[28px] sm:rounded-[36px] lg:will-change-transform"
             >
               {child}
               <div
                 aria-hidden="true"
-                className="sticky-stack-veil pointer-events-none absolute inset-0 rounded-[28px] sm:rounded-[36px] z-20"
+                className="sticky-stack-veil hidden lg:block pointer-events-none absolute inset-0 rounded-[28px] sm:rounded-[36px] z-20"
               />
             </div>
           </div>

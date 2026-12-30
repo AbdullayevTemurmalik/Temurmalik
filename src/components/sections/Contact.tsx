@@ -26,6 +26,7 @@ interface ContactCopy {
 
 const DEFAULT_UZ_PHONE = "+998 ";
 const UZ_PHONE_REGEX = /^\+998 \d{2} \d{3} \d{2} \d{2}$/;
+const MAX_MESSAGE_LENGTH = 150;
 
 function formatUzPhone(nextValue: string): string {
   // Always keep "+998 " locked as the default prefix and strip every non-digit character
@@ -124,7 +125,7 @@ export function Contact() {
         setService(customEvent.detail.service);
       }
       if (customEvent.detail?.message) {
-        setMessage(customEvent.detail.message);
+        setMessage(customEvent.detail.message.slice(0, MAX_MESSAGE_LENGTH));
       }
       setStatus("idle");
       setFeedback("");
@@ -396,13 +397,23 @@ export function Contact() {
                 id="contact-message"
                 name="message"
                 required
-                rows={5}
-                maxLength={2000}
+                rows={4}
+                maxLength={MAX_MESSAGE_LENGTH}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => setMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
                 placeholder={copy.messagePlaceholder}
-                className="w-full p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-base resize-y min-h-[150px] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20 transition-colors"
+                className="w-full p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-base resize-y min-h-[130px] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20 transition-colors"
               />
+              <p
+                aria-live="polite"
+                className={`font-mono text-[11px] px-1 text-end tabular-nums ${
+                  message.length >= MAX_MESSAGE_LENGTH
+                    ? "text-[var(--accent-primary)] font-semibold"
+                    : "text-[var(--text-muted)]"
+                }`}
+              >
+                {message.length} / {MAX_MESSAGE_LENGTH}
+              </p>
             </div>
 
             {feedback && (

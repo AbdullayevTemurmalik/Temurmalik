@@ -232,83 +232,83 @@ export const certificates: CertificateItem[] = [
     imageWidth: 1684,
     imageHeight: 1190,
     accent: "secondary",
-    skills: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+    skills: ["HTML", "CSS", "JavaScript", "React", "Vue", "Next.js"],
     translations: {
       en: {
         title: "Web Development — Front End",
         track: "Modern UI & Interactive Web",
         description:
-          "Successfully completed the Front End Web Development track at Algoritm Ta'lim, focused on semantic markup, responsive layout engineering, and modern JavaScript interfaces.",
+          "Successfully completed the Front End Web Development track at Algoritm Ta'lim, covering HTML, CSS, JavaScript, React, Vue, and Next.js.",
         issuedDisplay: "Mar 21, 2026"
       },
       uz: {
         title: "Web Dasturlash — Front End",
         track: "Zamonaviy UI va Interaktiv Veb",
         description:
-          "Algoritm Ta'lim markazining «Web Dasturlash — Front End» kursini muvaffaqiyatli tamomlaganlik sertifikati: semantik HTML/CSS, moslashuvchan dizayn va zamonaviy JavaScript interfeyslari.",
+          "Algoritm Ta'lim markazining «Web Dasturlash — Front End» kursini muvaffaqiyatli tamomlaganlik sertifikati: HTML, CSS, JavaScript, React, Vue va Next.js texnologiyalari.",
         issuedDisplay: "21-mar, 2026"
       },
       ru: {
         title: "Веб-разработка — Front End",
         track: "Современный UI и интерфейсы",
         description:
-          "Сертификат об успешном окончании курса «Web Dasturlash — Front End» в Algoritm Ta'lim: семантическая вёрстка, адаптивный дизайн и современные интерфейсы на JavaScript.",
+          "Сертификат об успешном окончании курса «Web Dasturlash — Front End» в Algoritm Ta'lim: HTML, CSS, JavaScript, React, Vue и Next.js.",
         issuedDisplay: "21 мар, 2026"
       },
       zh: {
         title: "Web 开发 — 前端工程",
         track: "现代界面与交互开发",
         description:
-          "圆满完成 Algoritm Ta'lim「Web Development - Front End」课程，专注语义化结构、响应式布局工程与现代 JavaScript 交互界面。",
+          "圆满完成 Algoritm Ta'lim「Web Development - Front End」课程，涵盖 HTML、CSS、JavaScript、React、Vue 与 Next.js。",
         issuedDisplay: "2026年3月21日"
       },
       es: {
         title: "Desarrollo Web — Front End",
         track: "UI Moderna y Web Interactiva",
         description:
-          "Certificado por completar el programa Web Development — Front End en Algoritm Ta'lim: marcado semántico, diseño adaptable e interfaces modernas con JavaScript.",
+          "Certificado por completar el programa Web Development — Front End en Algoritm Ta'lim: HTML, CSS, JavaScript, React, Vue y Next.js.",
         issuedDisplay: "21 mar 2026"
       },
       fr: {
         title: "Développement Web — Front End",
         track: "UI Moderne & Web Interactif",
         description:
-          "Certificat de réussite du cursus Web Development — Front End à Algoritm Ta'lim : balisage sémantique, design responsive et interfaces JavaScript modernes.",
+          "Certificat de réussite du cursus Web Development — Front End à Algoritm Ta'lim : HTML, CSS, JavaScript, React, Vue et Next.js.",
         issuedDisplay: "21 mars 2026"
       },
       ja: {
         title: "Web 開発 — フロントエンド",
         track: "モダン UI ＆ インタラクティブ Web",
         description:
-          "Algoritm Ta'lim のフロントエンド開発コース修了証明書。セマンティックマークアップ、レスポンシブ設計、モダン JavaScript UI 開発を修得。",
+          "Algoritm Ta'lim のフロントエンド開発コース修了証明書。HTML、CSS、JavaScript、React、Vue、Next.js を修得。",
         issuedDisplay: "2026年3月21日"
       },
       de: {
         title: "Webentwicklung — Front End",
         track: "Moderne UI & Interaktives Web",
         description:
-          "Erfolgreicher Abschluss des Kurses Web Development — Front End bei Algoritm Ta'lim: semantisches Markup, responsives Layout und moderne JavaScript-Oberflächen.",
+          "Erfolgreicher Abschluss des Kurses Web Development — Front End bei Algoritm Ta'lim: HTML, CSS, JavaScript, React, Vue und Next.js.",
         issuedDisplay: "21. März 2026"
       },
       it: {
         title: "Sviluppo Web — Front End",
         track: "UI Moderna e Web Interattivo",
         description:
-          "Certificato di completamento del percorso Web Development — Front End presso Algoritm Ta'lim: markup semantico, layout responsive e interfacce JavaScript moderne.",
+          "Certificato di completamento del percorso Web Development — Front End presso Algoritm Ta'lim: HTML, CSS, JavaScript, React, Vue e Next.js.",
         issuedDisplay: "21 mar 2026"
       },
       tr: {
         title: "Web Geliştirme — Front End",
         track: "Modern Arayüz ve Etkileşimli Web",
         description:
-          "Algoritm Ta'lim bünyesindeki Web Development — Front End programını başarıyla tamamlama sertifikası: semantik yapı, duyarlı tasarım ve modern JavaScript arayüzleri.",
+          "Algoritm Ta'lim bünyesindeki Web Development — Front End programını başarıyla tamamlama sertifikası: HTML, CSS, JavaScript, React, Vue ve Next.js.",
         issuedDisplay: "21 Mar 2026"
       },
       ar: {
         title: "تطوير الويب — Front End",
         track: "واجهات المستخدم الحديثة والويب التفاعلي",
         description:
-          "شهادة إتمام مسار تطوير الواجهات الأمامية بنجاح في Algoritm Ta'lim، مع التركيز على البنية الدلالية، التصميم المتجاوب لجميع الشاشات، وواجهات JavaScript الحديثة.",
+          "شهادة إتمام مسار تطوير الواجهات الأمامية بنجاح في Algoritm Ta'lim، شاملةً HTML و CSS و JavaScript و React و Vue و Next.js.",
         issuedDisplay: "21 مارس 2026"
       }
     }

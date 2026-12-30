@@ -40,10 +40,12 @@ export function SmoothScrollProvider({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Respect user's motion preference
+    // Respect user's motion preference and leave touch/mobile devices on pure native scroll
     if (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      (window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      (window.matchMedia &&
+        !window.matchMedia("(pointer: fine) and (hover: hover)").matches)
     ) {
       return;
     }

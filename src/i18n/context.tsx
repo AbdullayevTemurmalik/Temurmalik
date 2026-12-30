@@ -44,6 +44,7 @@ export function I18nProvider({
 
     if (typeof document !== "undefined") {
       document.cookie = `NEXT_LOCALE=${targetLocale}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.classList.add("intro-seen");
     }
 
     setLocale(targetLocale);

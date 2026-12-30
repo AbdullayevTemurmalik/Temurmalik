@@ -47,8 +47,15 @@ export function Services() {
 
     const el = document.getElementById("contact");
     if (el) {
-      const y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 76);
-      smoothScrollTo(y, 1300);
+      const isFinePointer =
+        typeof window !== "undefined" &&
+        window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+      if (isFinePointer) {
+        const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76);
+        smoothScrollTo(y, 1300);
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       window.history.pushState(null, "", "#contact");
     }
   };
@@ -87,7 +94,7 @@ export function Services() {
             return (
               <article
                 key={service.id}
-                className={`relative rounded-[28px] sm:rounded-[36px] border stack-card-surface ${toneClass} min-h-[58svh] sm:min-h-[62svh] lg:min-h-[64svh] flex items-center`}
+                className={`relative rounded-[28px] sm:rounded-[36px] border stack-card-surface ${toneClass} min-h-[340px] sm:min-h-[460px] lg:min-h-[64svh] flex items-center [contain:paint]`}
               >
                 <div className="w-full max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                   {/* Left: Oversized Title + Clean Starting Price */}

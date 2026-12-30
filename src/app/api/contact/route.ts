@@ -196,7 +196,7 @@ export async function POST(request: NextRequest) {
     name.length > 80 ||
     !isValidContact(contact) ||
     message.length < 5 ||
-    message.length > 2000
+    message.length > 150
   ) {
     return NextResponse.json(
       { ok: false, error: errors.invalid },
