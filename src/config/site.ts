@@ -42,6 +42,24 @@ export interface SiteConfig {
   }>;
 }
 
+const CANONICAL_SITE_URL = "https://www.temur-malik.uz";
+
+function resolveSiteUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_SITE_URL)
+    .trim()
+    .replace(/\/+$/, "");
+
+  if (
+    raw === "https://temur-malik.uz" ||
+    raw === "http://temur-malik.uz" ||
+    raw === "http://www.temur-malik.uz"
+  ) {
+    return CANONICAL_SITE_URL;
+  }
+
+  return raw;
+}
+
 /**
  * Single source of truth for Temurmalik's profile, contact details, and site configuration.
  * All contact info is verified by the owner.
@@ -63,7 +81,7 @@ export const siteConfig: SiteConfig = {
   experienceYears: "3+",
   projectsCount: "100+",
   clientsCount: "10+",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://temur-malik.uz",
+  url: resolveSiteUrl(),
   isAvailableForWork: true,
   availabilityText: "Available for select engineering contracts",
   heroFocusTags: ["Namangan, Uzbekistan", "Backend", "AI", "Web Engineering"],

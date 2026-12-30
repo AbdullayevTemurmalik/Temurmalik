@@ -46,8 +46,9 @@ for (const loc of expectedLocales) {
 const siteConfigPath = path.join(rootDir, "src/config/site.ts");
 const siteContent = fs.readFileSync(siteConfigPath, "utf8");
 assert(
-  siteContent.includes('process.env.NEXT_PUBLIC_SITE_URL || "https://temur-malik.uz"'),
-  "Canonical URL defaults to primary domain 'https://temur-malik.uz' with env override"
+  siteContent.includes('const CANONICAL_SITE_URL = "https://www.temur-malik.uz";') &&
+    siteContent.includes("process.env.NEXT_PUBLIC_SITE_URL"),
+  "Canonical URL defaults to primary domain 'https://www.temur-malik.uz' with env override"
 );
 assert(
   siteContent.includes('location: "Namangan, Uzbekistan"'),
