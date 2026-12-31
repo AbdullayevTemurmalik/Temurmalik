@@ -18,7 +18,8 @@ import { CertificateModal } from "./CertificateModal";
 
 type FilterValue = "all" | CertificateCategory;
 
-const STEP_SCROLL_PX = 270;
+const STEP_SCROLL_PX_MOBILE = 155;
+const STEP_SCROLL_PX_DESKTOP = 270;
 
 function getCardDeckStyle(offset: number): React.CSSProperties {
   if (offset < 0) {
@@ -75,6 +76,7 @@ export function CertificatesSection() {
   const isRu = locale === "ru";
 
   const runwayRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -119,22 +121,23 @@ export function CertificatesSection() {
       ? "Листайте — откроется следующий"
       : "Scroll to flip";
 
-  // Single passive scroll listener gated strictly by IntersectionObserver (desktop only)
+  // Single passive scroll listener gated strictly by IntersectionObserver (works on mobile & desktop)
   useEffect(() => {
     const runway = runwayRef.current;
     if (!runway || count <= 1 || typeof window === "undefined") return;
 
-    const desktopMql = window.matchMedia("(min-width: 1024px)");
     let rafId: number | null = null;
     let isListening = false;
 
+    const getStickyOffset = () => (window.innerWidth >= 1024 ? 78 : 68);
+
     const syncIndexFromScroll = () => {
       rafId = null;
-      if (!desktopMql.matches) return;
 
       const rect = runway.getBoundingClientRect();
-      const stickyOffset = 78;
-      const stageHeight = Math.max(540, window.innerHeight - stickyOffset);
+      const stickyOffset = getStickyOffset();
+      const stageHeight =
+        stageRef.current?.offsetHeight || Math.max(420, window.innerHeight - stickyOffset);
       const scrollable = Math.max(1, runway.offsetHeight - stageHeight);
       const passed = Math.max(0, Math.min(scrollable, stickyOffset - rect.top));
       const ratio = passed / scrollable;
@@ -148,7 +151,7 @@ export function CertificatesSection() {
     };
 
     const attach = () => {
-      if (isListening || !desktopMql.matches) return;
+      if (isListening) return;
       isListening = true;
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
@@ -178,19 +181,10 @@ export function CertificatesSection() {
     );
 
     observer.observe(runway);
-    const onBpChange = () => {
-      if (desktopMql.matches) {
-        attach();
-      } else {
-        detach();
-      }
-    };
-    desktopMql.addEventListener("change", onBpChange);
 
     return () => {
       observer.disconnect();
       detach();
-      desktopMql.removeEventListener("change", onBpChange);
     };
   }, [count]);
 
@@ -206,15 +200,11 @@ export function CertificatesSection() {
       setActiveIndex(clamped);
 
       const runway = runwayRef.current;
-      if (
-        runway &&
-        count > 1 &&
-        typeof window !== "undefined" &&
-        window.matchMedia("(min-width: 1024px)").matches
-      ) {
+      if (runway && count > 1 && typeof window !== "undefined") {
         const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
-        const stickyOffset = 78;
-        const stageHeight = Math.max(540, window.innerHeight - stickyOffset);
+        const stickyOffset = window.innerWidth >= 1024 ? 78 : 68;
+        const stageHeight =
+          stageRef.current?.offsetHeight || Math.max(420, window.innerHeight - stickyOffset);
         const scrollable = Math.max(1, runway.offsetHeight - stageHeight);
         const stepCenter = ((clamped + 0.5) / count) * scrollable;
         window.scrollTo({
@@ -259,7 +249,8 @@ export function CertificatesSection() {
   const runwayHeightStyle =
     count > 1
       ? ({
-          "--cert-runway-h": `calc(100svh - 78px + ${(count - 1) * STEP_SCROLL_PX}px)`
+          "--cert-runway-mobile": `calc(100svh - 68px + ${(count - 1) * STEP_SCROLL_PX_MOBILE}px)`,
+          "--cert-runway-desktop": `calc(100svh - 78px + ${(count - 1) * STEP_SCROLL_PX_DESKTOP}px)`
         } as React.CSSProperties)
       : undefined;
 
@@ -269,15 +260,22 @@ export function CertificatesSection() {
       aria-label={t.certificates.heading}
       className="relative w-full border-t border-[var(--border-subtle)] bg-[var(--bg-base)] scroll-mt-20"
     >
-      {/* Full-Bleed Edge-to-Edge 50/50 Pinned Runway */}
+      {/* Full-Bleed Edge-to-Edge Pinned Runway (Mobile stacked split & Desktop 50/50 split) */}
       <div
         ref={runwayRef}
         style={runwayHeightStyle}
-        className={count > 1 ? "relative lg:h-[var(--cert-runway-h)]" : "relative"}
+        className={
+          count > 1
+            ? "relative h-[var(--cert-runway-mobile)] lg:h-[var(--cert-runway-desktop)]"
+            : "relative"
+        }
       >
-        <div className="lg:sticky lg:top-[78px] w-full lg:h-[calc(100svh-78px)] grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-x-clip">
-          {/* LEFT HALF (50%): Full-Height Tonal Gallery with Stacked Deck of All 13 Certificates */}
-          <div className="lg:col-span-6 relative sheet-mint border-b lg:border-b-0 lg:border-e border-[var(--border-subtle)] flex flex-col justify-between px-5 sm:px-10 lg:px-12 xl:px-16 py-10 sm:py-12 lg:py-10 overflow-hidden">
+        <div
+          ref={stageRef}
+          className="sticky top-[68px] lg:top-[78px] w-full h-[calc(100svh-68px)] lg:h-[calc(100svh-78px)] grid grid-cols-1 grid-rows-[minmax(0,44%)_minmax(0,56%)] lg:grid-rows-1 lg:grid-cols-12 items-stretch overflow-hidden"
+        >
+          {/* LEFT/TOP HALF: Tonal Gallery with Stacked Deck of All 13 Certificates */}
+          <div className="lg:col-span-6 relative sheet-mint border-b lg:border-b-0 lg:border-e border-[var(--border-subtle)] flex flex-col justify-between px-4 sm:px-8 lg:px-12 xl:px-16 py-3 sm:py-5 lg:py-10 overflow-hidden">
             {/* Subtle architectural grid backdrop */}
             <div
               className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none"
@@ -285,18 +283,18 @@ export function CertificatesSection() {
             />
 
             {/* Top Minimal Section Eyebrow + Deck Counter (left half) */}
-            <div className="relative z-10 flex items-center justify-between gap-3 font-mono text-xs">
+            <div className="relative z-10 flex items-center justify-between gap-3 font-mono text-[11px] sm:text-xs">
               <span className="font-semibold tracking-wider text-[var(--accent-primary)] uppercase">
                 {t.certificates.label}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)]/85 border border-[var(--border-subtle)] text-[var(--text-primary)] font-bold tabular-nums">
+              <span className="px-2.5 py-0.5 sm:py-1 rounded-full bg-[var(--bg-surface)]/85 border border-[var(--border-subtle)] text-[var(--text-primary)] font-bold tabular-nums">
                 {String(safeActiveIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
               </span>
             </div>
 
             {/* Center: Full-Scale Physical Pile of All 13 Certificate Images */}
-            <div className="relative z-10 flex-1 flex items-center justify-center py-8 sm:py-10 lg:py-6">
-              <div className="relative aspect-[7/5] w-full max-w-[660px] mx-auto">
+            <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center py-2 sm:py-4 lg:py-6">
+              <div className="relative aspect-[7/5] h-full max-h-[250px] sm:max-h-[300px] lg:max-h-none lg:h-auto w-auto lg:w-full max-w-[92%] lg:max-w-[660px] mx-auto">
                 {visibleCertificates.map((cert, idx) => {
                   const offset = idx - safeActiveIndex;
                   // Keep only active + nearby deck layers mounted to prevent older phones from allocating 13 GPU textures at once
@@ -359,18 +357,18 @@ export function CertificatesSection() {
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <span className="hidden lg:inline font-mono text-[11px] text-[var(--text-muted)] shrink-0">
+              <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)] shrink-0">
                 ↓ {scrollHint}
               </span>
             </div>
           </div>
 
-          {/* RIGHT HALF (50%): Clean Spacious Full-Height Details & Controls */}
-          <div className="lg:col-span-6 bg-[var(--bg-base)] flex flex-col justify-between px-6 sm:px-10 lg:px-12 xl:px-16 py-10 sm:py-12 lg:py-10 gap-8">
+          {/* RIGHT/BOTTOM HALF: Clean Spacious Details & Controls */}
+          <div className="lg:col-span-6 bg-[var(--bg-base)] flex flex-col justify-between px-4 sm:px-8 lg:px-12 xl:px-16 py-3.5 sm:py-5 lg:py-10 gap-2.5 sm:gap-4 lg:gap-8 overflow-hidden">
             {/* Top Bar: Inline Filters */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div
-                className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+                className="inline-flex items-center gap-0.5 sm:gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 sm:p-1"
                 role="group"
                 aria-label={t.certificates.heading}
               >
@@ -382,14 +380,14 @@ export function CertificatesSection() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => handleFilterChange(tab.id)}
-                      className={`min-h-[34px] inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`min-h-[28px] sm:min-h-[34px] inline-flex items-center gap-1 rounded-full px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
                           ? "bg-[var(--text-primary)] text-[var(--bg-base)]"
                           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       <span>{tab.label}</span>
-                      <span className="font-mono text-[10px] opacity-75 tabular-nums">
+                      <span className="font-mono text-[9px] sm:text-[10px] opacity-75 tabular-nums">
                         {tab.count}
                       </span>
                     </button>
@@ -397,70 +395,70 @@ export function CertificatesSection() {
                 })}
               </div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-3 py-1.5 font-mono text-[11px] text-[var(--accent-primary)]">
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-3 py-1.5 font-mono text-[11px] text-[var(--accent-primary)]">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.certificates.verifiedBadge}</span>
               </span>
             </div>
 
             {/* Center: Full Balanced Active Certificate Details */}
-            <div key={activeCert.id} className="my-auto space-y-5 sm:space-y-6 animate-fade-in max-w-xl">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-[var(--text-primary)]">
-                  <Award className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-                  <span>{activeCert.issuer}</span>
+            <div key={activeCert.id} className="my-auto space-y-2 sm:space-y-4 lg:space-y-6 animate-fade-in max-w-xl">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[var(--text-primary)]">
+                  <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span className="truncate max-w-[180px] sm:max-w-none">{activeCert.issuer}</span>
                 </span>
                 <span className="text-[var(--text-muted)]">
                   <time dateTime={activeCert.issuedIso}>{localized.issuedDisplay}</time>
                 </span>
               </div>
 
-              <div className="space-y-2.5">
-                <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-secondary)] font-semibold">
+              <div className="space-y-1 sm:space-y-2">
+                <p className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[var(--accent-secondary)] font-semibold">
                   {localized.track}
                 </p>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.05]">
+                <h2 className="text-xl sm:text-3xl lg:text-5xl xl:text-[54px] font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.08] lg:leading-[1.05]">
                   {localized.title}
                 </h2>
               </div>
 
-              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-xs sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed line-clamp-2 sm:line-clamp-3 lg:line-clamp-none">
                 {localized.description}
               </p>
 
-              <p className="font-mono text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="font-mono text-[10px] sm:text-xs lg:text-sm text-[var(--text-muted)] leading-relaxed truncate sm:whitespace-normal">
                 {activeCert.skills.join(" · ")}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-xs">
+              <div className="pt-1 lg:pt-2 flex flex-wrap items-center gap-2 sm:gap-3 lg:gap-4 font-mono text-[11px] sm:text-xs">
                 <a
                   href={activeCert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-accent inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
+                  className="btn-accent inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2 sm:py-3.5 rounded-full text-[11px] sm:text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
                 >
                   <span>{t.certificates.verifyBtn}</span>
-                  <ExternalLinkIcon className="w-3.5 h-3.5 shrink-0" />
+                  <ExternalLinkIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 </a>
 
                 <button
                   type="button"
                   onClick={() => handleCopyId(activeCert.credentialId)}
                   title={activeCert.credentialId}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
                 >
                   <span>ID: {activeCert.shortCredentialId}</span>
                   {isCopied ? (
-                    <Check className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+                    <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--accent-primary)] shrink-0" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                    <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 shrink-0" />
                   )}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setModalIndex(safeActiveIndex)}
-                  className="text-sm font-sans font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors cursor-pointer"
+                  className="hidden sm:inline text-sm font-sans font-medium text-[var(--text-primary)] underline underline-offset-8 decoration-[var(--border-hover)] hover:decoration-[var(--accent-primary)] transition-colors cursor-pointer"
                 >
                   {t.certificates.previewBtn}
                 </button>
@@ -469,8 +467,8 @@ export function CertificatesSection() {
 
             {/* Bottom Controls: Dots + Prev/Next */}
             {count > 1 && (
-              <div className="pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-1.5">
+              <div className="pt-2.5 sm:pt-4 lg:pt-5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 sm:gap-4">
+                <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
                   {visibleCertificates.map((c, idx) => {
                     const isDotActive = idx === safeActiveIndex;
                     return (
@@ -480,23 +478,23 @@ export function CertificatesSection() {
                         onClick={() => jumpToCertificate(idx)}
                         aria-label={`${idx + 1} / ${count}`}
                         aria-current={isDotActive ? "true" : undefined}
-                        className={`h-2 rounded-full transition-all duration-250 cursor-pointer ${
+                        className={`h-1.5 sm:h-2 rounded-full transition-all duration-250 cursor-pointer ${
                           isDotActive
-                            ? "w-7 bg-[var(--accent-primary)]"
-                            : "w-2 bg-[var(--border-hover)] hover:bg-[var(--text-muted)]"
+                            ? "w-5 sm:w-7 bg-[var(--accent-primary)]"
+                            : "w-1.5 sm:w-2 bg-[var(--border-hover)] hover:bg-[var(--text-muted)]"
                         }`}
                       />
                     );
                   })}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => jumpToCertificate(safeActiveIndex - 1)}
                     disabled={safeActiveIndex === 0}
                     aria-label={t.certificates.prevCert}
-                    className="w-11 h-11 flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                    className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -505,7 +503,7 @@ export function CertificatesSection() {
                     onClick={() => jumpToCertificate(safeActiveIndex + 1)}
                     disabled={safeActiveIndex === count - 1}
                     aria-label={t.certificates.nextCert}
-                    className="w-11 h-11 flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                    className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

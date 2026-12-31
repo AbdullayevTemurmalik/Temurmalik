@@ -18,7 +18,7 @@ export function buildTelegramInquiryUrl(message: string): string {
   return `${siteConfig.social.telegram.url}?text=${encodeURIComponent(message)}`;
 }
 
-export const servicesList: ServiceItem[] = [
+const RAW_SERVICES_DESCENDING: ServiceItem[] = [
   {
     id: "full-website",
     number: "01",
@@ -372,6 +372,13 @@ export const servicesList: ServiceItem[] = [
     }
   }
 ];
+
+export const servicesList: ServiceItem[] = [...RAW_SERVICES_DESCENDING]
+  .reverse()
+  .map((item, idx) => ({
+    ...item,
+    number: String(idx + 1).padStart(2, "0")
+  }));
 
 export interface ServicesSectionCopy {
   navLabel: string;
