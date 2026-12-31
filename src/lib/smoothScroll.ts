@@ -46,10 +46,13 @@ export function smoothScrollTo(
     }
 
     const distance = Math.abs(difference);
-    // Dynamic or custom duration: calm, gentle pace scaled gracefully with distance
-    const duration =
-      customDuration ??
-      Math.min(2600, Math.max(1200, Math.round(900 + Math.sqrt(distance) * 28)));
+    // Crisp, responsive duration scaled naturally with distance (no sluggish multi-second drifts)
+    const duration = Math.min(
+      750,
+      customDuration
+        ? Math.min(customDuration, 750)
+        : Math.max(380, Math.round(280 + Math.sqrt(distance) * 9))
+    );
 
     const startTime = performance.now();
 

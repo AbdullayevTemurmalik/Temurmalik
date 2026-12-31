@@ -338,7 +338,7 @@ export function CertificatesSection() {
                         {isCurrent && (
                           <span
                             aria-hidden="true"
-                            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-black/75 border border-white/15 px-3 py-1 font-mono text-[11px] text-white backdrop-blur-md opacity-0 group-hover/deck:opacity-100 transition-opacity absolute bottom-5 right-5"
+                            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-black/80 border border-white/15 px-3 py-1 font-mono text-[11px] text-white opacity-0 group-hover/deck:opacity-100 transition-opacity absolute bottom-5 right-5"
                           >
                             <Expand className="w-3 h-3" />
                             <span>{t.certificates.previewBtn}</span>

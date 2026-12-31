@@ -69,9 +69,15 @@ export function StickyProjectStack({
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
-    const navWithMemory = navigator as Navigator & { deviceMemory?: number };
-    const isLowMemoryDevice =
-      typeof navWithMemory.deviceMemory === "number" && navWithMemory.deviceMemory <= 2;
+    const navWithHints = navigator as Navigator & {
+      deviceMemory?: number;
+      hardwareConcurrency?: number;
+    };
+    const isLowSpecDevice =
+      (typeof navWithHints.deviceMemory === "number" &&
+        navWithHints.deviceMemory <= 4) ||
+      (typeof navWithHints.hardwareConcurrency === "number" &&
+        navWithHints.hardwareConcurrency <= 4);
 
     const resetStyles = () => {
       for (let i = 0; i < count; i++) {
@@ -127,6 +133,7 @@ export function StickyProjectStack({
 
         inner.style.transform =
           depth > 0.002 ? `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)` : "";
+        inner.style.willChange = depth > 0.002 && depth < 1.2 ? "transform" : "";
         inner.style.setProperty("--stack-dim", dim.toFixed(4));
       }
     };
@@ -157,7 +164,7 @@ export function StickyProjectStack({
     };
 
     const attachOrReset = () => {
-      if (mediaQuery.matches || !desktopQuery.matches || isLowMemoryDevice) {
+      if (mediaQuery.matches || !desktopQuery.matches || isLowSpecDevice) {
         observer.unobserve(container);
         detachListeners();
         resetStyles();
@@ -169,7 +176,7 @@ export function StickyProjectStack({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (mediaQuery.matches || !desktopQuery.matches || isLowMemoryDevice) {
+        if (mediaQuery.matches || !desktopQuery.matches || isLowSpecDevice) {
           detachListeners();
           return;
         }
@@ -182,7 +189,7 @@ export function StickyProjectStack({
       { rootMargin: "260px 0px 260px 0px" }
     );
 
-    if (!mediaQuery.matches && desktopQuery.matches && !isLowMemoryDevice) {
+    if (!mediaQuery.matches && desktopQuery.matches && !isLowSpecDevice) {
       observer.observe(container);
       scheduleUpdate();
     } else {
@@ -238,7 +245,7 @@ export function StickyProjectStack({
               ref={(el) => {
                 innerRefs.current[index] = el;
               }}
-              className="relative origin-top rounded-[28px] sm:rounded-[36px] lg:will-change-transform"
+              className="relative origin-top rounded-[28px] sm:rounded-[36px]"
             >
               {child}
               <div
